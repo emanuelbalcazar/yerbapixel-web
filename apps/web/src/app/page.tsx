@@ -1,11 +1,20 @@
-import { SectionBuilder } from "@/components/home/section-builder";
-import { loadHomePageData } from "@/lib/home-data";
-import { getMessages } from "@/lib/messages";
-import styles from "./page.module.css";
+import { Suspense } from 'react';
+import { SectionBuilder } from '@/components/home/section-builder';
+import { loadHomePageData } from '@/lib/home-data';
+import { getMessages } from '@/lib/messages';
+import styles from './page.module.css';
 
-export default async function HomePage() {
-  const messages = getMessages("es");
-  const { home, games, posts } = await loadHomePageData("es");
+export default function HomePage() {
+  return (
+    <Suspense fallback={null}>
+      <HomeBody />
+    </Suspense>
+  );
+}
+
+async function HomeBody() {
+  const messages = getMessages('es');
+  const { home, games, posts } = await loadHomePageData('es');
 
   return (
     <div className={styles.page}>
