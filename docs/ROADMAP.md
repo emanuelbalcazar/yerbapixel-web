@@ -11,8 +11,8 @@ Repo, Prisma, Supabase (tablas + RLS/trigger/storage), health API, env, docs.
 
 - [x] Monorepo api + web
 - [x] Schema + migración `init`
-- [ ] Confirmar `supabase-setup.sql` tras el último reset
-- [ ] Commits al día
+- [x] Confirmar `supabase-setup.sql` tras el último reset
+- [x] Commits al día
 - [x] Docs VISION / ROADMAP / FRONTEND / STATUS
 
 ## Etapa 1 — API de lectura pública

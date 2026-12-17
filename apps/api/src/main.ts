@@ -1,6 +1,8 @@
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { ApiExceptionFilter } from './common/filters/api-exception.filter.js';
+import { ApiResponseInterceptor } from './common/interceptors/api-response.interceptor.js';
 import { AppModule } from './app.module.js';
 
 async function bootstrap(): Promise<void> {
@@ -14,10 +16,15 @@ async function bootstrap(): Promise<void> {
             transform: true,
         }),
     );
+    app.useGlobalInterceptors(new ApiResponseInterceptor());
+    app.useGlobalFilters(new ApiExceptionFilter());
 
     const swaggerConfig = new DocumentBuilder()
         .setTitle('YerbaPixel Games API')
-        .setDescription('API del portal indie: juegos, logros, blog, ratings y admin.')
+        .setDescription(
+            'API del portal indie: juegos, logros, blog, ratings y admin.\n\n' +
+                'Formato: `{ success: true, data }` o `{ success: false, error }`.',
+        )
         .setVersion('0.1.0')
         .addBearerAuth(
             {

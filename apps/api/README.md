@@ -84,14 +84,48 @@ npm run prisma:deploy
 
 Aplica migraciones pendientes sin crear archivos nuevos.
 
+## Formato de respuesta
+
+Todos los endpoints usan el mismo envelope (interceptor + filtro globales). Los controladores devuelven el `data` crudo; no arman el wrapper a mano.
+
+**Success**
+
+```json
+{
+  "success": true,
+  "data": { }
+}
+```
+
+**Error** (HTTP status real + cuerpo)
+
+```json
+{
+  "success": false,
+  "error": {
+    "statusCode": 404,
+    "message": "Game not found",
+    "error": "NotFound",
+    "path": "/api/games/foo",
+    "timestamp": "2026-12-17T03:00:00.000Z"
+  }
+}
+```
+
+En el front: si `success === true` leés `data`; si no, leés `error.message` / `error.statusCode`.
+
 ## Estructura
 
 ```
 src/
-├── common/interfaces/   # contratos request / response
+├── common/
+│   ├── filters/         # ApiExceptionFilter
+│   ├── interceptors/    # ApiResponseInterceptor
+│   └── interfaces/      # contratos request / response
+├── games/               # GET /api/games
 ├── health/              # GET /api/health
 ├── prisma/              # PrismaModule + PrismaService
-└── main.ts              # prefijo /api, ValidationPipe, Swagger
+└── main.ts              # prefijo /api, ValidationPipe, Swagger, envelope
 ```
 
 ## Scripts útiles
