@@ -1,0 +1,59 @@
+# Dependencies (monorepo)
+node_modules/
+apps/api/node_modules/
+apps/web/node_modules/
+.pnp
+.pnp.js
+
+# Lock files
+apps/api/package-lock.json
+apps/web/package-lock.json
+apps/api/pnpm-lock.yaml
+apps/web/pnpm-lock.yaml
+
+# Env (nunca subir secrets)
+.env
+.env.*
+!.env.example
+
+# Builds
+dist/
+build/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+
+# Logs & debug
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Test / coverage
+coverage/
+.nyc_output/
+
+# Prisma
+apps/api/prisma/*.db
+apps/api/prisma/*.db-journal
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+*.swo
+
+# Vercel / local tooling
+.vercel
+.cache/
+
+# Godot
+.godot/
+*.translation
+export_presets.cfg
+*.import
+.vscode/

@@ -1,0 +1,152 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  user
+  admin
+}
+
+model Profile {
+  id               String            @id @db.Uuid
+  username         String            @unique
+  avatarUrl        String?           @map("avatar_url")
+  role             Role              @default(user)
+  createdAt        DateTime          @default(now()) @map("created_at") @db.Timestamptz()
+  userAchievements UserAchievement[]
+  ratings          Rating[]
+  comments         Comment[]
+  gameViews        GameView[]
+
+  @@map("profiles")
+}
+
+model Game {
+  id           String        @id @default(uuid()) @db.Uuid
+  slug         String        @unique
+  title        String
+  subtitle     String?
+  description  String        @db.Text
+  coverUrl     String        @map("cover_url")
+  bannerUrl    String?       @map("banner_url")
+  gameEmbedUrl String        @map("game_embed_url")
+  tags         String[]      @default([])
+  isPublished  Boolean       @default(false) @map("is_published")
+  sortOrder    Int           @default(0) @map("sort_order")
+  createdAt    DateTime      @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt    DateTime      @updatedAt @map("updated_at") @db.Timestamptz()
+  achievements Achievement[]
+  ratings      Rating[]
+  comments     Comment[]
+  views        GameView[]
+
+  @@map("games")
+}
+
+model Achievement {
+  id               String            @id @default(uuid()) @db.Uuid
+  gameId           String            @map("game_id") @db.Uuid
+  code             String
+  name             String
+  description      String
+  iconUrl          String            @map("icon_url")
+  points           Int               @default(10)
+  game             Game              @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  userAchievements UserAchievement[]
+
+  @@unique([gameId, code])
+  @@map("achievements")
+}
+
+model UserAchievement {
+  id            String      @id @default(uuid()) @db.Uuid
+  userId        String      @map("user_id") @db.Uuid
+  achievementId String      @map("achievement_id") @db.Uuid
+  unlockedAt    DateTime    @default(now()) @map("unlocked_at") @db.Timestamptz()
+  user          Profile     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievement   Achievement @relation(fields: [achievementId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, achievementId])
+  @@map("user_achievements")
+}
+
+model Rating {
+  id        String   @id @default(uuid()) @db.Uuid
+  gameId    String   @map("game_id") @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  score     Int      @db.SmallInt
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
+  game      Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  user      Profile  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([gameId, userId])
+  @@map("ratings")
+}
+
+model Post {
+  id          String    @id @default(uuid()) @db.Uuid
+  slug        String    @unique
+  title       String
+  summary     String
+  content     String    @db.Text
+  coverUrl    String    @map("cover_url")
+  isPublished Boolean   @default(false) @map("is_published")
+  publishedAt DateTime  @default(now()) @map("published_at") @db.Timestamptz()
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz()
+  comments    Comment[]
+
+  @@map("posts")
+}
+
+model Comment {
+  id        String   @id @default(uuid()) @db.Uuid
+  gameId    String?  @map("game_id") @db.Uuid
+  postId    String?  @map("post_id") @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  content   String   @db.Text
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
+  game      Game?    @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  post      Post?    @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user      Profile  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("comments")
+}
+
+model GameView {
+  id       String   @id @default(uuid()) @db.Uuid
+  gameId   String   @map("game_id") @db.Uuid
+  userId   String?  @map("user_id") @db.Uuid
+  viewedAt DateTime @default(now()) @map("viewed_at") @db.Timestamptz()
+  game     Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  user     Profile? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@map("game_views")
+}
+
+model SiteSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
+
+  @@map("site_settings")
+}
+
+model ExperienceItem {
+  id               String   @id @default(uuid()) @db.Uuid
+  roleTitle        String   @map("role_title")
+  companyOrProject String   @map("company_or_project")
+  period           String
+  description      String   @db.Text
+  tags             String[] @default([])
+  category         String   @default("experience")
+  sortOrder        Int      @default(0) @map("sort_order")
+
+  @@map("experience_items")
+}
