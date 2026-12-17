@@ -40,18 +40,19 @@ Sin login. Detalle y justificación del orden: [`FRONTEND.md`](FRONTEND.md).
 
 ### Páginas (en este orden; todas responsive)
 
-- [ ] `/blog` — `PostCard` (lo más simple)
-- [ ] `/blog/[slug]` — `MarkdownRenderer` (sin comentarios)
-- [ ] `/juegos` — `GameGrid` / `GameCartridgeCard`
-- [ ] `/juegos/[slug]` — header, `ImageCarousel`, `VideoEmbed`, player **placeholder**
+- [x] `/blog` — `PostCard` (lo más simple)
+- [x] `/blog/[slug]` — `MarkdownRenderer` (sin comentarios)
+- [x] `/juegos` — `GameGrid` / `GameCartridgeCard`
+- [x] `/juegos/[slug]` — header, `ImageCarousel`, `VideoEmbed`, player on-demand
 - [ ] `/portfolio` — tabs, `SkillTree`, `PixelTimeline`
 - [x] `/` básica — `SectionBuilder`, `HeroBanner`, destacados, latest posts (settings opcional + messages)
+- [x] Deploy Vercel (web) + Render (API)
 
 ## Etapa 3 — Endurecer Nest para el front
 
 Cuando el browser llame a la API de verdad.
 
-- [ ] CORS (Vercel + localhost)
+- [x] CORS (Vercel + localhost) vía `CORS_ORIGIN`
 - [ ] Throttler
 - Prefijos / Swagger / health ya existen
 

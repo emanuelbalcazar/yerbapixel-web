@@ -5,20 +5,21 @@ Documento vivo para retomar en cualquier sesión.
 - Visión: [`VISION.md`](VISION.md)
 - Etapas: [`ROADMAP.md`](ROADMAP.md)
 - Front (páginas/componentes): [`FRONTEND.md`](FRONTEND.md)
+- Deploy: [`DEPLOY.md`](DEPLOY.md)
 
 Orden: **fácil → difícil** (público primero; auth y arcade al final).
 
 ## Hecho
 
-- Monorepo `apps/api` (NestJS + Prisma 6 + Swagger) y `apps/web` (Next.js scaffold)
+- Monorepo `apps/api` (NestJS + Prisma 6 + Swagger) y `apps/web` (Next.js + Pxlkit)
 - Env locales + `.env.example` (secrets fuera de Git)
-- Prisma: migración única `20261217001800_init` (gallery/youtube incluidos)
-- Supabase: tablas; **re-correr** `supabase-setup.sql` si falta tras el reset
-- `GET /api/health` y `GET /api/health/db`
-- `common/interfaces` para contratos
-- Docs: VISION, ROADMAP, FRONTEND, STATUS; READMEs api/web
-- Web instalable como PWA (manifest, íconos, service worker). Sin cache offline.
-- Front base: Pxlkit, layout, `messages/es.json`, `lib/api.ts`, home modular (settings + API).
+- Prisma: migración `init`; Supabase + `supabase-setup.sql`
+- API pública: games, posts, settings, health (+ envelope)
+- Web pública: home, `/blog`, `/blog/[slug]`, `/juegos`, `/juegos/[slug]`
+- Ficha de juego: embed on-demand, galería, videos, estructura de puntaje/comentarios
+- Fallback de error / not-found; media URLs seguras (sin placeholders rotos)
+- CORS (`CORS_ORIGIN`); PWA instalable (sin offline completo)
+- **Deploy en producción:** web Vercel + API Render (URLs en el README)
 
 ## Decisiones vigentes
 
@@ -30,15 +31,22 @@ Ver también VISION. Resumen corto:
 - **Posteriormente:** toda la API Nest con Bearer JWT salvo login/registro (+ health infra)
 - **Responsive obligatorio** (mobile-first): ver info/blog/web; **jugar en celu no es requisito** (player desktop)
 - **i18n preparado** (messages/locale), activar idiomas después
-- **PWA:** se instala en escritorio y celular. El service worker no cachea páginas. Offline, más adelante.
-- Pooler Supabase `aws-2-…` (6543 + 5432 session)
+- **PWA:** se instala; el SW no cachea páginas. Offline, más adelante.
+- Pooler Supabase (6543 transaction + 5432 session)
 
 ## Ahora / siguiente
 
-1. **Deploy:** API en Render + web en Vercel — ver [`DEPLOY.md`](DEPLOY.md)
-2. **Etapa 1:** falta `experience` (portfolio); seed no urgente (Swagger / admin)
-3. CORS vía `CORS_ORIGIN` (listo en `main.ts`); completar con la URL de Vercel
+1. **`/portfolio`** — experience API + UI (tabs / timeline / skill tree)
+2. **Panel admin** — login mínimo → `/admin/blog` → games → config (Auth JWT entra acá)
+3. Después: jugadores (ratings/comentarios vivos) → GodotWebPlayer real
+
+## Producción
+
+| Servicio | URL |
+| --- | --- |
+| Web | https://yerbapixel-web.vercel.app |
+| API | https://yerbapixel-web.onrender.com |
 
 ## Cómo retomar
 
-“Leé `docs/STATUS.md` y `docs/VISION.md`; seguimos la etapa N del `ROADMAP.md`.”
+“Leé `docs/STATUS.md` y `docs/VISION.md`; seguimos portfolio y después admin del `ROADMAP.md`.”
