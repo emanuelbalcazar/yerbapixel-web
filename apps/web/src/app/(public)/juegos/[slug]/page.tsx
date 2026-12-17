@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { GameDetailView } from '@/components/games/game-detail';
+import { PageLoader } from '@/components/shared/page-loader';
 import { ApiError, getGameBySlug } from '@/lib/api';
 import type { Game } from '@/lib/api-types';
 import { getMessages } from '@/lib/messages';
@@ -9,7 +10,7 @@ export default function GameDetailPage({
   params,
 }: PageProps<'/juegos/[slug]'>) {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<PageLoader />}>
       <GameDetailBody params={params} />
     </Suspense>
   );

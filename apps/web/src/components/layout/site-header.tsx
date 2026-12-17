@@ -13,6 +13,7 @@ import {
 import { Home, Palette, Play } from '@pxlkit/ui';
 import { Scroll } from '@pxlkit/gamification';
 import type { Messages } from '@/lib/messages';
+import { AuthNav } from '@/components/auth/auth-nav';
 import { InstallAppButton } from '@/components/pwa/install-app-button';
 import { PxlIcon } from '@/components/shared/pxl-icon';
 
@@ -24,7 +25,7 @@ const links = [
 ];
 
 const navLinkClass =
-  'inline-flex items-center gap-4 font-mono text-sm text-retro-muted transition-colors hover:text-retro-green';
+  'inline-flex items-center gap-2 whitespace-nowrap font-mono text-sm text-retro-muted transition-colors hover:text-retro-green';
 
 type SiteHeaderProps = {
   messages: Messages;
@@ -47,6 +48,8 @@ function NavItem({ href, icon, children, onNavigate }: NavItemProps) {
 
   if (href === '/') {
     return (
+      // <a> nativo: evita soft-nav RSC que en algunos browsers descarga HTML.
+      // eslint-disable-next-line @next/next/no-html-link-for-pages -- hard nav a /
       <a href="/" className={navLinkClass} onClick={onNavigate}>
         {content}
       </a>
@@ -66,9 +69,15 @@ export function SiteHeader({ messages }: SiteHeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-retro-border/60 bg-retro-bg/85 backdrop-blur supports-[backdrop-filter]:bg-retro-bg/70">
-      <PixelContainer as="div" maxWidth="xl" padding={{ x: 'md', y: 'none' }}>
-        <PixelCluster gap={3} align="center" justify="between" className="py-2">
+      <PixelContainer as="div" maxWidth="3xl" padding={{ x: 'md', y: 'none' }}>
+        <PixelCluster
+          gap={3}
+          align="center"
+          justify="between"
+          className="flex-nowrap py-2"
+        >
           {/* <a> nativo: evita soft-nav RSC que en algunos browsers descarga HTML. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- hard nav a / */}
           <a href="/" className="inline-flex shrink-0 items-center gap-1.5 no-underline">
             <Image
               src="/brand/logo.jpeg"
@@ -86,7 +95,7 @@ export function SiteHeader({ messages }: SiteHeaderProps) {
           </a>
 
           <nav aria-label="Principal" className="hidden min-w-0 md:block">
-            <PixelCluster gap={5} align="center" className="flex-nowrap">
+            <PixelCluster gap={4} align="center" className="flex-nowrap">
               {links.map((link) => (
                 <NavItem key={link.href} href={link.href} icon={link.icon}>
                   {nav[link.labelKey]}
@@ -95,12 +104,7 @@ export function SiteHeader({ messages }: SiteHeaderProps) {
             </PixelCluster>
           </nav>
 
-          <PixelCluster
-            gap={1}
-            align="center"
-            justify="end"
-            className="hidden shrink-0 flex-nowrap md:flex"
-          >
+          <div className="hidden shrink-0 items-center gap-2 md:flex">
             <InstallAppButton
               installLabel={pwa.install}
               installAria={pwa.installAria}
@@ -110,10 +114,13 @@ export function SiteHeader({ messages }: SiteHeaderProps) {
               manualSteps={pwa.manualSteps}
               closeLabel={pwa.close}
             />
-            <PixelButton tone="neutral" variant="ghost" size="sm" asChild>
-              <Link href="/login">{nav.login}</Link>
-            </PixelButton>
-          </PixelCluster>
+            <AuthNav
+              loginLabel={nav.login}
+              logoutLabel={nav.logout}
+              profileLabel={nav.profile}
+              adminLabel={nav.admin}
+            />
+          </div>
 
           <PixelButton
             className="md:hidden"
@@ -145,13 +152,14 @@ export function SiteHeader({ messages }: SiteHeaderProps) {
               {nav[link.labelKey]}
             </NavItem>
           ))}
-          <Link
-            href="/login"
-            className="font-mono text-sm text-retro-muted"
-            onClick={() => setOpen(false)}
-          >
-            {nav.login}
-          </Link>
+          <AuthNav
+            loginLabel={nav.login}
+            logoutLabel={nav.logout}
+            profileLabel={nav.profile}
+            adminLabel={nav.admin}
+            mobile
+            onNavigate={() => setOpen(false)}
+          />
           <InstallAppButton
             installLabel={pwa.install}
             installAria={pwa.installAria}

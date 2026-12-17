@@ -16,7 +16,7 @@ type SiteFooterProps = {
 
 export function SiteFooter({ messages }: SiteFooterProps) {
   const { brand, footer } = messages;
-  const columns = [footer.columns.explore, footer.columns.account];
+  const columns = [footer.columns.explore, footer.columns.studio];
 
   return (
     <footer
@@ -29,6 +29,7 @@ export function SiteFooter({ messages }: SiteFooterProps) {
       <PixelContainer as="div" maxWidth="xl" padding="lg">
         <PixelGrid cols={{ base: 1, sm: 2, lg: 3 }} gap={8}>
           <PixelStack gap={3} align="start">
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- hard nav a / */}
             <a href="/" className="inline-flex items-center gap-2 no-underline">
               <Image
                 src="/brand/logo.jpeg"

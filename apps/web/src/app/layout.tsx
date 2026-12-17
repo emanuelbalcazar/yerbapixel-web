@@ -1,8 +1,11 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense, type CSSProperties } from "react";
 import { buildGoogleFontsUrl } from "@pxlkit/ui-kit-core";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ServiceWorkerRegister } from "@/components/pwa/service-worker-register";
+import { RouteLoader } from "@/components/shared/route-loader";
+import { toastConfig, toastIsTop } from "@/config/toast";
 import { getMessages } from "@/lib/messages";
 import { Providers } from "./providers";
 import "./globals.css";
@@ -45,9 +48,22 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const messages = getMessages("es");
+  const toastBelowHeader =
+    toastConfig.belowHeader && toastIsTop(toastConfig.position);
 
   return (
-    <html lang="es" className="dark h-full">
+    <html
+      lang="es"
+      className="dark h-full"
+      data-toast-below-header={toastBelowHeader ? "true" : undefined}
+      style={
+        toastBelowHeader
+          ? ({
+              "--toast-header-offset": toastConfig.belowHeaderOffset,
+            } as CSSProperties)
+          : undefined
+      }
+    >
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -60,6 +76,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col antialiased">
         <Providers>
           <ServiceWorkerRegister />
+          <Suspense fallback={null}>
+            <RouteLoader />
+          </Suspense>
           <SiteHeader messages={messages} />
           <main className="flex flex-1 flex-col">{children}</main>
           <SiteFooter messages={messages} />

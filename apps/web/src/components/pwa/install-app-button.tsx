@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { PixelButton } from '@pxlkit/ui-kit';
 import { Close, Download } from '@pxlkit/ui';
 import { PxlIcon } from '@/components/shared/pxl-icon';
@@ -26,19 +26,27 @@ type InstallAppButtonProps = {
 };
 
 function isStandaloneDisplay(): boolean {
-  if (typeof window === 'undefined') return false;
   if (window.matchMedia('(display-mode: standalone)').matches) return true;
   const nav = window.navigator as Navigator & { standalone?: boolean };
   return nav.standalone === true;
 }
 
 function isIosDevice(): boolean {
-  if (typeof window === 'undefined') return false;
   const ua = window.navigator.userAgent;
   if (/iphone|ipad|ipod/i.test(ua)) return true;
   return (
     window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1
   );
+}
+
+function subscribeStandalone(onStoreChange: () => void): () => void {
+  const mq = window.matchMedia('(display-mode: standalone)');
+  mq.addEventListener('change', onStoreChange);
+  return () => mq.removeEventListener('change', onStoreChange);
+}
+
+function subscribeIos(): () => void {
+  return () => {};
 }
 
 /** CTA para instalar la PWA del portal (prompt nativo, iOS o guía manual). */
@@ -55,20 +63,24 @@ export function InstallAppButton({
   iconOnly = false,
 }: InstallAppButtonProps) {
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null);
-  const [installed, setInstalled] = useState(false);
   const [hintOpen, setHintOpen] = useState(false);
-  const [ios, setIos] = useState(false);
+  const [installedOverride, setInstalledOverride] = useState(false);
+
+  const installedDisplay = useSyncExternalStore(
+    subscribeStandalone,
+    isStandaloneDisplay,
+    () => false,
+  );
+  const ios = useSyncExternalStore(subscribeIos, isIosDevice, () => false);
+  const installed = installedDisplay || installedOverride;
 
   useEffect(() => {
-    setInstalled(isStandaloneDisplay());
-    setIos(isIosDevice());
-
     const onBeforeInstall = (event: Event) => {
       event.preventDefault();
       setDeferred(event as BeforeInstallPromptEvent);
     };
     const onInstalled = () => {
-      setInstalled(true);
+      setInstalledOverride(true);
       setDeferred(null);
       setHintOpen(false);
     };
@@ -86,7 +98,7 @@ export function InstallAppButton({
       await deferred.prompt();
       const choice = await deferred.userChoice;
       if (choice.outcome === 'accepted') {
-        setInstalled(true);
+        setInstalledOverride(true);
       }
       setDeferred(null);
       return;

@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import { PostList } from '@/components/content/post-list';
+import { PageLoader } from '@/components/shared/page-loader';
 import { getPosts } from '@/lib/api';
 import { getMessages } from '@/lib/messages';
 
@@ -16,7 +17,7 @@ function parsePage(value?: string): number {
 
 export default function BlogPage({ searchParams }: BlogPageProps) {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<PageLoader />}>
       <BlogBody searchParams={searchParams} />
     </Suspense>
   );

@@ -1,13 +1,14 @@
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { PostArticle } from '@/components/content/post-article';
+import { PageLoader } from '@/components/shared/page-loader';
 import { ApiError, getPostBySlug } from '@/lib/api';
 import type { Post } from '@/lib/api-types';
 import { getMessages } from '@/lib/messages';
 
 export default function BlogPostPage({ params }: PageProps<'/blog/[slug]'>) {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<PageLoader />}>
       <BlogPostBody params={params} />
     </Suspense>
   );

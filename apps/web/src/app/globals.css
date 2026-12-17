@@ -8,3 +8,8 @@
     font-family: var(--font-sans);
   }
 }
+
+/* Offset bajo el header cuando toastConfig.belowHeader + posición top-*. */
+html[data-toast-below-header="true"] [data-pxl-toast-viewport] {
+  top: var(--toast-header-offset, 4.5rem) !important;
+}

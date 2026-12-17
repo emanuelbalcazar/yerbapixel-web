@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import { GameList } from '@/components/games/game-list';
+import { PageLoader } from '@/components/shared/page-loader';
 import { getGames } from '@/lib/api';
 import { getMessages } from '@/lib/messages';
 
@@ -16,7 +17,7 @@ function parsePage(value?: string): number {
 
 export default function GamesPage({ searchParams }: GamesPageProps) {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<PageLoader />}>
       <GamesBody searchParams={searchParams} />
     </Suspense>
   );
