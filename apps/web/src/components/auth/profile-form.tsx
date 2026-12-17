@@ -59,6 +59,22 @@ type ProfileFormProps = {
 const panelClass =
   'rounded-md border border-retro-border/70 bg-gradient-to-br from-retro-surface/50 to-retro-bg px-4 py-5 sm:px-5 sm:py-6';
 
+/** Path en el bucket si la URL es del avatar de este usuario. */
+function avatarObjectPath(url: string | null, userId: string): string | null {
+  if (!url) return null;
+  try {
+    const { pathname } = new URL(url);
+    const marker = '/object/public/avatars/';
+    const index = pathname.indexOf(marker);
+    if (index < 0) return null;
+    const objectPath = decodeURIComponent(pathname.slice(index + marker.length));
+    if (!objectPath.startsWith(`${userId}/`)) return null;
+    return objectPath;
+  } catch {
+    return null;
+  }
+}
+
 export function ProfileForm({ copy, initial, accessToken }: ProfileFormProps) {
   const router = useRouter();
   const { toast } = useToast();
@@ -100,21 +116,29 @@ export function ProfileForm({ copy, initial, accessToken }: ProfileFormProps) {
     setError(null);
     setMessage(null);
     const supabase = createClient();
-    const ext = file.name.split('.').pop() || 'jpg';
-    const path = `${profile.id}/avatar.${ext}`;
+    const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+    // Path único: misma URL + CDN de Storage no refresca el upsert.
+    const path = `${profile.id}/${Date.now()}.${ext}`;
+    const previousUrl = profile.avatarUrl;
 
     try {
       const { error: uploadError } = await supabase.storage
         .from('avatars')
-        .upload(path, file, { upsert: true, contentType: file.type });
+        .upload(path, file, {
+          upsert: false,
+          contentType: file.type,
+          cacheControl: '3600',
+        });
       if (uploadError) throw uploadError;
 
       const { data } = supabase.storage.from('avatars').getPublicUrl(path);
       const updated = await updateMe(accessToken, { avatarUrl: data.publicUrl });
-      setProfile({
-        ...updated,
-        avatarUrl: `${data.publicUrl}?v=${encodeURIComponent(updated.updatedAt)}`,
-      });
+      setProfile(updated);
+
+      const previousPath = avatarObjectPath(previousUrl, profile.id);
+      if (previousPath && previousPath !== path) {
+        void supabase.storage.from('avatars').remove([previousPath]);
+      }
 
       setMessage(copy.saved);
       toast.success(es.toast.savedTitle, es.toast.savedMessage);
@@ -199,6 +223,7 @@ export function ProfileForm({ copy, initial, accessToken }: ProfileFormProps) {
             <div className="relative mx-auto size-28 shrink-0 overflow-hidden rounded-md border-2 border-retro-border bg-retro-bg shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-retro-gold)_40%,transparent)] sm:mx-0 sm:size-32">
               {profile.avatarUrl ? (
                 <Image
+                  key={profile.avatarUrl}
                   src={profile.avatarUrl}
                   alt=""
                   fill
