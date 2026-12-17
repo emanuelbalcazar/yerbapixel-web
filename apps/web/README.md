@@ -38,13 +38,23 @@ Mapa completo de páginas y componentes: [`docs/FRONTEND.md`](../../docs/FRONTEN
 
 ```
 src/
-├── app/            # (public)/, (auth)/perfil, admin/
-├── components/     # layout/, home/, games/, content/, rpg/, arcade/, admin/
-├── lib/            # api.ts, supabase/
-└── middleware.ts   # /admin/* y /perfil
+├── app/
+│   ├── page.tsx              # home
+│   ├── (public)/             # blog, juegos, portfolio, login (stubs)
+│   ├── (auth)/perfil/        # stub
+│   └── admin/                # stubs + layout
+├── components/
+│   ├── shared/ layout/ home/ # listos
+│   ├── content/ games/       # cards; resto después
+│   └── arcade/ rpg/ admin/   # carpetas listas
+├── messages/                 # es.json; en.json esqueleto
+├── lib/                      # api, home-data, messages; supabase/
+└── middleware.ts             # matcher /admin y /perfil (sin guard aún)
 ```
 
-Hoy está el scaffold de Next; la Etapa 2 del roadmap arma la web pública.
+Base lista: Pxlkit, home modular, rutas futuras con `ComingSoon`. Sin datos en la API, la home usa `messages/es.json`.
+
+**CSS:** si una página o componente necesita estilos propios → `page.module.css` / `nombre.module.css` al lado. No en `globals.css`. Stubs sin estilos no llevan un module vacío.
 
 **Requisitos:** responsive (mobile sí o sí) para home, blog, catálogo y fichas. Jugar el arcade en el celu **no** es obligatorio (mejor en desktop). **Instalable como PWA** en escritorio y celular (`app/manifest.ts`, `public/icons/`, `public/sw.js`). El service worker se registra en producción y no cachea el HTML. **Preparar** multilenguaje (`messages/`, futuro `next-intl`) sin bloquear el MVP en español.
 

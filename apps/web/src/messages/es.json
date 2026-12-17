@@ -1,0 +1,116 @@
+{
+  "brand": {
+    "name": "YerbaPixel",
+    "fullName": "YerbaPixel Games",
+    "badge": "Indie"
+  },
+  "nav": {
+    "home": "Inicio",
+    "games": "Juegos",
+    "blog": "Blog",
+    "portfolio": "Portfolio",
+    "login": "Entrar",
+    "cta": "Ver juegos",
+    "openMenu": "Menú",
+    "closeMenu": "Cerrar"
+  },
+  "home": {
+    "heroEyebrow": "Estudio indie · arcade en el navegador",
+    "heroTitle": "Juegos pixel que se juegan en un clic.",
+    "heroSubtitle": "YerbaPixel Games arma arcade, blog y portfolio en un mismo portal. Sin installs: abrís, jugás y volvés.",
+    "heroCta": "Ver juegos →",
+    "heroSecondaryCta": "Leer el blog",
+    "heroMeta": [
+      "Gratis en el browser",
+      "Pixel art",
+      "Hecho en Latam"
+    ],
+    "featuredEyebrow": "Catálogo",
+    "featuredTitle": "Juegos destacados",
+    "featuredDescription": "Cartuchos listos para jugar en el navegador. Más títulos entran cuando se publican.",
+    "featuredEmpty": "Todavía no hay juegos publicados.",
+    "postsEyebrow": "Bitácora",
+    "postsTitle": "Últimas noticias",
+    "postsDescription": "Devlogs, lanzamientos y notas del estudio.",
+    "postsEmpty": "Todavía no hay posts publicados.",
+    "postsCta": "Ir al blog",
+    "ctaEyebrow": "Listo para jugar",
+    "ctaTitle": "Abrí un cartucho y sumate al portal.",
+    "ctaSubtitle": "Arcade en el navegador, blog del estudio y portfolio pixel. Sin cuenta para jugar.",
+    "ctaPrimary": "Ver juegos →",
+    "ctaSecondary": "Portfolio"
+  },
+  "pages": {
+    "blog": {
+      "title": "Blog",
+      "comingSoon": "El listado de posts se arma acá."
+    },
+    "blogPost": {
+      "title": "Post",
+      "comingSoon": "La ficha del post (Markdown) se arma acá."
+    },
+    "games": {
+      "title": "Juegos",
+      "comingSoon": "El catálogo de juegos se arma acá."
+    },
+    "gameDetail": {
+      "title": "Juego",
+      "comingSoon": "La ficha del juego (galería, player) se arma acá."
+    },
+    "portfolio": {
+      "title": "Portfolio",
+      "comingSoon": "El portfolio RPG se arma acá."
+    },
+    "login": {
+      "title": "Login",
+      "comingSoon": "El login con Supabase entra con admin / jugadores."
+    },
+    "profile": {
+      "title": "Perfil",
+      "comingSoon": "XP y logros del jugador."
+    },
+    "admin": {
+      "title": "Admin",
+      "comingSoon": "Panel de administración."
+    }
+  },
+  "footer": {
+    "tagline": "Portal del estudio indie: arcade, blog y portfolio pixel.",
+    "rights": "YerbaPixel Games",
+    "columns": {
+      "explore": {
+        "heading": "Explorar",
+        "links": [
+          {
+            "label": "Juegos",
+            "href": "/juegos"
+          },
+          {
+            "label": "Blog",
+            "href": "/blog"
+          },
+          {
+            "label": "Portfolio",
+            "href": "/portfolio"
+          }
+        ]
+      },
+      "account": {
+        "heading": "Cuenta",
+        "links": [
+          {
+            "label": "Entrar",
+            "href": "/login"
+          },
+          {
+            "label": "Perfil",
+            "href": "/perfil"
+          }
+        ]
+      }
+    }
+  },
+  "errors": {
+    "loadFailed": "No se pudo cargar el contenido."
+  }
+}

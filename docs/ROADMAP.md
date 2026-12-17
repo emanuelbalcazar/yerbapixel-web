@@ -32,10 +32,10 @@ Sin login. Detalle y justificación del orden: [`FRONTEND.md`](FRONTEND.md).
 ### Setup front
 
 - [x] PWA instalable: `manifest.ts`, íconos, `sw.js` (offline completo, después)
-- [ ] `@pxlkit/ui-kit` + estilos en `globals.css`
-- [ ] `lib/api.ts` (cliente Nest)
-- [ ] `components/layout` — `SiteHeader`, `SiteFooter`, nav **responsive** (menú mobile)
-- [ ] Carpeta `messages/es.json` (o equivalente) lista para i18n; copy de UI preferible ahí
+- [x] `@pxlkit/ui-kit` + estilos en `globals.css` + providers
+- [x] `lib/api.ts` (cliente Nest)
+- [x] `components/layout` — `SiteHeader`, `SiteFooter`, nav **responsive** (menú mobile)
+- [x] Carpeta `messages/es.json` lista para i18n; copy de UI ahí (settings = vitrina)
 - [ ] Criterio de cierre de cada página: se ve bien en **mobile** (~390px) y desktop
 
 ### Páginas (en este orden; todas responsive)
@@ -45,7 +45,7 @@ Sin login. Detalle y justificación del orden: [`FRONTEND.md`](FRONTEND.md).
 - [ ] `/juegos` — `GameGrid` / `GameCartridgeCard`
 - [ ] `/juegos/[slug]` — header, `ImageCarousel`, `VideoEmbed`, player **placeholder**
 - [ ] `/portfolio` — tabs, `SkillTree`, `PixelTimeline`
-- [ ] `/` — `SectionBuilder`, `HeroBanner`, carrusel/promo, destacados, latest posts (compone todo lo anterior)
+- [x] `/` básica — `SectionBuilder`, `HeroBanner`, destacados, latest posts (settings opcional + messages)
 
 ## Etapa 3 — Endurecer Nest para el front
 

@@ -18,6 +18,7 @@ Orden: **fácil → difícil** (público primero; auth y arcade al final).
 - `common/interfaces` para contratos
 - Docs: VISION, ROADMAP, FRONTEND, STATUS; READMEs api/web
 - Web instalable como PWA (manifest, íconos, service worker). Sin cache offline.
+- Front base: Pxlkit, layout, `messages/es.json`, `lib/api.ts`, home modular (settings + API).
 
 ## Decisiones vigentes
 
@@ -34,8 +35,9 @@ Ver también VISION. Resumen corto:
 
 ## Ahora / siguiente
 
-1. Commits + SQL setup si falta
-2. **Etapa 1:** endpoints de lectura pública (games, posts, settings, experience)
+1. **Etapa 1:** falta `experience` (portfolio); seed no urgente (Swagger / admin)
+2. **Etapa 2:** blog y juegos públicos; cerrar home en mobile ~390px
+3. CORS cuando el browser llame a Nest desde el cliente
 
 ## Cómo retomar
 

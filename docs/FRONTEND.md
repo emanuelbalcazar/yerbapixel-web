@@ -7,48 +7,57 @@ Consume `NEXT_PUBLIC_API_URL` (Nest). Auth con Supabase solo cuando entren las e
 **Obligatorio:** instalable como **PWA** en escritorio y celular — ver [`VISION.md`](VISION.md).  
 **Preparar:** soporte **multilenguaje** (i18n) sin implementarlo completo aún — ver [`VISION.md`](VISION.md).
 
-## Estructura de carpetas (objetivo)
+## Estructura de carpetas (preparada)
+
+Rutas públicas/auth/admin ya existen como stub (`ComingSoon`). Componentes por tema: llenar sin mover carpetas.
 
 ```
 apps/web/src/
 ├── app/
-│   ├── manifest.ts                # PWA: nombre, íconos, standalone
+│   ├── manifest.ts                # PWA
 │   ├── layout.tsx                 # shell, nav, providers
-│   ├── page.tsx                   # home (hoy); luego bajo [locale]/
-│   ├── (public)/
-│   │   ├── blog/page.tsx
-│   │   ├── blog/[slug]/page.tsx
-│   │   ├── juegos/page.tsx
-│   │   ├── juegos/[slug]/page.tsx
-│   │   ├── portfolio/page.tsx
-│   │   └── login/page.tsx
-│   ├── (auth)/
-│   │   └── perfil/page.tsx
-│   └── admin/
-│       ├── layout.tsx             # guard UI admin
-│       ├── blog/page.tsx
-│       ├── games/page.tsx
-│       ├── config/page.tsx
-│       └── stats/page.tsx
+│   ├── providers.tsx
+│   ├── page.tsx                   # home (SectionBuilder)
+│   ├── (public)/                  # blog, juegos, portfolio, login
+│   ├── (auth)/perfil/
+│   └── admin/                     # layout + blog, games, config, stats
 ├── components/
-│   ├── pwa/                       # registro del service worker
-│   ├── content/                   # blog, markdown, embeds
-│   ├── arcade/                    # player Godot
-│   ├── rpg/                       # portfolio
-│   ├── home/                      # bloques del home
-│   ├── games/                     # catálogo y ficha
-│   ├── admin/                     # tablas, uploaders, builders
-│   └── layout/                    # SiteHeader, SiteFooter, Nav (mobile menu)
-├── messages/                      # i18n futuro: es.json, en.json (next-intl)
+│   ├── shared/                    # ComingSoon y piezas sin dominio
+│   ├── pwa/
+│   ├── layout/                    # SiteHeader, SiteFooter
+│   ├── home/                      # HeroBanner, SectionBuilder, …
+│   ├── content/                   # PostCard; luego MarkdownRenderer
+│   ├── games/                     # GameCartridgeCard; luego ficha
+│   ├── arcade/                    # GodotWebPlayer (después)
+│   ├── rpg/                       # SkillTree, timeline (después)
+│   └── admin/                     # tablas, uploaders (después)
+├── messages/                      # es.json (UI); en.json preparado
 ├── lib/
-│   ├── api.ts                     # cliente Nest
-│   └── supabase/                  # client, server, middleware helpers
-└── middleware.ts                  # /admin/*, /perfil (+ locale más adelante)
+│   ├── api.ts / api-types.ts / home-data.ts / messages.ts
+│   └── supabase/                  # Auth más adelante
+└── middleware.ts                  # matcher listo; guard después
 
 public/
-├── sw.js                          # service worker (no cachea el HTML de Next)
-└── icons/                         # 192, 512, maskable, apple-touch
+├── brand/                         # logo, banner
+├── icons/                         # PWA
+└── sw.js
 ```
+
+**Dónde va cada cosa:** página en `app/` (compone). Pieza de dominio en `components/<tema>/`. `PixelButton` / `PixelCard` del kit se importan en esa pieza; no hay carpeta “ui” propia. Copy de interfaz en `messages/`; vitrina editable en `settings` (API).
+
+### CSS por página / componente
+
+Solo si hace falta algo que Tailwind o Pxlkit no cubren. CSS Modules al lado del archivo:
+
+```
+app/page.tsx              → app/page.module.css
+app/(public)/blog/page.tsx → page.module.css (en esa carpeta)
+components/home/hero-banner.tsx → hero-banner.module.css
+```
+
+- `globals.css` = tema global (Pxlkit + body). No estilos de una sola ruta.
+- Una página stub sin estilos propios no lleva `.module.css` vacío.
+- Preferir clases de Tailwind / tokens del kit; el module es el escape hatch.
 
 Pxlkit: importar estilos en `globals.css` (`@import "@pxlkit/ui-kit/styles.css"`). Preferir `PixelButton`, `PixelInput`, `PixelBadge`, tablas/charts del kit antes de inventar UI.
 
