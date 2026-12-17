@@ -13,6 +13,7 @@ import {
 import { Home, Palette, Play } from '@pxlkit/ui';
 import { Scroll } from '@pxlkit/gamification';
 import type { Messages } from '@/lib/messages';
+import { InstallAppButton } from '@/components/pwa/install-app-button';
 import { PxlIcon } from '@/components/shared/pxl-icon';
 
 const links = [
@@ -23,7 +24,7 @@ const links = [
 ];
 
 const navLinkClass =
-  'inline-flex items-center gap-2 font-mono text-sm text-retro-muted transition-colors hover:text-retro-green';
+  'inline-flex items-center gap-4 font-mono text-sm text-retro-muted transition-colors hover:text-retro-green';
 
 type SiteHeaderProps = {
   messages: Messages;
@@ -61,14 +62,14 @@ function NavItem({ href, icon, children, onNavigate }: NavItemProps) {
 
 export function SiteHeader({ messages }: SiteHeaderProps) {
   const [open, setOpen] = useState(false);
-  const { nav, brand } = messages;
+  const { nav, brand, pwa } = messages;
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-retro-border/60 bg-retro-bg/85 backdrop-blur supports-[backdrop-filter]:bg-retro-bg/70">
-      <PixelContainer as="div" maxWidth="xl" padding={{ x: 'lg', y: 'none' }}>
-        <PixelCluster gap={4} align="center" justify="between" className="py-3">
+      <PixelContainer as="div" maxWidth="xl" padding={{ x: 'md', y: 'none' }}>
+        <PixelCluster gap={3} align="center" justify="between" className="py-2">
           {/* <a> nativo: evita soft-nav RSC que en algunos browsers descarga HTML. */}
-          <a href="/" className="inline-flex items-center gap-2 no-underline">
+          <a href="/" className="inline-flex shrink-0 items-center gap-1.5 no-underline">
             <Image
               src="/brand/logo.jpeg"
               alt=""
@@ -84,8 +85,8 @@ export function SiteHeader({ messages }: SiteHeaderProps) {
             </PixelBadge>
           </a>
 
-          <nav aria-label="Principal" className="hidden md:block">
-            <PixelCluster gap={5} align="center">
+          <nav aria-label="Principal" className="hidden min-w-0 md:block">
+            <PixelCluster gap={5} align="center" className="flex-nowrap">
               {links.map((link) => (
                 <NavItem key={link.href} href={link.href} icon={link.icon}>
                   {nav[link.labelKey]}
@@ -94,12 +95,23 @@ export function SiteHeader({ messages }: SiteHeaderProps) {
             </PixelCluster>
           </nav>
 
-          <PixelCluster gap={2} align="center" justify="end" className="hidden md:flex">
+          <PixelCluster
+            gap={1}
+            align="center"
+            justify="end"
+            className="hidden shrink-0 flex-nowrap md:flex"
+          >
+            <InstallAppButton
+              installLabel={pwa.install}
+              installAria={pwa.installAria}
+              iosTitle={pwa.iosTitle}
+              iosSteps={pwa.iosSteps}
+              manualTitle={pwa.manualTitle}
+              manualSteps={pwa.manualSteps}
+              closeLabel={pwa.close}
+            />
             <PixelButton tone="neutral" variant="ghost" size="sm" asChild>
               <Link href="/login">{nav.login}</Link>
-            </PixelButton>
-            <PixelButton tone="green" variant="solid" size="sm" asChild>
-              <Link href="/juegos">{nav.cta} →</Link>
             </PixelButton>
           </PixelCluster>
 
@@ -120,7 +132,7 @@ export function SiteHeader({ messages }: SiteHeaderProps) {
       {open ? (
         <nav
           id="mobile-nav"
-          className="flex flex-col gap-3 border-t border-retro-border/60 px-4 py-4 md:hidden"
+          className="flex flex-col gap-2 border-t border-retro-border/60 px-3 py-3 md:hidden"
           aria-label="Principal móvil"
         >
           {links.map((link) => (
@@ -140,11 +152,16 @@ export function SiteHeader({ messages }: SiteHeaderProps) {
           >
             {nav.login}
           </Link>
-          <PixelButton tone="green" size="sm" asChild>
-            <Link href="/juegos" onClick={() => setOpen(false)}>
-              {nav.cta} →
-            </Link>
-          </PixelButton>
+          <InstallAppButton
+            installLabel={pwa.install}
+            installAria={pwa.installAria}
+            iosTitle={pwa.iosTitle}
+            iosSteps={pwa.iosSteps}
+            manualTitle={pwa.manualTitle}
+            manualSteps={pwa.manualSteps}
+            closeLabel={pwa.close}
+            fullWidth
+          />
         </nav>
       ) : null}
     </header>

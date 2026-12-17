@@ -92,11 +92,30 @@ La web **tiene que verse y usarse bien en mobile**. No es un nice-to-have: cada 
 
 ### Instalable (PWA)
 
-La web se instala en el **escritorio** y en el **celular** como app, sin tienda: manifest, íconos y service worker.
+Hay **dos niveles** de instalación, con orígenes distintos. El navegador solo ofrece “Instalar app” para el origen donde estás; no se puede instalar la PWA de un juego desde el dominio del portal sin abrir la URL del juego.
 
-- Chrome / Edge (desktop y Android): el navegador ofrece instalar cuando el sitio cumple el manifest (en producción, por HTTPS).
-- iPhone / iPad: Compartir → Agregar a inicio. Abre sin la barra de Safari (`appleWebApp`).
+#### 1. PWA del portal (estudio) — ya en curso
+
+La web Next se instala en **escritorio** y **celular** como app del estudio: manifest, íconos y service worker en Vercel.
+
+- Chrome / Edge (desktop y Android): el navegador puede ofrecer instalar solo; **igual** la UI del portal muestra un control claro (“Instalar app” / “Agregar a inicio”) para que el usuario lo haga a mano: en Chromium con `beforeinstallprompt`; en iOS, instrucciones (Compartir → Agregar a inicio).
+- El control vive en el chrome del sitio (header, menú o footer), no es un banner agresivo en el hero. Si la app ya está instalada o el evento no está disponible, el control se oculta o pasa a modo “cómo instalar”.
+- iPhone / iPad: no hay prompt nativo programático; solo la guía manual (`appleWebApp`).
 - Al abrirla instalada hace falta red. El cache offline queda para cuando haya páginas reales: no cachear a ciegas el HTML de Next.
+
+#### 2. PWA por juego (app separada) — Etapa 6 / arcade
+
+Cada juego Godot se puede instalar como **app propia** (ícono y nombre del título), que abre **directo el juego** sin pasar por el portal.
+
+- **Hosting:** export web en Cloudflare Pages (u otro estático), no en Vercel junto al Next. La URL es la de `game_embed_url` / `gameEmbedUrl`.
+- **En el host del juego:** `manifest` + service worker propios (`display: standalone`, `start_url` del juego). El binario Godot (HTML + WASM + `.pck`) **es** la página; no es un iframe envuelto.
+- **En el portal:** no es una “mini-PWA embebida”. La ficha integra así:
+  - **Jugar** → iframe a `gameEmbedUrl` (como hoy / `GameEmbed`).
+  - **Instalar** → abre la misma URL del juego (p. ej. con `?install=1`); ahí el origen del juego dispara `beforeinstallprompt` (Chrome/Edge/Android) o se indica “Agregar a inicio” (iOS).
+- **Resultado:** N íconos (uno por juego) + el del portal. Desktop es el foco de juego; en mobile la PWA del título puede existir, pero el arcade en celu sigue siendo secundario (ver *Mobile vs arcade*).
+- JWT / logros (`postMessage` → Nest) aplican al embed y, si hace falta, a la app standalone del juego hablando con la API.
+
+Queda fuera implementar el botón Instalar y los manifests por juego hasta tener el primer export Godot estable (Etapa 6 del roadmap).
 
 ### Multilenguaje (preparar ahora, activar después)
 

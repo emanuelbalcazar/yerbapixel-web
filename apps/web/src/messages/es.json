@@ -14,6 +14,15 @@
     "openMenu": "Menú",
     "closeMenu": "Cerrar"
   },
+  "pwa": {
+    "install": "Instalar app",
+    "installAria": "Instalar YerbaPixel en este dispositivo",
+    "iosTitle": "Agregar a inicio",
+    "iosSteps": "En Safari: tocá Compartir y después Agregar a pantalla de inicio.",
+    "manualTitle": "Instalar desde el navegador",
+    "manualSteps": "En Chrome o Edge: menú ⋮ → Instalar YerbaPixel (o Instalar aplicación).",
+    "close": "Cerrar"
+  },
   "home": {
     "heroEyebrow": "Desarrollador indie · Argentina",
     "heroTitle": "Juegos que se juegan en el navegador.",
