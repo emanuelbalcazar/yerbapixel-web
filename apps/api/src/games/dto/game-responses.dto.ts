@@ -2,6 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { GameDetailDto } from './game-detail.dto.js';
 
 export class GamesPageDto {
+
     @ApiProperty({ type: [GameDetailDto] })
     items!: GameDetailDto[];
 
@@ -19,6 +20,7 @@ export class GamesPageDto {
 }
 
 export class GamesListSuccessDto {
+
     @ApiProperty({ example: true })
     success!: true;
 
@@ -27,6 +29,7 @@ export class GamesListSuccessDto {
 }
 
 export class GameDetailSuccessDto {
+
     @ApiProperty({ example: true })
     success!: true;
 
@@ -35,6 +38,7 @@ export class GameDetailSuccessDto {
 }
 
 export class GameStubSuccessDto {
+
     @ApiProperty({ example: true })
     success!: true;
 

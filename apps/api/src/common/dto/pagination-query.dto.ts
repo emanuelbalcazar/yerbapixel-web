@@ -4,6 +4,7 @@ import { IsInt, IsOptional, Max, Min } from 'class-validator';
 
 /** Query page/limit para listados públicos. */
 export class PaginationQueryDto {
+
     @ApiPropertyOptional({ example: 1, default: 1, minimum: 1 })
     @IsOptional()
     @Type(() => Number)

@@ -9,6 +9,7 @@ import { UpdatePostDto } from '../dto/update-post.dto.js';
  * Queries de Post. Devuelve la fila completa de Prisma.
  */
 export class Post {
+
     /** POST /posts — crear nuevo post (solo para admin). */
     static create(prisma: PrismaService, createPostDto: CreatePostDto): Promise<PrismaPost> {
         return prisma.post.create({ data: createPostDto });

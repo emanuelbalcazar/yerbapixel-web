@@ -8,6 +8,7 @@ import { Game } from './entities/game.entity.js';
 
 @Injectable()
 export class GamesService {
+
     constructor(private readonly prisma: PrismaService) {}
 
     create(createGameDto: CreateGameDto): Promise<GameRow> {

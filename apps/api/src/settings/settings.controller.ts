@@ -13,10 +13,7 @@ import {
 import { ApiErrorResponseDto } from '../common/dto/api-error-response.dto.js';
 import { CreateSettingDto } from './dto/create-setting.dto.js';
 import { SettingDetailDto } from './dto/setting-detail.dto.js';
-import {
-    SettingDetailSuccessDto,
-    SettingsListSuccessDto,
-} from './dto/setting-responses.dto.js';
+import { SettingDetailSuccessDto, SettingsListSuccessDto } from './dto/setting-responses.dto.js';
 import { UpdateSettingDto } from './dto/update-setting.dto.js';
 import { SettingsService } from './settings.service.js';
 

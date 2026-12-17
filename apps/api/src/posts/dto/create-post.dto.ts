@@ -2,6 +2,7 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsArray, IsBoolean, IsOptional, IsString, IsUrl } from 'class-validator';
 
 export class CreatePostDto {
+
     @ApiProperty({ example: 'my-first-post' })
     @IsString()
     slug!: string;

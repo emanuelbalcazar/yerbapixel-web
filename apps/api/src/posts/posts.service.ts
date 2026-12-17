@@ -8,6 +8,7 @@ import { Post } from './entities/post.entity.js';
 
 @Injectable()
 export class PostsService {
+
     constructor(private readonly prisma: PrismaService) {}
 
     create(createPostDto: CreatePostDto): Promise<PostRow> {

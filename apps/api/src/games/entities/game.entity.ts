@@ -9,6 +9,7 @@ import { UpdateGameDto } from '../dto/update-game.dto.js';
  * Queries de Game. Devuelve la fila completa de Prisma.
  */
 export class Game {
+
     /** POST /games — crear nuevo juego (solo para admin). */
     static create(prisma: PrismaService, createGameDto: CreateGameDto): Promise<PrismaGame> {
         return prisma.game.create({ data: createGameDto });

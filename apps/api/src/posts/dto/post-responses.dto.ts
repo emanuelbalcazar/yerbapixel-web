@@ -2,6 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { PostDetailDto } from './post-detail.dto.js';
 
 export class PostsPageDto {
+
     @ApiProperty({ type: [PostDetailDto] })
     items!: PostDetailDto[];
 
@@ -19,6 +20,7 @@ export class PostsPageDto {
 }
 
 export class PostsListSuccessDto {
+
     @ApiProperty({ example: true })
     success!: true;
 
@@ -27,6 +29,7 @@ export class PostsListSuccessDto {
 }
 
 export class PostDetailSuccessDto {
+
     @ApiProperty({ example: true })
     success!: true;
 
