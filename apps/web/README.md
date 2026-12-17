@@ -25,7 +25,9 @@ Ver `.env.example`. Solo claves públicas:
 
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-- `NEXT_PUBLIC_API_URL` — ej. `http://localhost:3001`
+- `NEXT_PUBLIC_API_URL` — base **sin** `/api` (local `http://localhost:3001` o URL de Render)
+
+Deploy: [`docs/DEPLOY.md`](../../docs/DEPLOY.md). Root Directory en Vercel = `apps/web`.
 
 **Nunca** pongas `SUPABASE_SERVICE_ROLE_KEY` acá.
 

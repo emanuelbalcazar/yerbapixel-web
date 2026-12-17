@@ -30,6 +30,7 @@ Responsive mobile-first para mirar la web; jugar en celu no es requisito (player
 | [`docs/brand/`](docs/brand/) | Logo y banner |
 | [`apps/api/README.md`](apps/api/README.md) | Prisma, envelope de respuesta, scripts API |
 | [`apps/web/README.md`](apps/web/README.md) | Arranque del front |
+| [`docs/DEPLOY.md`](docs/DEPLOY.md) | Deploy Vercel (web) + Render (API) |
 
 El Documento Maestro PDF es privado; la visión versionada vive en `docs/`.
 
@@ -140,7 +141,8 @@ Los `.env` no van a Git. Copiá `.env.example` en cada app.
 | `DIRECT_URL` | api | Pooler Session `:5432` (migraciones) |
 | `SUPABASE_URL` + service role | api | **Nunca** en el front |
 | `NEXT_PUBLIC_SUPABASE_*` | web | Anon / publishable |
-| `NEXT_PUBLIC_API_URL` | web | Ej. `http://localhost:3001/api` |
+| `NEXT_PUBLIC_API_URL` | web | Base sin `/api` (ej. `http://localhost:3001` o URL Render) |
+| `CORS_ORIGIN` | api | URL(s) de Vercel, coma-separadas |
 
 ## Etapas (resumen)
 

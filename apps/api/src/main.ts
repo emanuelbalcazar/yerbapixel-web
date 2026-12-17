@@ -8,6 +8,17 @@ import { AppModule } from './app.module.js';
 async function bootstrap(): Promise<void> {
     const app = await NestFactory.create(AppModule);
 
+    const corsOrigins = (process.env.CORS_ORIGIN ?? '')
+        .split(',')
+        .map((origin) => origin.trim())
+        .filter(Boolean);
+
+    app.enableCors({
+        // Sin CORS_ORIGIN (local): refleja cualquier origen. En Render, listá la URL de Vercel.
+        origin: corsOrigins.length > 0 ? corsOrigins : true,
+        credentials: true,
+    });
+
     app.setGlobalPrefix('api');
     app.useGlobalPipes(
         new ValidationPipe({

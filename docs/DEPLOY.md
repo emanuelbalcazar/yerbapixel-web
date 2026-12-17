@@ -1,0 +1,67 @@
+# Deploy — Vercel (web) + Render (API)
+
+Orden: **API en Render primero**, después la web en Vercel con la URL pública de la API.
+
+## 1. Render — `apps/api`
+
+1. [Render](https://dashboard.render.com) → **New** → **Blueprint** → conectá el repo `yerbapixel-web`.
+2. Usa el `render.yaml` de la raíz (`rootDir: apps/api`).
+3. Completá env (mismos valores que `.env` local):
+
+| Variable | Valor |
+| --- | --- |
+| `DATABASE_URL` | Pooler Transaction `:6543` + `?pgbouncer=true` |
+| `DIRECT_URL` | Pooler Session `:5432` |
+| `SUPABASE_URL` | `https://[ref].supabase.co` |
+| `SUPABASE_SERVICE_ROLE_KEY` | Solo en Render |
+| `CORS_ORIGIN` | URL(s) de Vercel, coma-separadas (la cargás cuando exista el front) |
+
+4. Tras el primer deploy, probá:
+   - `https://[servicio].onrender.com/api/health`
+   - `https://[servicio].onrender.com/docs`
+
+El `startCommand` corre `prisma migrate deploy` y luego `node dist/main`.
+
+**Nota free tier:** el servicio se duerme sin tráfico; el primer request puede tardar ~30–60 s.
+
+### Alternativa sin Blueprint
+
+- **Web Service** → Root Directory `apps/api`
+- Build: `npm install && npx prisma generate && npm run build`
+- Start: `npx prisma migrate deploy && npm run start:prod`
+- Health Check Path: `/api/health`
+
+## 2. Vercel — `apps/web`
+
+1. [Vercel](https://vercel.com) → **Add New Project** → importá el mismo repo.
+2. **Root Directory:** `apps/web` (Important).
+3. Framework: Next.js (auto).
+4. Env:
+
+| Variable | Valor |
+| --- | --- |
+| `NEXT_PUBLIC_API_URL` | `https://[servicio].onrender.com` (**sin** `/api`) |
+| `NEXT_PUBLIC_SUPABASE_URL` | Proyecto Supabase |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Anon key |
+
+5. Deploy. Anotá la URL (`*.vercel.app`).
+6. Volvé a Render y seteá `CORS_ORIGIN` con esa URL (y `http://localhost:3000` si querés). Redeploy de la API.
+
+### CLI (opcional)
+
+Desde `apps/web`, con sesión de Vercel:
+
+```bash
+npx vercel login
+npx vercel link   # root = apps/web
+npx vercel env add NEXT_PUBLIC_API_URL
+npx vercel --prod
+```
+
+## Checklist
+
+- [ ] Health API 200 en Render
+- [ ] Migraciones aplicadas (`prisma migrate deploy` en el start)
+- [ ] Web en Vercel carga home / juegos / blog
+- [ ] `CORS_ORIGIN` apunta al dominio de Vercel
+- [ ] Ningún `SERVICE_ROLE` en Vercel

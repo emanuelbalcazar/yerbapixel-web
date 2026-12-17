@@ -78,11 +78,14 @@ Si ya corriste `supabase-setup.sql`, después del reset volvé a ejecutarlo (RLS
 
 ### Producción / Render
 
+El Blueprint `render.yaml` (raíz del monorepo) monta el servicio con:
+
 ```bash
-npm run prisma:deploy
+npx prisma generate && npm run build
+npx prisma migrate deploy && npm run start:prod
 ```
 
-Aplica migraciones pendientes sin crear archivos nuevos.
+Manual: `npm run prisma:deploy` aplica migraciones pendientes sin crear archivos. Guía completa: [`docs/DEPLOY.md`](../../docs/DEPLOY.md).
 
 ## Formato de respuesta
 

@@ -35,9 +35,9 @@ Ver también VISION. Resumen corto:
 
 ## Ahora / siguiente
 
-1. **Etapa 1:** falta `experience` (portfolio); seed no urgente (Swagger / admin)
-2. **Etapa 2:** blog y juegos públicos; cerrar home en mobile ~390px
-3. CORS cuando el browser llame a Nest desde el cliente
+1. **Deploy:** API en Render + web en Vercel — ver [`DEPLOY.md`](DEPLOY.md)
+2. **Etapa 1:** falta `experience` (portfolio); seed no urgente (Swagger / admin)
+3. CORS vía `CORS_ORIGIN` (listo en `main.ts`); completar con la URL de Vercel
 
 ## Cómo retomar
 
