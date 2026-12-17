@@ -21,7 +21,7 @@ Portal web del estudio indie: **arcade en el navegador**, blog del estudio, port
 | Blog | `/blog`, `/blog/[slug]` | Público | Posts del estudio; **sin comentarios** |
 | Juegos | `/juegos`, `/juegos/[slug]` | Público / Auth | Catálogo, ficha, player Godot, galería, YouTube, ratings y comentarios (logueado) |
 | Portfolio | `/portfolio` | Público | Bio + timeline / skill tree (`experience_items`) |
-| Login | `/login` | Público | Supabase Auth (cuando haga falta) |
+| Login | `/login` | Admin (v1) | Sin registro público en v1; jugadores sin cuenta |
 | Perfil | `/perfil` | Logueado | XP / logros del jugador |
 | Admin | `/admin/*` | Solo admin | Blog, juegos, config visual, stats |
 
@@ -45,9 +45,9 @@ Portal web del estudio indie: **arcade en el navegador**, blog del estudio, port
 
 ## Contenido y datos
 
-- **Auth:** email/password en `auth.users`; perfil de app en `profiles` (mismo UUID). Sin password en Prisma.
+- **Auth (v1):** solo admin con email/password (Supabase). Público sin registro. Perfil admin en `/perfil`. El front no consulta tablas: perfil/rol vía Nest `/api/me`. Registro de jugadores, ban de comunidad y “Entrar” en nav → Etapa 5.
 - **Posts:** solo admin; sin hilos de comentarios; `youtube_urls` opcional (embeds en la ficha).
-- **Comentarios y ratings:** solo en **juegos**, usuario logueado.
+- **Comentarios y ratings:** solo en **juegos**, post-v1 (cuenta de jugador).
 - **Juego:** `tags` (categorías), `gallery_urls` (carrusel en Storage), `youtube_urls` (embed), `game_embed_url` (Godot).
 - **Imágenes del estudio:** bucket `game-assets` (admin). Avatares de usuario: bucket `avatars` más adelante.
 - **Home / config:** `site_settings` (JSON) + URLs de Storage. Una key por idioma: `home.es`, `home.en` (mismo shape; cambia el copy).

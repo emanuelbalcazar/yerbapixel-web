@@ -58,32 +58,37 @@ Cuando el browser llame a la API de verdad.
 
 ## Etapa 4 — Admin + API con token (Auth entra acá)
 
-**Regla:** a partir de acá, los servicios Nest van con **JWT**, excepto login/registro (y `/api/health*` de infra).
+**Regla (v1):** login **solo admin**. El público juega y navega **sin cuenta**. JWT en rutas de admin/`/me`; GETs públicos siguen abiertos.
 
 ### API
 
-- [ ] Supabase Auth + trigger `profiles` verificado
-- [ ] `SupabaseAuthGuard` en rutas de negocio (todo menos auth + health)
-- [ ] `AdminGuard` en CRUD admin
+- [x] Supabase Auth + trigger `profiles` verificado
+- [x] `SupabaseAuthGuard` + ban soft (`banned_at`) en rutas autenticadas (`/me`, `/admin/users`)
+- [x] `AdminGuard` en admin users
+- [ ] Extender JWT a resto de rutas de negocio (cuando cierre lo público)
 - [ ] CRUD admin: games, posts, settings + upload `game-assets`
-- [ ] Ir cerrando GETs que en Etapa 1 eran públicos para que exijan Bearer
+- [x] Admin users: listar + ban / unban (útil desde Etapa 5)
 
 ### Front (admin de menor → mayor complejidad)
 
-- [ ] `middleware.ts` — `/admin/*`
-- [ ] `/login` (mínimo para entrar como admin)
+- [x] `middleware.ts` — `/admin/*` y `/perfil` (solo admin)
+- [x] `/login` admin-only (sin registro; sin link en nav público)
+- [x] `/perfil` — datos, avatar, contraseña (admin)
+- [x] `/admin/users` — listado y baneo
 - [ ] `/admin/blog` — tabla + formulario + `ImageUploader` + Markdown
 - [ ] `/admin/games` — CRUD, logros, gallery/youtube/embed
 - [ ] `/admin/config` — editor `site_settings`
 - [ ] `/admin/stats` — charts (puede esperar a tener datos de Etapa 6)
-- [ ] Usuario `role = admin`
+- [x] Usuario `role = admin` (promoción manual en DB / Studio)
 
 ## Etapa 5 — Jugadores (páginas + interacción)
 
+**Fuera de v1.** Acá entra registro público y la comunidad.
+
 ### Front
 
-- [ ] `/login` completo (registro + sesión)
-- [ ] `/perfil` — HUD, XP, medallas
+- [ ] Registro público + “Entrar” en nav
+- [ ] `/perfil` de jugador — HUD, XP, medallas
 - [ ] En ficha de juego: estrellas (1–5) + lista/form de comentarios
 
 ### API
@@ -107,9 +112,9 @@ Cuando el browser llame a la API de verdad.
 
 ## Fuera de alcance por ahora
 
+- Registro / cuentas de jugador (v1 sin auth pública)
 - Comentarios en blog
 - Multi-autor de posts
-- Avatares de usuario (bucket `avatars` cuando haga falta)
 - App móvil nativa
 
 ## Cómo usar este archivo
