@@ -125,6 +125,9 @@ src/
 │   ├── filters/         # ApiExceptionFilter
 │   ├── interceptors/    # ApiResponseInterceptor
 │   └── interfaces/      # contratos request / response
+├── auth/                # SupabaseService, AuthGuard, AdminGuard
+├── me/                  # GET/PATCH /api/me
+├── users/               # GET/PATCH /api/admin/users (ban)
 ├── games/               # GET /api/games
 ├── health/              # GET /api/health
 ├── prisma/              # PrismaModule + PrismaService

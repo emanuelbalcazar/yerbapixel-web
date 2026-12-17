@@ -9,9 +9,12 @@ CREATE TABLE "profiles" (
     "id" UUID NOT NULL,
     "username" TEXT NOT NULL,
     "name" TEXT NOT NULL,
+    "description" TEXT,
     "avatar_url" TEXT,
     "role" "Role" NOT NULL DEFAULT 'user',
+    "banned_at" TIMESTAMPTZ,
     "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updated_at" TIMESTAMPTZ NOT NULL,
 
     CONSTRAINT "profiles_pkey" PRIMARY KEY ("id")
 );
@@ -175,4 +178,3 @@ ALTER TABLE "game_views" ADD CONSTRAINT "game_views_game_id_fkey" FOREIGN KEY ("
 
 -- AddForeignKey
 ALTER TABLE "game_views" ADD CONSTRAINT "game_views_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "profiles"("id") ON DELETE SET NULL ON UPDATE CASCADE;
-

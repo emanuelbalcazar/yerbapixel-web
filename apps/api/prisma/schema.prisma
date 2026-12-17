@@ -14,14 +14,22 @@ enum Role {
   admin
 }
 
-// Perfil de usuario
+// Perfil de usuario (Auth guarda email/password; acá los datos de la ficha)
 model Profile {
-  id               String            @id @db.Uuid
-  username         String            @unique
-  name             String
-  avatarUrl        String?           @map("avatar_url")
-  role             Role              @default(user)
-  createdAt        DateTime          @default(now()) @map("created_at") @db.Timestamptz()
+  id          String  @id @db.Uuid
+  /// Apodo único (@handle)
+  username    String  @unique
+  /// Nombre para mostrar
+  name        String
+  /// Bio / descripción libre
+  description String? @db.Text
+  /// URL pública en bucket avatars
+  avatarUrl   String? @map("avatar_url")
+  role        Role    @default(user)
+  /// null = activo; set = baneo soft (no borra Auth)
+  bannedAt    DateTime? @map("banned_at") @db.Timestamptz()
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz()
   userAchievements UserAchievement[]
   ratings          Rating[]
   comments         Comment[]
