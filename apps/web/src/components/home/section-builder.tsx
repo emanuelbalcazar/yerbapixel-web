@@ -1,3 +1,4 @@
+import { AboutStudio } from '@/components/home/about-studio';
 import { FeaturedGames } from '@/components/home/featured-games';
 import { HeroBanner } from '@/components/home/hero-banner';
 import { HomeCta } from '@/components/home/home-cta';
@@ -20,6 +21,7 @@ export function SectionBuilder({
 }: SectionBuilderProps) {
   const sections = home?.sections ?? [
     'hero',
+    'about',
     'featuredGames',
     'latestPosts',
     'cta',
@@ -60,6 +62,16 @@ export function SectionBuilder({
                   hero?.meta?.length ? hero.meta : messages.home.heroMeta
                 }
                 imageUrl={hero?.imageUrl}
+              />
+            );
+          case 'about':
+            return (
+              <AboutStudio
+                key={section}
+                eyebrow={messages.home.aboutEyebrow}
+                title={messages.home.aboutTitle}
+                intro={messages.home.aboutIntro}
+                items={messages.home.aboutItems}
               />
             );
           case 'featuredGames':

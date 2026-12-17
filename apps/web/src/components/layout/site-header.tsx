@@ -2,24 +2,62 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
+import type { PxlKitData } from '@pxlkit/core';
 import {
   PixelBadge,
   PixelButton,
   PixelCluster,
   PixelContainer,
 } from '@pxlkit/ui-kit';
+import { Home, Palette, Play } from '@pxlkit/ui';
+import { Scroll } from '@pxlkit/gamification';
 import type { Messages } from '@/lib/messages';
+import { PxlIcon } from '@/components/shared/pxl-icon';
 
 const links = [
-  { href: '/juegos', labelKey: 'games' as const },
-  { href: '/blog', labelKey: 'blog' as const },
-  { href: '/portfolio', labelKey: 'portfolio' as const },
+  { href: '/', labelKey: 'home' as const, icon: Home },
+  { href: '/juegos', labelKey: 'games' as const, icon: Play },
+  { href: '/blog', labelKey: 'blog' as const, icon: Scroll },
+  { href: '/portfolio', labelKey: 'portfolio' as const, icon: Palette },
 ];
+
+const navLinkClass =
+  'inline-flex items-center gap-2 font-mono text-sm text-retro-muted transition-colors hover:text-retro-green';
 
 type SiteHeaderProps = {
   messages: Messages;
 };
+
+type NavItemProps = {
+  href: string;
+  icon: PxlKitData;
+  children: ReactNode;
+  onNavigate?: () => void;
+};
+
+function NavItem({ href, icon, children, onNavigate }: NavItemProps) {
+  const content = (
+    <>
+      <PxlIcon icon={icon} size={14} className="shrink-0" />
+      {children}
+    </>
+  );
+
+  if (href === '/') {
+    return (
+      <a href="/" className={navLinkClass} onClick={onNavigate}>
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <Link href={href} className={navLinkClass} onClick={onNavigate}>
+      {content}
+    </Link>
+  );
+}
 
 export function SiteHeader({ messages }: SiteHeaderProps) {
   const [open, setOpen] = useState(false);
@@ -29,31 +67,29 @@ export function SiteHeader({ messages }: SiteHeaderProps) {
     <header className="sticky top-0 z-40 w-full border-b border-retro-border/60 bg-retro-bg/85 backdrop-blur supports-[backdrop-filter]:bg-retro-bg/70">
       <PixelContainer as="div" maxWidth="xl" padding={{ x: 'lg', y: 'none' }}>
         <PixelCluster gap={4} align="center" justify="between" className="py-3">
-          <Link href="/" className="inline-flex items-center gap-2 no-underline">
+          {/* <a> nativo: evita soft-nav RSC que en algunos browsers descarga HTML. */}
+          <a href="/" className="inline-flex items-center gap-2 no-underline">
             <Image
               src="/brand/logo.jpeg"
-              alt={brand.name}
+              alt=""
               width={28}
               height={28}
-              className="size-7"
+              className="pointer-events-none size-7"
               priority
+              draggable={false}
             />
             <span className="font-pixel text-sm text-retro-text">{brand.name}</span>
             <PixelBadge tone="green" size="sm">
               {brand.badge}
             </PixelBadge>
-          </Link>
+          </a>
 
           <nav aria-label="Principal" className="hidden md:block">
             <PixelCluster gap={5} align="center">
               {links.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="font-mono text-sm text-retro-muted transition-colors hover:text-retro-green"
-                >
+                <NavItem key={link.href} href={link.href} icon={link.icon}>
                   {nav[link.labelKey]}
-                </Link>
+                </NavItem>
               ))}
             </PixelCluster>
           </nav>
@@ -88,14 +124,14 @@ export function SiteHeader({ messages }: SiteHeaderProps) {
           aria-label="Principal móvil"
         >
           {links.map((link) => (
-            <Link
+            <NavItem
               key={link.href}
               href={link.href}
-              className="font-mono text-sm text-retro-muted"
-              onClick={() => setOpen(false)}
+              icon={link.icon}
+              onNavigate={() => setOpen(false)}
             >
               {nav[link.labelKey]}
-            </Link>
+            </NavItem>
           ))}
           <Link
             href="/login"

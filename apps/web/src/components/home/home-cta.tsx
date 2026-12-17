@@ -30,7 +30,7 @@ export function HomeCta({
     <PixelContainer
       as="section"
       maxWidth="xl"
-      padding="lg"
+      padding={{ x: 'lg', y: 'md' }}
       aria-labelledby="home-cta-title"
     >
       <PixelCard tone="green" className="px-6 py-10 text-center sm:px-10">

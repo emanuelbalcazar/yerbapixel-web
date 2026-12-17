@@ -42,7 +42,7 @@ export function HeroBanner({
       headline={title}
       subline={subtitle}
       tone="green"
-      minHeight="lg"
+      minHeight="md"
       primaryCta={
         <PixelButton tone="green" size="lg" asChild>
           <Link href={ctaHref}>{ctaLabel}</Link>

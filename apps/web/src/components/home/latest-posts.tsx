@@ -29,7 +29,7 @@ export function LatestPosts({
     <PixelContainer
       as="section"
       maxWidth="xl"
-      padding="lg"
+      padding={{ x: 'lg', y: 'md' }}
       aria-labelledby="latest-posts-title"
     >
       <PixelSectionHeader
@@ -48,7 +48,7 @@ export function LatestPosts({
         }
       />
 
-      <div className="mt-10">
+      <div className="mt-6">
         {posts.length === 0 ? (
           <p className="font-mono text-sm text-retro-muted">{emptyLabel}</p>
         ) : (

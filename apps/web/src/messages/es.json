@@ -15,13 +15,13 @@
     "closeMenu": "Cerrar"
   },
   "home": {
-    "heroEyebrow": "Estudio indie · arcade en el navegador",
-    "heroTitle": "Juegos pixel que se juegan en un clic.",
-    "heroSubtitle": "YerbaPixel Games arma arcade, blog y portfolio en un mismo portal. Sin installs: abrís, jugás y volvés.",
+    "heroEyebrow": "Desarrollador indie · Argentina",
+    "heroTitle": "Juegos que se juegan en el navegador.",
+    "heroSubtitle": "Abrí un cartucho en el navegador, seguí la bitácora del estudio y explorá el portfolio. Sin descargas, sin fricción: jugás y volvés.",
     "heroCta": "Ver juegos →",
     "heroSecondaryCta": "Leer el blog",
     "heroMeta": [
-      "Gratis en el browser",
+      "Gratis en el navegador",
       "Desarrollador independiente",
       "Hecho en Argentina"
     ],
@@ -38,7 +38,32 @@
     "ctaTitle": "Abrí un cartucho y sumate al portal.",
     "ctaSubtitle": "Arcade en el navegador, blog del estudio y portfolio pixel. Sin cuenta para jugar.",
     "ctaPrimary": "Ver juegos →",
-    "ctaSecondary": "Portfolio"
+    "ctaSecondary": "Portfolio",
+    "aboutEyebrow": "Acerca de",
+    "aboutTitle": "YerbaPixel Games",
+    "aboutIntro": "Bienvenidos a YerbaPixel Games. Mi nombre es Emanuel y uso este espacio para publicar avances del videojuego de plataformas que estoy creando (y de futuros juegos).",
+    "aboutItems": [
+      {
+        "question": "¿Cuál es el origen?",
+        "answer": "Siempre quise hacer un videojuego propio: me gusta jugarlos y esta vez me puse manos a la obra para empezar el proyecto."
+      },
+      {
+        "question": "¿Por qué YerbaPixel Games?",
+        "answer": "Espero poder ir desarrollando y publicando distintos lanzamientos con el tiempo. Por eso necesitaba un perfil independiente donde iniciar este proceso."
+      },
+      {
+        "question": "¿A qué se debe el nombre?",
+        "answer": "La yerba es un clásico de Argentina; Pixel apunta a la temática informática y de videojuegos; Games cierra la idea: un perfil dedicado solo a juegos."
+      },
+      {
+        "question": "¿Existe un equipo de trabajo?",
+        "answer": "No: por ahora soy yo solo, a pura voluntad y ganas, de forma independiente y libre. Eso me permite no estar atado a tiempos ni presiones."
+      },
+      {
+        "question": "¿Habran otros tipos de software en el futuro?",
+        "answer": "Por el momento solo considero videojuegos y complementos; pero en el futuro podría agregar otros tipos de software, como aplicaciones web, APIs, etc."
+      }
+    ]
   },
   "pages": {
     "blog": {

@@ -97,5 +97,7 @@ export type HomeSettingValue = {
   };
   featuredGameSlugs?: string[];
   latestPostsLimit?: number;
-  sections?: Array<"hero" | "featuredGames" | "latestPosts" | "cta">;
+  sections?: Array<
+    "hero" | "about" | "featuredGames" | "latestPosts" | "cta"
+  >;
 };

@@ -25,7 +25,7 @@ export function FeaturedGames({
     <PixelContainer
       as="section"
       maxWidth="xl"
-      padding="lg"
+      padding={{ x: 'lg', y: 'md' }}
       aria-labelledby="featured-games-title"
     >
       <PixelSectionHeader
@@ -39,7 +39,7 @@ export function FeaturedGames({
         titleTone="green"
       />
 
-      <div className="mt-10">
+      <div className="mt-6">
         {games.length === 0 ? (
           <p className="font-mono text-sm text-retro-muted">{emptyLabel}</p>
         ) : (

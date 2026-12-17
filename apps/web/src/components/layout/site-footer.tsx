@@ -29,16 +29,17 @@ export function SiteFooter({ messages }: SiteFooterProps) {
       <PixelContainer as="div" maxWidth="xl" padding="lg">
         <PixelGrid cols={{ base: 1, sm: 2, lg: 3 }} gap={8}>
           <PixelStack gap={3} align="start">
-            <Link href="/" className="inline-flex items-center gap-2 no-underline">
+            <a href="/" className="inline-flex items-center gap-2 no-underline">
               <Image
                 src="/brand/logo.jpeg"
-                alt={brand.name}
+                alt=""
                 width={28}
                 height={28}
-                className="size-7"
+                className="pointer-events-none size-7"
+                draggable={false}
               />
               <span className="font-pixel text-sm text-retro-text">{brand.name}</span>
-            </Link>
+            </a>
             <p className="max-w-[28ch] font-mono text-xs leading-relaxed text-retro-muted">
               {footer.tagline}
             </p>
