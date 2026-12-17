@@ -4,6 +4,7 @@ App: `apps/web` (Next.js App Router + `@pxlkit/ui-kit` + Tailwind v4).
 Consume `NEXT_PUBLIC_API_URL` (Nest). Auth con Supabase solo cuando entren las etapas de admin/jugadores.
 
 **Obligatorio:** diseño **responsive / mobile-first** (usable en teléfono).  
+**Obligatorio:** instalable como **PWA** en escritorio y celular — ver [`VISION.md`](VISION.md).  
 **Preparar:** soporte **multilenguaje** (i18n) sin implementarlo completo aún — ver [`VISION.md`](VISION.md).
 
 ## Estructura de carpetas (objetivo)
@@ -11,6 +12,7 @@ Consume `NEXT_PUBLIC_API_URL` (Nest). Auth con Supabase solo cuando entren las e
 ```
 apps/web/src/
 ├── app/
+│   ├── manifest.ts                # PWA: nombre, íconos, standalone
 │   ├── layout.tsx                 # shell, nav, providers
 │   ├── page.tsx                   # home (hoy); luego bajo [locale]/
 │   ├── (public)/
@@ -29,6 +31,7 @@ apps/web/src/
 │       ├── config/page.tsx
 │       └── stats/page.tsx
 ├── components/
+│   ├── pwa/                       # registro del service worker
 │   ├── content/                   # blog, markdown, embeds
 │   ├── arcade/                    # player Godot
 │   ├── rpg/                       # portfolio
@@ -41,6 +44,10 @@ apps/web/src/
 │   ├── api.ts                     # cliente Nest
 │   └── supabase/                  # client, server, middleware helpers
 └── middleware.ts                  # /admin/*, /perfil (+ locale más adelante)
+
+public/
+├── sw.js                          # service worker (no cachea el HTML de Next)
+└── icons/                         # 192, 512, maskable, apple-touch
 ```
 
 Pxlkit: importar estilos en `globals.css` (`@import "@pxlkit/ui-kit/styles.css"`). Preferir `PixelButton`, `PixelInput`, `PixelBadge`, tablas/charts del kit antes de inventar UI.

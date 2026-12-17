@@ -90,6 +90,14 @@ La web **tiene que verse y usarse bien en mobile**. No es un nice-to-have: cada 
 
 **Mobile vs arcade:** en el celular **probablemente no se pueda jugar** el embed Godot (límites de WebGL/controles/navegador). Eso está bien. En mobile el objetivo es **consultar**: home, blog, catálogo, ficha (info, galería, YouTube), portfolio. El player puede ocultarse, mostrarse como “mejor en desktop” o degradar con CTA; la información de la ficha sigue siendo usable.
 
+### Instalable (PWA)
+
+La web se instala en el **escritorio** y en el **celular** como app, sin tienda: manifest, íconos y service worker.
+
+- Chrome / Edge (desktop y Android): el navegador ofrece instalar cuando el sitio cumple el manifest (en producción, por HTTPS).
+- iPhone / iPad: Compartir → Agregar a inicio. Abre sin la barra de Safari (`appleWebApp`).
+- Al abrirla instalada hace falta red. El cache offline queda para cuando haya páginas reales: no cachear a ciegas el HTML de Next.
+
 ### Multilenguaje (preparar ahora, activar después)
 
 Dejar la app **lista para i18n** sin traducir todo aún. Convención:

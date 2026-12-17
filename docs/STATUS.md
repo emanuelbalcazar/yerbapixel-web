@@ -17,6 +17,7 @@ Orden: **fácil → difícil** (público primero; auth y arcade al final).
 - `GET /api/health` y `GET /api/health/db`
 - `common/interfaces` para contratos
 - Docs: VISION, ROADMAP, FRONTEND, STATUS; READMEs api/web
+- Web instalable como PWA (manifest, íconos, service worker). Sin cache offline.
 
 ## Decisiones vigentes
 
@@ -28,6 +29,7 @@ Ver también VISION. Resumen corto:
 - **Posteriormente:** toda la API Nest con Bearer JWT salvo login/registro (+ health infra)
 - **Responsive obligatorio** (mobile-first): ver info/blog/web; **jugar en celu no es requisito** (player desktop)
 - **i18n preparado** (messages/locale), activar idiomas después
+- **PWA:** se instala en escritorio y celular. El service worker no cachea páginas. Offline, más adelante.
 - Pooler Supabase `aws-2-…` (6543 + 5432 session)
 
 ## Ahora / siguiente

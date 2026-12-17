@@ -46,7 +46,7 @@ src/
 
 Hoy está el scaffold de Next; la Etapa 2 del roadmap arma la web pública.
 
-**Requisitos:** responsive (mobile sí o sí) para home, blog, catálogo y fichas. Jugar el arcade en el celu **no** es obligatorio (mejor en desktop). **Preparar** multilenguaje (`messages/`, futuro `next-intl`) sin bloquear el MVP en español.
+**Requisitos:** responsive (mobile sí o sí) para home, blog, catálogo y fichas. Jugar el arcade en el celu **no** es obligatorio (mejor en desktop). **Instalable como PWA** en escritorio y celular (`app/manifest.ts`, `public/icons/`, `public/sw.js`). El service worker se registra en producción y no cachea el HTML. **Preparar** multilenguaje (`messages/`, futuro `next-intl`) sin bloquear el MVP en español.
 
 ## Scripts útiles
 

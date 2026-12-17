@@ -31,6 +31,7 @@ Sin login. Detalle y justificación del orden: [`FRONTEND.md`](FRONTEND.md).
 
 ### Setup front
 
+- [x] PWA instalable: `manifest.ts`, íconos, `sw.js` (offline completo, después)
 - [ ] `@pxlkit/ui-kit` + estilos en `globals.css`
 - [ ] `lib/api.ts` (cliente Nest)
 - [ ] `components/layout` — `SiteHeader`, `SiteFooter`, nav **responsive** (menú mobile)
