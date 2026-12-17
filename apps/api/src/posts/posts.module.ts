@@ -1,9 +1,10 @@
 import { Module } from '@nestjs/common';
-import { PostsService } from './posts.service.js';
+import { AdminPostsController } from './admin-posts.controller.js';
 import { PostsController } from './posts.controller.js';
+import { PostsService } from './posts.service.js';
 
 @Module({
-    controllers: [PostsController],
+    controllers: [PostsController, AdminPostsController],
     providers: [PostsService],
 })
 export class PostsModule {}

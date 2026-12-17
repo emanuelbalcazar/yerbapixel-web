@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { AdminStatsModule } from './admin-stats/admin-stats.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { HealthModule } from './health/health.module.js';
 import { MeModule } from './me/me.module.js';
@@ -23,6 +24,8 @@ import { UsersModule } from './users/users.module.js';
         SettingsModule,
         MeModule,
         UsersModule,
+        AdminStatsModule,
     ],
 })
 export class AppModule {}
+

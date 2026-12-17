@@ -10,9 +10,16 @@ import { UpdatePostDto } from '../dto/update-post.dto.js';
  */
 export class Post {
 
-    /** POST /posts — crear nuevo post (solo para admin). */
+    /** POST /admin/posts — crear post. */
     static create(prisma: PrismaService, createPostDto: CreatePostDto): Promise<PrismaPost> {
-        return prisma.post.create({ data: createPostDto });
+        const publishedAt =
+            createPostDto.isPublished === true ? new Date() : undefined;
+        return prisma.post.create({
+            data: {
+                ...createPostDto,
+                ...(publishedAt ? { publishedAt } : {}),
+            },
+        });
     }
 
     /** GET /posts — publicados, por fecha, paginado. */
@@ -21,7 +28,24 @@ export class Post {
         page = 1,
         limit = 9,
     ): Promise<Paginated<PrismaPost>> {
-        const where = { isPublished: true };
+        return Post.list(prisma, page, limit, { isPublished: true });
+    }
+
+    /** GET /admin/posts — todos (borrador + publicado). */
+    static findAll(
+        prisma: PrismaService,
+        page = 1,
+        limit = 20,
+    ): Promise<Paginated<PrismaPost>> {
+        return Post.list(prisma, page, limit);
+    }
+
+    private static async list(
+        prisma: PrismaService,
+        page: number,
+        limit: number,
+        where: { isPublished?: boolean } = {},
+    ): Promise<Paginated<PrismaPost>> {
         const total = await prisma.post.count({ where });
         const totalPages = total === 0 ? 0 : Math.ceil(total / limit);
         const safePage = totalPages === 0 ? 1 : Math.min(Math.max(1, page), totalPages);
@@ -47,15 +71,29 @@ export class Post {
         return row;
     }
 
-    /** PATCH /posts/:id — actualizar post (solo para admin). */
-    static update(
+    /** GET /admin/posts/:id — por UUID (incluye borrador). */
+    static async findById(prisma: PrismaService, id: string): Promise<PrismaPost> {
+        const row = await prisma.post.findUnique({ where: { id } });
+        if (!row) {
+            throw new NotFoundException(`Post not found: ${id}`);
+        }
+        return row;
+    }
+
+    /** PATCH /admin/posts/:id — actualizar; al publicar setea publishedAt. */
+    static async update(
         prisma: PrismaService,
         id: string,
         updatePostDto: UpdatePostDto,
     ): Promise<PrismaPost> {
+        const existing = await Post.findById(prisma, id);
+        const publishing = updatePostDto.isPublished === true && !existing.isPublished;
         return prisma.post.update({
             where: { id },
-            data: updatePostDto,
+            data: {
+                ...updatePostDto,
+                ...(publishing ? { publishedAt: new Date() } : {}),
+            },
         });
     }
 

@@ -15,8 +15,16 @@ export class PostsService {
         return Post.create(this.prisma, createPostDto);
     }
 
+    findAll(page?: number, limit?: number): Promise<Paginated<PostRow>> {
+        return Post.findAll(this.prisma, page, limit);
+    }
+
     findPublished(page?: number, limit?: number): Promise<Paginated<PostRow>> {
         return Post.findPublished(this.prisma, page, limit);
+    }
+
+    findById(id: string): Promise<PostRow> {
+        return Post.findById(this.prisma, id);
     }
 
     findPublishedBySlug(slug: string): Promise<PostRow> {

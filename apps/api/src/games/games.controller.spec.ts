@@ -6,11 +6,8 @@ import { GamesService } from './games.service.js';
 describe('GamesController', () => {
     let controller: GamesController;
     const gamesService = {
-        create: vi.fn(),
         findPublished: vi.fn(),
         findPublishedBySlug: vi.fn(),
-        update: vi.fn(),
-        remove: vi.fn(),
     };
 
     beforeEach(async () => {
@@ -37,20 +34,5 @@ describe('GamesController', () => {
 
         await expect(controller.findOne('pixel-runner')).resolves.toEqual(game);
         expect(gamesService.findPublishedBySlug).toHaveBeenCalledWith('pixel-runner');
-    });
-
-    it('create / update / remove delegan', async () => {
-        const dto = { slug: 'x', title: 'X' };
-        gamesService.create.mockResolvedValue(dto);
-        gamesService.update.mockResolvedValue(dto);
-        gamesService.remove.mockResolvedValue(dto);
-
-        await controller.create(dto as never);
-        await controller.update('id-1', { title: 'Y' } as never);
-        await controller.remove('id-1');
-
-        expect(gamesService.create).toHaveBeenCalledWith(dto);
-        expect(gamesService.update).toHaveBeenCalledWith('id-1', { title: 'Y' });
-        expect(gamesService.remove).toHaveBeenCalledWith('id-1');
     });
 });

@@ -6,11 +6,8 @@ import { PostsService } from './posts.service.js';
 describe('PostsController', () => {
     let controller: PostsController;
     const postsService = {
-        create: vi.fn(),
         findPublished: vi.fn(),
         findPublishedBySlug: vi.fn(),
-        update: vi.fn(),
-        remove: vi.fn(),
     };
 
     beforeEach(async () => {
@@ -37,20 +34,5 @@ describe('PostsController', () => {
 
         await expect(controller.findPublishedBySlug('primer-post')).resolves.toEqual(post);
         expect(postsService.findPublishedBySlug).toHaveBeenCalledWith('primer-post');
-    });
-
-    it('create / update / remove delegan', async () => {
-        const dto = { slug: 'x', title: 'X' };
-        postsService.create.mockResolvedValue(dto);
-        postsService.update.mockResolvedValue(dto);
-        postsService.remove.mockResolvedValue(dto);
-
-        await controller.create(dto as never);
-        await controller.update('id-1', { title: 'Y' } as never);
-        await controller.remove('id-1');
-
-        expect(postsService.create).toHaveBeenCalledWith(dto);
-        expect(postsService.update).toHaveBeenCalledWith('id-1', { title: 'Y' });
-        expect(postsService.remove).toHaveBeenCalledWith('id-1');
     });
 });

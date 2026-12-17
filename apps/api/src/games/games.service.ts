@@ -15,8 +15,16 @@ export class GamesService {
         return Game.create(this.prisma, createGameDto);
     }
 
+    findAll(page?: number, limit?: number): Promise<Paginated<GameRow>> {
+        return Game.findAll(this.prisma, page, limit);
+    }
+
     findPublished(page?: number, limit?: number): Promise<Paginated<GameRow>> {
         return Game.findPublished(this.prisma, page, limit);
+    }
+
+    findById(id: string): Promise<GameRow> {
+        return Game.findById(this.prisma, id);
     }
 
     findPublishedBySlug(slug: string): Promise<GameRow> {
