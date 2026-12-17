@@ -1,17 +1,32 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { GameDetailDto } from './game-detail.dto.js';
 
-export class GamesListSuccessDto {
+export class GamesPageDto {
+    @ApiProperty({ type: [GameDetailDto] })
+    items!: GameDetailDto[];
 
+    @ApiProperty({ example: 1 })
+    page!: number;
+
+    @ApiProperty({ example: 9 })
+    limit!: number;
+
+    @ApiProperty({ example: 12 })
+    total!: number;
+
+    @ApiProperty({ example: 2 })
+    totalPages!: number;
+}
+
+export class GamesListSuccessDto {
     @ApiProperty({ example: true })
     success!: true;
 
-    @ApiProperty({ type: [GameDetailDto] })
-    data!: GameDetailDto[];
+    @ApiProperty({ type: GamesPageDto })
+    data!: GamesPageDto;
 }
 
 export class GameDetailSuccessDto {
-
     @ApiProperty({ example: true })
     success!: true;
 
@@ -20,7 +35,6 @@ export class GameDetailSuccessDto {
 }
 
 export class GameStubSuccessDto {
-
     @ApiProperty({ example: true })
     success!: true;
 

@@ -19,9 +19,10 @@ async function loadOptionalSetting(key: string): Promise<HomeSettingValue | unde
   }
 }
 
-async function loadList<T>(loader: () => Promise<T[]>): Promise<T[]> {
+async function loadFeaturedGames(limit: number): Promise<Game[]> {
   try {
-    return await loader();
+    const page = await getGames({ page: 1, limit });
+    return page.items;
   } catch {
     return [];
   }
@@ -41,7 +42,7 @@ export async function loadHomePageData(locale = "es"): Promise<HomePageData> {
   const home = await loadOptionalSetting(`home.${locale}`);
   const postsLimit = home?.latestPostsLimit ?? 3;
   const [games, posts] = await Promise.all([
-    loadList(getGames),
+    loadFeaturedGames(6),
     loadLatestPosts(postsLimit),
   ]);
 

@@ -1,9 +1,9 @@
 import type {
   ApiSuccessResponse,
   Game,
+  ListQuery,
   Paginated,
   Post,
-  PostsQuery,
   SiteSetting,
 } from "./api-types";
 
@@ -36,16 +36,24 @@ async function apiFetch<T>(path: string): Promise<T> {
   return body.data;
 }
 
-export function getGames() {
-  return apiFetch<Game[]>("/games");
-}
-
-export function getPosts(query: PostsQuery = {}) {
+function withQuery(path: string, query: ListQuery = {}): string {
   const params = new URLSearchParams();
   if (query.page != null) params.set("page", String(query.page));
   if (query.limit != null) params.set("limit", String(query.limit));
   const qs = params.toString();
-  return apiFetch<Paginated<Post>>(`/posts${qs ? `?${qs}` : ""}`);
+  return qs ? `${path}?${qs}` : path;
+}
+
+export function getGames(query: ListQuery = {}) {
+  return apiFetch<Paginated<Game>>(withQuery("/games", query));
+}
+
+export function getGameBySlug(slug: string) {
+  return apiFetch<Game>(`/games/${encodeURIComponent(slug)}`);
+}
+
+export function getPosts(query: ListQuery = {}) {
+  return apiFetch<Paginated<Post>>(withQuery("/posts", query));
 }
 
 export function getPostBySlug(slug: string) {

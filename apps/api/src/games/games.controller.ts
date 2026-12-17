@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from '@nestjs/common';
 import {
     ApiBadRequestResponse,
     ApiCreatedResponse,
@@ -11,11 +11,13 @@ import {
     ApiTags,
 } from '@nestjs/swagger';
 import { ApiErrorResponseDto } from '../common/dto/api-error-response.dto.js';
+import { PaginationQueryDto } from '../common/dto/pagination-query.dto.js';
 import { CreateGameDto } from './dto/create-game.dto.js';
 import { GameDetailDto } from './dto/game-detail.dto.js';
 import {
     GameDetailSuccessDto,
     GamesListSuccessDto,
+    GamesPageDto,
     GameStubSuccessDto,
 } from './dto/game-responses.dto.js';
 import { UpdateGameDto } from './dto/update-game.dto.js';
@@ -24,6 +26,7 @@ import { GamesService } from './games.service.js';
 @ApiTags('games')
 @ApiExtraModels(
     GameDetailDto,
+    GamesPageDto,
     GamesListSuccessDto,
     GameDetailSuccessDto,
     GameStubSuccessDto,
@@ -31,7 +34,6 @@ import { GamesService } from './games.service.js';
 )
 @Controller('games')
 export class GamesController {
-
     constructor(private readonly gamesService: GamesService) {}
 
     @Post()
@@ -43,11 +45,12 @@ export class GamesController {
     }
 
     @Get()
-    @ApiOperation({ summary: 'Listar todos los juegos publicados' })
+    @ApiOperation({ summary: 'Listar juegos publicados (paginado)' })
     @ApiOkResponse({ type: GamesListSuccessDto })
+    @ApiBadRequestResponse({ type: ApiErrorResponseDto })
     @ApiInternalServerErrorResponse({ type: ApiErrorResponseDto })
-    findPublished() {
-        return this.gamesService.findPublished();
+    findPublished(@Query() query: PaginationQueryDto) {
+        return this.gamesService.findPublished(query.page, query.limit);
     }
 
     @Get(':slug')

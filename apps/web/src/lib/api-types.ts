@@ -12,10 +12,13 @@ export type Paginated<T> = {
   totalPages: number;
 };
 
-export type PostsQuery = {
+export type ListQuery = {
   page?: number;
   limit?: number;
 };
+
+/** @deprecated Usar ListQuery */
+export type PostsQuery = ListQuery;
 
 export type Game = {
   id: string;
@@ -33,6 +36,30 @@ export type Game = {
   sortOrder: number;
   createdAt: string;
   updatedAt: string;
+};
+
+/**
+ * Resumen de ratings de la ficha.
+ * `average` = promedio de todos los `Rating.score` del juego (lo calcula la API).
+ */
+export type GameRatingSummary = {
+  average: number | null;
+  count: number;
+  userScore: number | null;
+};
+
+/** Comentario de ficha de juego (score viene del Rating del mismo usuario). */
+export type GameComment = {
+  id: string;
+  content: string;
+  createdAt: string;
+  /** 1–5 si el autor puntuó el juego; null si solo comentó. */
+  score: number | null;
+  author: {
+    username: string;
+    name: string;
+    avatarUrl: string | null;
+  };
 };
 
 export type Post = {

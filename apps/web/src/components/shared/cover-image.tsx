@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
+import { isUsableMediaUrl } from '@/lib/media-url';
 
 export const COVER_FALLBACK = '/brand/banner.jpeg';
 
@@ -11,33 +12,20 @@ type CoverImageProps = {
   sizes: string;
   className?: string;
   priority?: boolean;
+  /** Si es false, no usa el banner de marca y avisa con onLoadError. */
+  fallback?: boolean;
+  onLoadError?: () => void;
 };
 
 function isLocalPath(src: string): boolean {
   return src.startsWith('/');
 }
 
-function resolveSrc(src?: string | null): string {
-  const value = src?.trim();
-  if (!value) {
-    return COVER_FALLBACK;
+function resolveSrc(src: string | null | undefined, useFallback: boolean): string | null {
+  if (!isUsableMediaUrl(src)) {
+    return useFallback ? COVER_FALLBACK : null;
   }
-
-  if (isLocalPath(value)) {
-    return value;
-  }
-
-  try {
-    const host = new URL(value).hostname.replace(/^www\./, '');
-    // Placeholders de Swagger / docs: no existen, van directo al fallback.
-    if (host === 'example.com' || host.endsWith('.example.com')) {
-      return COVER_FALLBACK;
-    }
-  } catch {
-    return COVER_FALLBACK;
-  }
-
-  return value;
+  return src!.trim();
 }
 
 /** Cover con fallback local si falta la URL o si la imagen falla al cargar. */
@@ -47,15 +35,36 @@ export function CoverImage({
   sizes,
   className = 'object-cover',
   priority = false,
+  fallback = true,
+  onLoadError,
 }: CoverImageProps) {
-  const resolved = resolveSrc(src);
+  const resolved = resolveSrc(src, fallback);
   // Si esta URL remota ya falló, usamos el fallback sin un effect.
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
+
+  if (!resolved) {
+    return null;
+  }
+
   const current =
-    failedSrc !== null && failedSrc === resolved ? COVER_FALLBACK : resolved;
+    failedSrc !== null && failedSrc === resolved
+      ? fallback
+        ? COVER_FALLBACK
+        : null
+      : resolved;
+
+  if (!current) {
+    return null;
+  }
+
   const useNextImage = isLocalPath(current);
 
   const markFailed = () => {
+    if (!fallback) {
+      onLoadError?.();
+      setFailedSrc(resolved);
+      return;
+    }
     if (current !== COVER_FALLBACK) {
       setFailedSrc(resolved);
     }

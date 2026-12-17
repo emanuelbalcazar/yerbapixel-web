@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { PixelButton, PixelContainer } from '@pxlkit/ui-kit';
 import { MarkdownRenderer } from '@/components/content/markdown-renderer';
-import { CoverImage } from '@/components/shared/cover-image';
+import { DetailBanner } from '@/components/shared/detail-banner';
 import { VideoEmbed } from '@/components/shared/video-embed';
 import type { Post } from '@/lib/api-types';
 
@@ -34,14 +34,7 @@ export function PostArticle({
         <Link href="/blog">{backLabel}</Link>
       </PixelButton>
 
-      <div className="relative mt-6 aspect-[16/9] w-full overflow-hidden rounded-md border border-retro-border bg-retro-bg sm:mt-8">
-        <CoverImage
-          src={post.coverUrl}
-          alt={post.title}
-          sizes="(max-width: 768px) 100vw, 960px"
-          priority
-        />
-      </div>
+      <DetailBanner src={post.coverUrl} alt={post.title} />
 
       <header className="mt-6 flex flex-col gap-3 sm:mt-8">
         <p className="font-mono text-xs text-retro-muted sm:text-sm">{date}</p>

@@ -55,18 +55,17 @@ src/
 │   ├── layout.tsx / providers.tsx / globals.css / manifest.ts
 │   ├── page.tsx                      # home (SectionBuilder)
 │   ├── (public)/
-│   │   ├── blog/                     # listado + [slug] (listo)
-│   │   ├── juegos/                   # stub → catálogo / ficha
+│   │   ├── blog/                     # listado + [slug]
+│   │   ├── juegos/                   # catálogo + [slug]
 │   │   ├── portfolio/ login/         # stubs
 │   ├── (auth)/perfil/                # stub
 │   └── admin/                        # stubs + layout
 ├── components/
 │   ├── layout/                       # SiteHeader, SiteFooter
 │   ├── home/                         # Hero, destacados, posts, CTA
-│   ├── content/                      # PostCard, PostList, PostArticle,
-│   │                                 # Markdown, paginación blog
-│   ├── games/                        # GameCartridgeCard
-│   ├── shared/                       # CoverImage, VideoEmbed, ComingSoon
+│   ├── content/                      # PostCard, PostList, PostArticle, Markdown
+│   ├── games/                        # GameList, GameDetail, carousel, player stub
+│   ├── shared/                       # CoverImage, VideoEmbed, CatalogPagination
 │   ├── pwa/                          # service worker register
 │   └── arcade/ rpg/ admin/           # pendientes
 ├── messages/                         # es.json (+ en esqueleto)
@@ -89,7 +88,7 @@ public/
 | --- | --- |
 | `/` | Home modular (settings + API + messages) |
 | `/blog`, `/blog/[slug]` | Listado paginado + detalle Markdown / YouTube |
-| `/juegos`, `/juegos/[slug]` | Stub |
+| `/juegos`, `/juegos/[slug]` | Catálogo paginado + ficha (galería, videos, player stub) |
 | `/portfolio`, `/login`, `/perfil`, `/admin/*` | Stub |
 
 ### Convenciones
