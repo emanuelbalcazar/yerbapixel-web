@@ -19,6 +19,15 @@ Monorepo con API Nest + web Next; auth, DB y storage en Supabase.
 
 Responsive mobile-first para mirar la web; jugar en celu no es requisito (player pensado desktop).
 
+## Producción
+
+| Servicio | URL |
+| --- | --- |
+| Web (Vercel) | https://yerbapixel-web.vercel.app |
+| API (Render) | https://yerbapixel-web.onrender.com |
+| Swagger | https://yerbapixel-web.onrender.com/docs |
+| Health | https://yerbapixel-web.onrender.com/api/health |
+
 ## Documentación
 
 | Doc | Para qué |

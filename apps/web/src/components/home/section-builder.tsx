@@ -42,16 +42,23 @@ export function SectionBuilder({
             return (
               <HeroBanner
                 key={section}
-                eyebrow={hero?.eyebrow ?? messages.home.heroEyebrow}
-                title={hero?.title ?? messages.home.heroTitle}
-                subtitle={hero?.subtitle ?? messages.home.heroSubtitle}
-                ctaLabel={hero?.ctaLabel ?? messages.home.heroCta}
-                ctaHref={hero?.ctaHref ?? '/juegos'}
-                secondaryCtaLabel={
-                  hero?.secondaryCtaLabel ?? messages.home.heroSecondaryCta
+                eyebrow={hero?.eyebrow?.trim() || messages.home.heroEyebrow}
+                title={hero?.title?.trim() || messages.home.heroTitle}
+                subtitle={
+                  hero?.subtitle?.trim() || messages.home.heroSubtitle
                 }
-                secondaryCtaHref={hero?.secondaryCtaHref ?? '/blog'}
-                meta={hero?.meta ?? messages.home.heroMeta}
+                ctaLabel={hero?.ctaLabel?.trim() || messages.home.heroCta}
+                ctaHref={hero?.ctaHref?.trim() || '/juegos'}
+                secondaryCtaLabel={
+                  hero?.secondaryCtaLabel?.trim() ||
+                  messages.home.heroSecondaryCta
+                }
+                secondaryCtaHref={
+                  hero?.secondaryCtaHref?.trim() || '/blog'
+                }
+                meta={
+                  hero?.meta?.length ? hero.meta : messages.home.heroMeta
+                }
                 imageUrl={hero?.imageUrl}
               />
             );
