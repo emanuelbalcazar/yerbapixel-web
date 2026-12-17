@@ -26,6 +26,14 @@ export function createPrismaMock() {
             update: vi.fn(),
             delete: vi.fn(),
         },
+        profile: {
+            create: vi.fn(),
+            count: vi.fn(),
+            findMany: vi.fn(),
+            findUnique: vi.fn(),
+            update: vi.fn(),
+            delete: vi.fn(),
+        },
         $queryRaw: vi.fn(),
     };
 }
