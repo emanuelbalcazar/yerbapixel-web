@@ -1,13 +1,13 @@
-import { ComingSoon } from "@/components/shared/coming-soon";
-import { getMessages } from "@/lib/messages";
+import { AdminEmpty, AdminSection } from '@/components/admin/admin-section';
+import { getMessages } from '@/lib/messages';
 
 export default function AdminStatsPage() {
-  const { pages } = getMessages("es");
+  const { pages } = getMessages('es');
+  const a = pages.admin;
 
   return (
-    <ComingSoon
-      title={`${pages.admin.title} · Stats`}
-      description={pages.admin.comingSoon}
-    />
+    <AdminSection title={a.statsTitle} description={a.statsSubtitle}>
+      <AdminEmpty message={a.statsEmpty} />
+    </AdminSection>
   );
 }
