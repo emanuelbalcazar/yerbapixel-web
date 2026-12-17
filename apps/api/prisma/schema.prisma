@@ -8,14 +8,17 @@ datasource db {
   directUrl = env("DIRECT_URL")
 }
 
+// Roles de usuario
 enum Role {
   user
   admin
 }
 
+// Perfil de usuario
 model Profile {
   id               String            @id @db.Uuid
   username         String            @unique
+  name             String
   avatarUrl        String?           @map("avatar_url")
   role             Role              @default(user)
   createdAt        DateTime          @default(now()) @map("created_at") @db.Timestamptz()
@@ -27,6 +30,7 @@ model Profile {
   @@map("profiles")
 }
 
+// Juegos: Información general del juego
 model Game {
   id           String        @id @default(uuid()) @db.Uuid
   slug         String        @unique
@@ -36,7 +40,7 @@ model Game {
   coverUrl     String        @map("cover_url")
   bannerUrl    String?       @map("banner_url")
   gameEmbedUrl String        @map("game_embed_url")
-  tags         String[]      @default([])
+  tags         String[]      @default([]) // categorías / etiquetas del catálogo
   isPublished  Boolean       @default(false) @map("is_published")
   sortOrder    Int           @default(0) @map("sort_order")
   createdAt    DateTime      @default(now()) @map("created_at") @db.Timestamptz()
@@ -49,6 +53,7 @@ model Game {
   @@map("games")
 }
 
+// Logros del juego
 model Achievement {
   id               String            @id @default(uuid()) @db.Uuid
   gameId           String            @map("game_id") @db.Uuid
@@ -56,7 +61,6 @@ model Achievement {
   name             String
   description      String
   iconUrl          String            @map("icon_url")
-  points           Int               @default(10)
   game             Game              @relation(fields: [gameId], references: [id], onDelete: Cascade)
   userAchievements UserAchievement[]
 
@@ -64,6 +68,7 @@ model Achievement {
   @@map("achievements")
 }
 
+// Logros del usuario
 model UserAchievement {
   id            String      @id @default(uuid()) @db.Uuid
   userId        String      @map("user_id") @db.Uuid
@@ -76,6 +81,7 @@ model UserAchievement {
   @@map("user_achievements")
 }
 
+// Calificaciones del juego
 model Rating {
   id        String   @id @default(uuid()) @db.Uuid
   gameId    String   @map("game_id") @db.Uuid
@@ -89,36 +95,36 @@ model Rating {
   @@map("ratings")
 }
 
+// Blog del estudio: solo admin crea/edita; sin comentarios
 model Post {
-  id          String    @id @default(uuid()) @db.Uuid
-  slug        String    @unique
+  id          String   @id @default(uuid()) @db.Uuid
+  slug        String   @unique
   title       String
   summary     String
-  content     String    @db.Text
-  coverUrl    String    @map("cover_url")
-  isPublished Boolean   @default(false) @map("is_published")
-  publishedAt DateTime  @default(now()) @map("published_at") @db.Timestamptz()
-  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz()
-  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz()
-  comments    Comment[]
+  content     String   @db.Text
+  coverUrl    String   @map("cover_url")
+  isPublished Boolean  @default(false) @map("is_published")
+  publishedAt DateTime @default(now()) @map("published_at") @db.Timestamptz()
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz()
 
   @@map("posts")
 }
 
+// Comentarios solo en fichas de juego (usuarios logueados)
 model Comment {
   id        String   @id @default(uuid()) @db.Uuid
-  gameId    String?  @map("game_id") @db.Uuid
-  postId    String?  @map("post_id") @db.Uuid
+  gameId    String   @map("game_id") @db.Uuid
   userId    String   @map("user_id") @db.Uuid
   content   String   @db.Text
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
-  game      Game?    @relation(fields: [gameId], references: [id], onDelete: Cascade)
-  post      Post?    @relation(fields: [postId], references: [id], onDelete: Cascade)
+  game      Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
   user      Profile  @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("comments")
 }
 
+// Vistas de juegos: solo usuarios logueados
 model GameView {
   id       String   @id @default(uuid()) @db.Uuid
   gameId   String   @map("game_id") @db.Uuid
@@ -130,6 +136,7 @@ model GameView {
   @@map("game_views")
 }
 
+// Configuración del sitio: solo admin puede cambiar
 model SiteSetting {
   key       String   @id
   value     Json
@@ -138,6 +145,7 @@ model SiteSetting {
   @@map("site_settings")
 }
 
+// Experiencia del equipo: solo admin crea/edita; sin comentarios
 model ExperienceItem {
   id               String   @id @default(uuid()) @db.Uuid
   roleTitle        String   @map("role_title")

@@ -58,7 +58,7 @@ npm install
 npm run dev
 ```
 
-Abrí [http://localhost:3000](http://localhost:3000) (si la API ya usa ese puerto, Next suele ir a `3001`).
+Abrí [http://localhost:3000](http://localhost:3000). La API usa el puerto `3001`.
 
 ## Variables de entorno
 

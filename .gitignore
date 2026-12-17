@@ -46,6 +46,9 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
 
 # Vercel / local tooling
 .vercel
