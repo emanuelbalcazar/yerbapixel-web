@@ -1,25 +1,8 @@
 import { NotFoundException } from '@nestjs/common';
-import type { Game as PrismaGame, Prisma } from '@prisma/client';
+import type { Game as PrismaGame } from '@prisma/client';
 import type { PrismaService } from '../../prisma/prisma.service.js';
 import { CreateGameDto } from '../dto/create-game.dto.js';
 import { UpdateGameDto } from '../dto/update-game.dto.js';
-
-/**
- * Selección de campos para la lectura pública (listado).
- * @returns La selección de campos
- */
-const listSelect = {
-    id: true,
-    slug: true,
-    title: true,
-    subtitle: true,
-    coverUrl: true,
-    tags: true,
-    sortOrder: true,
-    createdAt: true,
-} satisfies Prisma.GameSelect;
-
-type GameListRow = Prisma.GameGetPayload<{ select: typeof listSelect }>;
 
 /**
  * Entidad de dominio Game.
@@ -63,37 +46,13 @@ export class Game {
         return game;
     }
 
-    /**
-     * Mapear una fila de la base de datos a un objeto Game
-     * @param row - La fila de la base de datos
-     * @returns El objeto Game
-     */
-    static fromListRow(
-        row: GameListRow,
-    ): Pick<
-        Game,
-        'id' | 'slug' | 'title' | 'subtitle' | 'coverUrl' | 'tags' | 'sortOrder' | 'createdAt'
-    > {
-        return {
-            id: row.id,
-            slug: row.slug,
-            title: row.title,
-            subtitle: row.subtitle,
-            coverUrl: row.coverUrl,
-            tags: row.tags,
-            sortOrder: row.sortOrder,
-            createdAt: row.createdAt,
-        };
-    }
-
-    /** GET /games — solo publicados. */
-    static async findPublished(prisma: PrismaService) {
+    /** GET /games — solo publicados, con todos los campos. */
+    static async findPublished(prisma: PrismaService): Promise<Game[]> {
         const rows = await prisma.game.findMany({
             where: { isPublished: true },
             orderBy: [{ sortOrder: 'asc' }, { createdAt: 'desc' }],
-            select: listSelect,
         });
-        return rows.map((row) => Game.fromListRow(row));
+        return rows.map((row) => Game.fromPrisma(row));
     }
 
     /** GET /games/:slug — ficha publicada. */

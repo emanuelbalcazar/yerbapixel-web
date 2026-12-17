@@ -13,7 +13,6 @@ import {
 import { ApiErrorResponseDto } from '../common/dto/api-error-response.dto.js';
 import { CreateGameDto } from './dto/create-game.dto.js';
 import { GameDetailDto } from './dto/game-detail.dto.js';
-import { GameListItemDto } from './dto/game-list-item.dto.js';
 import {
     GameDetailSuccessDto,
     GamesListSuccessDto,
@@ -24,7 +23,6 @@ import { GamesService } from './games.service.js';
 
 @ApiTags('games')
 @ApiExtraModels(
-    GameListItemDto,
     GameDetailDto,
     GamesListSuccessDto,
     GameDetailSuccessDto,
