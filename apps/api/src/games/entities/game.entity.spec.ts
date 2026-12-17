@@ -68,6 +68,18 @@ describe('Game', () => {
         });
     });
 
+    it('findAll lista sin filtrar publicados', async () => {
+        prisma.game.count.mockResolvedValue(1);
+        prisma.game.findMany.mockResolvedValue([sampleGame]);
+
+        await Game.findAll(prisma as unknown as PrismaService, 1, 20);
+
+        expect(prisma.game.count).toHaveBeenCalledWith({ where: {} });
+        expect(prisma.game.findMany).toHaveBeenCalledWith(
+            expect.objectContaining({ where: {}, take: 20 }),
+        );
+    });
+
     it('findPublished con total 0 no pide skip negativo', async () => {
         prisma.game.count.mockResolvedValue(0);
         prisma.game.findMany.mockResolvedValue([]);
@@ -100,7 +112,16 @@ describe('Game', () => {
         });
     });
 
+    it('findById lanza NotFound si falta', async () => {
+        prisma.game.findUnique.mockResolvedValue(null);
+
+        await expect(
+            Game.findById(prisma as unknown as PrismaService, sampleGame.id),
+        ).rejects.toBeInstanceOf(NotFoundException);
+    });
+
     it('update y delete delegan a prisma', async () => {
+        prisma.game.findUnique.mockResolvedValue(sampleGame);
         prisma.game.update.mockResolvedValue(sampleGame);
         prisma.game.delete.mockResolvedValue(sampleGame);
 

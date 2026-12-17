@@ -39,4 +39,16 @@ describe('PostsService', () => {
             where: { slug: 'primer-post', isPublished: true },
         });
     });
+
+    it('findAll y findById delegan a la entidad', async () => {
+        prisma.post.count.mockResolvedValue(0);
+        prisma.post.findMany.mockResolvedValue([]);
+        const row = { id: 'p1', slug: 'x' };
+        prisma.post.findUnique.mockResolvedValue(row);
+
+        await expect(service.findAll(1, 20)).resolves.toMatchObject({ items: [], total: 0 });
+        await expect(service.findById('p1')).resolves.toEqual(row);
+        expect(prisma.post.findUnique).toHaveBeenCalledWith({ where: { id: 'p1' } });
+    });
 });
+

@@ -8,6 +8,7 @@ export function createPrismaMock() {
             count: vi.fn(),
             findMany: vi.fn(),
             findFirst: vi.fn(),
+            findUnique: vi.fn(),
             update: vi.fn(),
             delete: vi.fn(),
         },
@@ -16,6 +17,7 @@ export function createPrismaMock() {
             count: vi.fn(),
             findMany: vi.fn(),
             findFirst: vi.fn(),
+            findUnique: vi.fn(),
             update: vi.fn(),
             delete: vi.fn(),
         },
@@ -33,6 +35,10 @@ export function createPrismaMock() {
             findUnique: vi.fn(),
             update: vi.fn(),
             delete: vi.fn(),
+        },
+        gameView: {
+            count: vi.fn(),
+            groupBy: vi.fn(),
         },
         $queryRaw: vi.fn(),
     };

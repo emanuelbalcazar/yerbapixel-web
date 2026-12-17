@@ -45,4 +45,16 @@ describe('GamesService', () => {
             where: { slug: 'pixel-runner', isPublished: true },
         });
     });
+
+    it('findAll y findById delegan a la entidad', async () => {
+        prisma.game.count.mockResolvedValue(0);
+        prisma.game.findMany.mockResolvedValue([]);
+        const row = { id: 'g1', slug: 'x' };
+        prisma.game.findUnique.mockResolvedValue(row);
+
+        await expect(service.findAll(1, 20)).resolves.toMatchObject({ items: [], total: 0 });
+        await expect(service.findById('g1')).resolves.toEqual(row);
+        expect(prisma.game.findUnique).toHaveBeenCalledWith({ where: { id: 'g1' } });
+    });
 });
+
