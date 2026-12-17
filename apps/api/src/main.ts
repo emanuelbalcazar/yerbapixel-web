@@ -34,7 +34,9 @@ async function bootstrap(): Promise<void> {
         .setTitle('YerbaPixel Games API')
         .setDescription(
             'API del portal indie: juegos, logros, blog, ratings y admin.\n\n' +
-                'Formato: `{ success: true, data }` o `{ success: false, error }`.',
+                'Formato: `{ success: true, data }` o `{ success: false, error }`.\n\n' +
+                '**JWT en Swagger:** `POST /api/auth/login` → copiá `data.accessToken` → ' +
+                'Authorize (candado) → esquema **supabase-jwt** → pegá el token (sin `Bearer `).',
         )
         .setVersion('v1')
         .addBearerAuth(
@@ -42,7 +44,8 @@ async function bootstrap(): Promise<void> {
                 type: 'http',
                 scheme: 'bearer',
                 bearerFormat: 'JWT',
-                description: 'JWT de Supabase Auth',
+                description:
+                    'Access token de Supabase. Obtenelo con POST /api/auth/login y pegalo acá.',
             },
             'supabase-jwt',
         )
