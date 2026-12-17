@@ -22,7 +22,7 @@ async function loadGame(slug: string): Promise<Game | null> {
     if (error instanceof ApiError && error.status === 404) {
       return null;
     }
-    return null;
+    throw error;
   }
 }
 

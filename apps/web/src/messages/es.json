@@ -150,6 +150,12 @@
     }
   },
   "errors": {
+    "title": "Algo salió mal",
+    "description": "No pudimos hablar con el servidor. Puede estar caído o en mantenimiento. Probá de nuevo en un momento.",
+    "retry": "Reintentar",
+    "home": "Ir al inicio",
+    "notFoundTitle": "No encontramos eso",
+    "notFoundDescription": "La página no existe o se movió. Volvé al inicio o explorá el catálogo.",
     "loadFailed": "No se pudo cargar el contenido."
   }
 }

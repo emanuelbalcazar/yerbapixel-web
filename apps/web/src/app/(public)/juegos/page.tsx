@@ -1,7 +1,6 @@
 import { Suspense } from 'react';
 import { GameList } from '@/components/games/game-list';
-import { ApiError, getGames } from '@/lib/api';
-import type { Game, Paginated } from '@/lib/api-types';
+import { getGames } from '@/lib/api';
 import { getMessages } from '@/lib/messages';
 
 const GAMES_PAGE_SIZE = 9;
@@ -10,24 +9,9 @@ type GamesPageProps = {
   searchParams: Promise<{ page?: string }>;
 };
 
-function emptyPage(page: number): Paginated<Game> {
-  return { items: [], page, limit: GAMES_PAGE_SIZE, total: 0, totalPages: 0 };
-}
-
 function parsePage(value?: string): number {
   const n = Number(value);
   return Number.isFinite(n) && n >= 1 ? Math.floor(n) : 1;
-}
-
-async function loadPublishedGames(page: number): Promise<Paginated<Game>> {
-  try {
-    return await getGames({ page, limit: GAMES_PAGE_SIZE });
-  } catch (error) {
-    if (error instanceof ApiError) {
-      return emptyPage(page);
-    }
-    return emptyPage(page);
-  }
 }
 
 export default function GamesPage({ searchParams }: GamesPageProps) {
@@ -45,7 +29,11 @@ async function GamesBody({
 }) {
   const messages = getMessages('es');
   const { page: pageParam } = await searchParams;
-  const result = await loadPublishedGames(parsePage(pageParam));
+  // Si la API cae, el error sube a app/error.tsx.
+  const result = await getGames({
+    page: parsePage(pageParam),
+    limit: GAMES_PAGE_SIZE,
+  });
   const { games } = messages.pages;
 
   return (

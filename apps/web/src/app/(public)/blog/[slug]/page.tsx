@@ -20,7 +20,7 @@ async function loadPost(slug: string): Promise<Post | null> {
     if (error instanceof ApiError && error.status === 404) {
       return null;
     }
-    return null;
+    throw error;
   }
 }
 

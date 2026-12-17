@@ -12,7 +12,8 @@ async function loadOptionalSetting(key: string): Promise<HomeSettingValue | unde
     const setting = await getSetting(key);
     return setting.value as HomeSettingValue;
   } catch (error) {
-    if (error instanceof ApiError && error.status === 404) {
+    // Settings es opcional: 404 o API caída → la home usa messages.
+    if (error instanceof ApiError) {
       return undefined;
     }
     return undefined;
