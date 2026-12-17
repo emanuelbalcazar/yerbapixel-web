@@ -37,7 +37,7 @@ export class GamesController {
     constructor(private readonly gamesService: GamesService) {}
 
     @Post()
-    @ApiOperation({ summary: 'Crear juego (stub admin)' })
+    @ApiOperation({ summary: 'Crear nuevo juego (solo para admin)' })
     @ApiCreatedResponse({ type: GameDetailSuccessDto })
     @ApiBadRequestResponse({ type: ApiErrorResponseDto })
     create(@Body() createGameDto: CreateGameDto) {
@@ -45,7 +45,7 @@ export class GamesController {
     }
 
     @Get()
-    @ApiOperation({ summary: 'Listar juegos publicados' })
+    @ApiOperation({ summary: 'Listar todos los juegos publicados' })
     @ApiOkResponse({ type: GamesListSuccessDto })
     @ApiInternalServerErrorResponse({ type: ApiErrorResponseDto })
     findAll() {
@@ -53,7 +53,7 @@ export class GamesController {
     }
 
     @Get(':slug')
-    @ApiOperation({ summary: 'Ficha de juego por slug' })
+    @ApiOperation({ summary: 'Obtener ficha de juego por slug' })
     @ApiParam({ name: 'slug', example: 'pixel-runner' })
     @ApiOkResponse({ type: GameDetailSuccessDto })
     @ApiNotFoundResponse({ type: ApiErrorResponseDto })
@@ -63,7 +63,7 @@ export class GamesController {
     }
 
     @Patch(':id')
-    @ApiOperation({ summary: 'Actualizar juego (stub admin)' })
+    @ApiOperation({ summary: 'Actualizar información del juego (solo para admin)' })
     @ApiParam({ name: 'id', format: 'uuid' })
     @ApiOkResponse({ type: GameStubSuccessDto })
     @ApiBadRequestResponse({ type: ApiErrorResponseDto })
@@ -72,7 +72,7 @@ export class GamesController {
     }
 
     @Delete(':id')
-    @ApiOperation({ summary: 'Eliminar juego (stub admin)' })
+    @ApiOperation({ summary: 'Eliminar un juego publicado (solo para admin) es una baja física' })
     @ApiParam({ name: 'id', format: 'uuid' })
     @ApiOkResponse({ type: GameStubSuccessDto })
     @ApiNotFoundResponse({ type: ApiErrorResponseDto })

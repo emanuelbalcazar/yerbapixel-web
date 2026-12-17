@@ -25,7 +25,7 @@ async function bootstrap(): Promise<void> {
             'API del portal indie: juegos, logros, blog, ratings y admin.\n\n' +
                 'Formato: `{ success: true, data }` o `{ success: false, error }`.',
         )
-        .setVersion('0.1.0')
+        .setVersion('v1')
         .addBearerAuth(
             {
                 type: 'http',

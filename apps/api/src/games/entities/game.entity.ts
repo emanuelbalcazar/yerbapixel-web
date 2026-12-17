@@ -4,7 +4,10 @@ import type { PrismaService } from '../../prisma/prisma.service.js';
 import { CreateGameDto } from '../dto/create-game.dto.js';
 import { UpdateGameDto } from '../dto/update-game.dto.js';
 
-/** Forma de lectura pública (listado). */
+/**
+ * Selección de campos para la lectura pública (listado).
+ * @returns La selección de campos
+ */
 const listSelect = {
     id: true,
     slug: true,
@@ -60,6 +63,11 @@ export class Game {
         return game;
     }
 
+    /**
+     * Mapear una fila de la base de datos a un objeto Game
+     * @param row - La fila de la base de datos
+     * @returns El objeto Game
+     */
     static fromListRow(
         row: GameListRow,
     ): Pick<
@@ -99,6 +107,7 @@ export class Game {
         return Game.fromPrisma(row);
     }
 
+    /** POST /games — crear nuevo juego (solo para admin). */
     static async create(prisma: PrismaService, createGameDto: CreateGameDto) {
         const row = await prisma.game.create({
             data: {
@@ -119,6 +128,7 @@ export class Game {
         return Game.fromPrisma(row);
     }
 
+    /** PATCH /games/:id — actualizar juego (solo para admin). */
     static async update(prisma: PrismaService, id: string, updateGameDto: UpdateGameDto) {
         const row = await prisma.game.update({
             where: { id },
@@ -127,6 +137,7 @@ export class Game {
         return Game.fromPrisma(row);
     }
 
+    /** DELETE /games/:id — eliminar juego (solo para admin). */
     static async delete(prisma: PrismaService, id: string) {
         await prisma.game.delete({
             where: { id },
