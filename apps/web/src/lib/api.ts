@@ -9,6 +9,9 @@ import type {
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
 
+/** Evita colgar el `next build` si Render/API no responde (cold start). */
+const API_FETCH_TIMEOUT_MS = 8_000;
+
 /** Error de API: no se lanza automáticamente, se debe capturar y manejar. */
 export class ApiError extends Error {
   constructor(
@@ -37,6 +40,7 @@ async function apiFetch<T>(path: string): Promise<T> {
   try {
     response = await fetch(`${API_URL}/api${path}`, {
       next: { revalidate: 60 },
+      signal: AbortSignal.timeout(API_FETCH_TIMEOUT_MS),
     });
   } catch (cause) {
     throw new ApiError(`API ${path} no alcanzable`, 0, { cause });
