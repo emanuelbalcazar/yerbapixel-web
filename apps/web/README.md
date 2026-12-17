@@ -34,15 +34,19 @@ Ver `.env.example`. Solo claves públicas:
 
 ## Estructura (objetivo)
 
+Mapa completo de páginas y componentes: [`docs/FRONTEND.md`](../../docs/FRONTEND.md). Etapas: [`docs/ROADMAP.md`](../../docs/ROADMAP.md).
+
 ```
 src/
-├── app/            # rutas App Router (public, auth, admin)
-├── components/     # content/, arcade/, rpg/, admin/
-├── lib/            # supabase/, api.ts
-└── middleware.ts   # protege /admin/* y /perfil
+├── app/            # (public)/, (auth)/perfil, admin/
+├── components/     # layout/, home/, games/, content/, rpg/, arcade/, admin/
+├── lib/            # api.ts, supabase/
+└── middleware.ts   # /admin/* y /perfil
 ```
 
-Hoy está el scaffold de Next; las secciones del documento maestro se van armando en los sprints.
+Hoy está el scaffold de Next; la Etapa 2 del roadmap arma la web pública.
+
+**Requisitos:** responsive (mobile sí o sí) para home, blog, catálogo y fichas. Jugar el arcade en el celu **no** es obligatorio (mejor en desktop). **Preparar** multilenguaje (`messages/`, futuro `next-intl`) sin bloquear el MVP en español.
 
 ## Scripts útiles
 

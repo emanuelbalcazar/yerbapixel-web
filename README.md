@@ -2,6 +2,17 @@
 
 Portal web del estudio indie: arcade en el navegador (Godot 4), blog, portfolio RPG y panel admin.
 
+## Documentación
+
+| Doc | Para qué |
+| --- | --- |
+| [`docs/VISION.md`](docs/VISION.md) | Qué es el producto, secciones, stack, reglas |
+| [`docs/ROADMAP.md`](docs/ROADMAP.md) | Etapas de desarrollo (fácil → difícil) |
+| [`docs/FRONTEND.md`](docs/FRONTEND.md) | Páginas, carpetas y componentes del front |
+| [`docs/STATUS.md`](docs/STATUS.md) | Qué está hecho y el próximo paso |
+
+El Documento Maestro PDF es privado; la visión del repo vive en `docs/`.
+
 ## Stack
 
 | Capa | Tecnología | Deploy |
@@ -18,6 +29,7 @@ yerbapixel-web/
 ├── apps/
 │   ├── web/          # Next.js (portal, admin, player)
 │   └── api/          # NestJS + Prisma (API REST)
+├── docs/             # visión, roadmap, estado
 ├── .editorconfig
 └── .gitignore
 ```
@@ -40,15 +52,12 @@ npm run prisma:generate
 npm run start:dev
 ```
 
-- API: [http://localhost:3001/api](http://localhost:3001/api)
-- Swagger: [http://localhost:3001/docs](http://localhost:3001/docs)
-- Health: [http://localhost:3001/api/health](http://localhost:3001/api/health)
+- API: http://localhost:3001/api
+- Swagger: http://localhost:3001/docs
+- Health: http://localhost:3001/api/health
+- Health DB: http://localhost:3001/api/health/db
 
-Con Supabase configurado en `.env` (solo tablas, sin seed todavía):
-
-```bash
-npm run prisma:migrate -- --name init
-```
+Detalle de Prisma (migrate, reset, SQL): [`apps/api/README.md`](apps/api/README.md).
 
 ### Web (`apps/web`)
 
@@ -58,24 +67,24 @@ npm install
 npm run dev
 ```
 
-Abrí [http://localhost:3000](http://localhost:3000). La API usa el puerto `3001`.
+http://localhost:3000 — la API usa el puerto `3001`.
 
 ## Variables de entorno
 
-Los `.env` no se suben a Git. En Sprint 1 van en `apps/api/.env` (ver documento maestro):
+Los `.env` no se suben a Git. Ver `.env.example` en cada app.
 
-- `DATABASE_URL` / `DIRECT_URL` — Supabase Postgres
-- `SUPABASE_URL`
-- `SUPABASE_SERVICE_ROLE_KEY` — **solo en NestJS / Render**, nunca en Next.js
+- `DATABASE_URL` / `DIRECT_URL` — pooler Supabase
+- `SUPABASE_URL` + secret solo en **api**
+- `NEXT_PUBLIC_*` (anon + API URL) solo en **web**
 
-## Estado y decisiones
+## Etapas (resumen)
 
-Para retomar en otra sesión: [`docs/STATUS.md`](docs/STATUS.md) (qué está hecho, decisiones de datos, próximo paso).
+1. Base / DB  
+2. API lectura pública  
+3. Web pública  
+4. CORS + throttling  
+5. Admin + Auth  
+6. Jugadores (login, comments, ratings)  
+7. Arcade Godot + logros  
 
-## Roadmap (sprints)
-
-1. Repo, Prisma, seguridad Supabase (RLS, trigger profiles, storage) — en curso / casi cerrado
-2. NestJS blindado (guards, throttling, `/api/health`)
-3. Endpoints de contenido + deploy Render
-4. Frontend base + Pxlkit + middleware auth
-5. Arcade Godot 4, logros, perfil y stats admin
+Detalle en [`docs/ROADMAP.md`](docs/ROADMAP.md).
