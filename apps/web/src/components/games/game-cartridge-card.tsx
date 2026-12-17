@@ -1,6 +1,6 @@
-import Image from "next/image";
-import { PixelBadge, PixelCard } from "@pxlkit/ui-kit";
-import type { Game } from "@/lib/api-types";
+import { PixelBadge, PixelCard } from '@pxlkit/ui-kit';
+import { CoverImage } from '@/components/shared/cover-image';
+import type { Game } from '@/lib/api-types';
 
 type GameCartridgeCardProps = {
   game: Game;
@@ -14,11 +14,9 @@ export function GameCartridgeCard({ game }: GameCartridgeCardProps) {
       className="h-full"
       media={
         <div className="relative aspect-[4/3] bg-retro-bg">
-          <Image
+          <CoverImage
             src={game.coverUrl}
             alt={game.title}
-            fill
-            className="object-cover"
             sizes="(max-width: 768px) 100vw, 33vw"
           />
         </div>

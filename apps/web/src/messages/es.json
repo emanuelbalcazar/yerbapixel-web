@@ -22,8 +22,8 @@
     "heroSecondaryCta": "Leer el blog",
     "heroMeta": [
       "Gratis en el browser",
-      "Pixel art",
-      "Hecho en Latam"
+      "Desarrollador independiente",
+      "Hecho en Argentina"
     ],
     "featuredEyebrow": "Catálogo",
     "featuredTitle": "Juegos destacados",
@@ -42,11 +42,19 @@
   },
   "pages": {
     "blog": {
+      "eyebrow": "Bitácora",
       "title": "Blog",
+      "description": "Devlogs, lanzamientos y notas del estudio.",
+      "empty": "Todavía no hay posts publicados.",
+      "prevPage": "Anterior",
+      "nextPage": "Siguiente",
+      "paginationLabel": "Páginas del blog",
       "comingSoon": "El listado de posts se arma acá."
     },
     "blogPost": {
       "title": "Post",
+      "backToList": "← Volver al blog",
+      "videos": "Videos",
       "comingSoon": "La ficha del post (Markdown) se arma acá."
     },
     "games": {

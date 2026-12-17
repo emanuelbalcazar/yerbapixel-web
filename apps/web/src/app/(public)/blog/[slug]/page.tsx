@@ -1,8 +1,11 @@
-import { Suspense } from "react";
-import { ComingSoon } from "@/components/shared/coming-soon";
-import { getMessages } from "@/lib/messages";
+import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
+import { PostArticle } from '@/components/content/post-article';
+import { ApiError, getPostBySlug } from '@/lib/api';
+import type { Post } from '@/lib/api-types';
+import { getMessages } from '@/lib/messages';
 
-export default function BlogPostPage({ params }: PageProps<"/blog/[slug]">) {
+export default function BlogPostPage({ params }: PageProps<'/blog/[slug]'>) {
   return (
     <Suspense fallback={null}>
       <BlogPostBody params={params} />
@@ -10,18 +13,35 @@ export default function BlogPostPage({ params }: PageProps<"/blog/[slug]">) {
   );
 }
 
+async function loadPost(slug: string): Promise<Post | null> {
+  try {
+    return await getPostBySlug(slug);
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) {
+      return null;
+    }
+    return null;
+  }
+}
+
 async function BlogPostBody({
   params,
 }: {
-  params: PageProps<"/blog/[slug]">["params"];
+  params: PageProps<'/blog/[slug]'>['params'];
 }) {
   const { slug } = await params;
-  const { pages } = getMessages("es");
+  const messages = getMessages('es');
+  const post = await loadPost(slug);
+
+  if (!post) {
+    notFound();
+  }
 
   return (
-    <ComingSoon
-      title={`${pages.blogPost.title}: ${slug}`}
-      description={pages.blogPost.comingSoon}
+    <PostArticle
+      post={post}
+      backLabel={messages.pages.blogPost.backToList}
+      videosLabel={messages.pages.blogPost.videos}
     />
   );
 }

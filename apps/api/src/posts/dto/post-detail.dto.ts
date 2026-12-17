@@ -21,6 +21,12 @@ export class PostDetailDto {
     @ApiProperty({ example: 'https://…/cover.webp' })
     coverUrl!: string;
 
+    @ApiProperty({
+        type: [String],
+        example: ['https://youtube.com/watch?v=dQw4w9WgXcQ'],
+    })
+    youtubeUrls!: string[];
+
     @ApiProperty({ example: true })
     isPublished!: boolean;
 

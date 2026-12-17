@@ -1,5 +1,6 @@
 import { NotFoundException } from '@nestjs/common';
 import type { Post as PrismaPost } from '@prisma/client';
+import { toPaginated, type Paginated } from '../../common/interfaces/index.js';
 import type { PrismaService } from '../../prisma/prisma.service.js';
 import { CreatePostDto } from '../dto/create-post.dto.js';
 import { UpdatePostDto } from '../dto/update-post.dto.js';
@@ -8,18 +9,30 @@ import { UpdatePostDto } from '../dto/update-post.dto.js';
  * Queries de Post. Devuelve la fila completa de Prisma.
  */
 export class Post {
-
     /** POST /posts — crear nuevo post (solo para admin). */
     static create(prisma: PrismaService, createPostDto: CreatePostDto): Promise<PrismaPost> {
         return prisma.post.create({ data: createPostDto });
     }
 
-    /** GET /posts — solo publicados. */
-    static findPublished(prisma: PrismaService): Promise<PrismaPost[]> {
-        return prisma.post.findMany({
-            where: { isPublished: true },
+    /** GET /posts — publicados, por fecha, paginado. */
+    static async findPublished(
+        prisma: PrismaService,
+        page = 1,
+        limit = 9,
+    ): Promise<Paginated<PrismaPost>> {
+        const where = { isPublished: true };
+        const total = await prisma.post.count({ where });
+        const totalPages = total === 0 ? 0 : Math.ceil(total / limit);
+        const safePage = totalPages === 0 ? 1 : Math.min(Math.max(1, page), totalPages);
+
+        const items = await prisma.post.findMany({
+            where,
             orderBy: [{ publishedAt: 'desc' }, { createdAt: 'desc' }],
+            skip: (safePage - 1) * limit,
+            take: limit,
         });
+
+        return toPaginated(items, total, safePage, limit);
     }
 
     /** GET /posts/:slug — ficha publicada. */

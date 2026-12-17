@@ -1,4 +1,4 @@
-﻿-- CreateSchema
+-- CreateSchema
 CREATE SCHEMA IF NOT EXISTS "public";
 
 -- CreateEnum
@@ -78,6 +78,7 @@ CREATE TABLE "posts" (
     "summary" TEXT NOT NULL,
     "content" TEXT NOT NULL,
     "cover_url" TEXT NOT NULL,
+    "youtube_urls" TEXT[] DEFAULT ARRAY[]::TEXT[],
     "is_published" BOOLEAN NOT NULL DEFAULT false,
     "published_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,

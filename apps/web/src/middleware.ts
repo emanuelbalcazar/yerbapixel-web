@@ -1,14 +1,13 @@
-import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
+import { NextResponse } from 'next/server';
 
 /**
  * Más adelante: sesión Supabase + guard de /admin/* y /perfil.
  * Hoy deja pasar; las rutas ya existen como stub.
  */
-export function middleware(_request: NextRequest) {
+export function middleware() {
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/perfil"],
+  matcher: ['/admin/:path*', '/perfil'],
 };

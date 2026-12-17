@@ -1,4 +1,11 @@
-import type { ApiSuccessResponse } from "./api-types";
+import type {
+  ApiSuccessResponse,
+  Game,
+  Paginated,
+  Post,
+  PostsQuery,
+  SiteSetting,
+} from "./api-types";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
 
@@ -30,15 +37,21 @@ async function apiFetch<T>(path: string): Promise<T> {
 }
 
 export function getGames() {
-  return apiFetch<import("./api-types").Game[]>("/games");
+  return apiFetch<Game[]>("/games");
 }
 
-export function getPosts() {
-  return apiFetch<import("./api-types").Post[]>("/posts");
+export function getPosts(query: PostsQuery = {}) {
+  const params = new URLSearchParams();
+  if (query.page != null) params.set("page", String(query.page));
+  if (query.limit != null) params.set("limit", String(query.limit));
+  const qs = params.toString();
+  return apiFetch<Paginated<Post>>(`/posts${qs ? `?${qs}` : ""}`);
+}
+
+export function getPostBySlug(slug: string) {
+  return apiFetch<Post>(`/posts/${encodeURIComponent(slug)}`);
 }
 
 export function getSetting(key: string) {
-  return apiFetch<import("./api-types").SiteSetting>(
-    `/settings/${encodeURIComponent(key)}`,
-  );
+  return apiFetch<SiteSetting>(`/settings/${encodeURIComponent(key)}`);
 }

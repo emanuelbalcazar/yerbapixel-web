@@ -4,6 +4,19 @@ export type ApiSuccessResponse<T> = {
   message?: string;
 };
 
+export type Paginated<T> = {
+  items: T[];
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+};
+
+export type PostsQuery = {
+  page?: number;
+  limit?: number;
+};
+
 export type Game = {
   id: string;
   slug: string;
@@ -29,6 +42,7 @@ export type Post = {
   summary: string;
   content: string;
   coverUrl: string;
+  youtubeUrls: string[];
   isPublished: boolean;
   publishedAt: string;
   createdAt: string;

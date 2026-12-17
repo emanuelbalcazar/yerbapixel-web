@@ -27,12 +27,22 @@ async function loadList<T>(loader: () => Promise<T[]>): Promise<T[]> {
   }
 }
 
+async function loadLatestPosts(limit: number): Promise<Post[]> {
+  try {
+    const page = await getPosts({ page: 1, limit });
+    return page.items;
+  } catch {
+    return [];
+  }
+}
+
 /** Arma los datos de la home. Si falta settings o la API, la UI usa messages. */
 export async function loadHomePageData(locale = "es"): Promise<HomePageData> {
-  const [home, games, posts] = await Promise.all([
-    loadOptionalSetting(`home.${locale}`),
+  const home = await loadOptionalSetting(`home.${locale}`);
+  const postsLimit = home?.latestPostsLimit ?? 3;
+  const [games, posts] = await Promise.all([
     loadList(getGames),
-    loadList(getPosts),
+    loadLatestPosts(postsLimit),
   ]);
 
   return { home, games, posts };

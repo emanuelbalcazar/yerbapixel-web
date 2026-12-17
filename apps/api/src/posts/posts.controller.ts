@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from '@nestjs/common';
 import {
     ApiBadRequestResponse,
     ApiCreatedResponse,
@@ -11,17 +11,27 @@ import {
     ApiTags,
 } from '@nestjs/swagger';
 import { ApiErrorResponseDto } from '../common/dto/api-error-response.dto.js';
+import { PaginationQueryDto } from '../common/dto/pagination-query.dto.js';
 import { CreatePostDto } from './dto/create-post.dto.js';
 import { PostDetailDto } from './dto/post-detail.dto.js';
-import { PostDetailSuccessDto, PostsListSuccessDto } from './dto/post-responses.dto.js';
+import {
+    PostDetailSuccessDto,
+    PostsListSuccessDto,
+    PostsPageDto,
+} from './dto/post-responses.dto.js';
 import { UpdatePostDto } from './dto/update-post.dto.js';
 import { PostsService } from './posts.service.js';
 
 @ApiTags('posts')
-@ApiExtraModels(PostDetailDto, PostsListSuccessDto, PostDetailSuccessDto, ApiErrorResponseDto)
+@ApiExtraModels(
+    PostDetailDto,
+    PostsPageDto,
+    PostsListSuccessDto,
+    PostDetailSuccessDto,
+    ApiErrorResponseDto,
+)
 @Controller('posts')
 export class PostsController {
-
     constructor(private readonly postsService: PostsService) {}
 
     @Post()
@@ -33,11 +43,12 @@ export class PostsController {
     }
 
     @Get()
-    @ApiOperation({ summary: 'Listar todos los posts publicados' })
+    @ApiOperation({ summary: 'Listar posts publicados (paginado, por fecha)' })
     @ApiOkResponse({ type: PostsListSuccessDto })
+    @ApiBadRequestResponse({ type: ApiErrorResponseDto })
     @ApiInternalServerErrorResponse({ type: ApiErrorResponseDto })
-    findPublished() {
-        return this.postsService.findPublished();
+    findPublished(@Query() query: PaginationQueryDto) {
+        return this.postsService.findPublished(query.page, query.limit);
     }
 
     @Get(':slug')

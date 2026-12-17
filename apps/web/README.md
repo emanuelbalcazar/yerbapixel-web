@@ -4,11 +4,10 @@ Frontend Next.js del portal YerbaPixel Games: arcade web, blog, portfolio RPG y 
 
 ## Stack
 
-- Next.js (App Router) + TypeScript
-- Tailwind CSS v4
-- `@pxlkit/ui-kit` (pendiente de cablear en vistas)
+- Next.js 16 (App Router) + TypeScript + Cache Components
+- Tailwind CSS v4 + `@pxlkit/ui-kit` (superficie `pixel`)
 - Supabase Auth via `@supabase/ssr` (pendiente)
-- Consume la API Nest en `apps/api`
+- API Nest en `apps/api` (`NEXT_PUBLIC_API_URL`)
 
 ## Arranque
 
@@ -18,9 +17,7 @@ npm install
 npm run dev
 ```
 
-Abrí [http://localhost:3000](http://localhost:3000).
-
-La API local corre en el puerto `3001` (`NEXT_PUBLIC_API_URL`).
+Abrí [http://localhost:3000](http://localhost:3000). La API local corre en `3001`.
 
 ## Variables de entorno
 
@@ -32,31 +29,78 @@ Ver `.env.example`. Solo claves públicas:
 
 **Nunca** pongas `SUPABASE_SERVICE_ROLE_KEY` acá.
 
-## Estructura (objetivo)
+## Arquitectura
 
-Mapa completo de páginas y componentes: [`docs/FRONTEND.md`](../../docs/FRONTEND.md). Etapas: [`docs/ROADMAP.md`](../../docs/ROADMAP.md).
+Mapa de etapas: [`docs/ROADMAP.md`](../../docs/ROADMAP.md). Detalle de páginas: [`docs/FRONTEND.md`](../../docs/FRONTEND.md).
+
+### Capas
+
+| Capa | Rol |
+| --- | --- |
+| `app/` | Rutas App Router. Componen; no meten reglas de negocio. |
+| `components/<tema>/` | UI por dominio (`home`, `content`, `games`, …). |
+| `lib/` | Cliente API, tipos, messages, helpers (`youtube`). |
+| `messages/` | Copy de UI (`es.json`). La vitrina editable vive en `settings` (API). |
+| `middleware.ts` | Matcher `/admin` y `/perfil` (guard Auth después). |
+
+**URLs en español** (`/juegos`, `/blog`); **código en inglés** (`components/games`).
+
+**Datos:** Server Components llaman a Nest (`lib/api.ts`). Envelope `{ success, data }`. Posts públicos vienen paginados (`items`, `page`, `totalPages`).
+
+### Carpetas
 
 ```
 src/
 ├── app/
-│   ├── page.tsx              # home
-│   ├── (public)/             # blog, juegos, portfolio, login (stubs)
-│   ├── (auth)/perfil/        # stub
-│   └── admin/                # stubs + layout
+│   ├── layout.tsx / providers.tsx / globals.css / manifest.ts
+│   ├── page.tsx                      # home (SectionBuilder)
+│   ├── (public)/
+│   │   ├── blog/                     # listado + [slug] (listo)
+│   │   ├── juegos/                   # stub → catálogo / ficha
+│   │   ├── portfolio/ login/         # stubs
+│   ├── (auth)/perfil/                # stub
+│   └── admin/                        # stubs + layout
 ├── components/
-│   ├── shared/ layout/ home/ # listos
-│   ├── content/ games/       # cards; resto después
-│   └── arcade/ rpg/ admin/   # carpetas listas
-├── messages/                 # es.json; en.json esqueleto
-├── lib/                      # api, home-data, messages; supabase/
-└── middleware.ts             # matcher /admin y /perfil (sin guard aún)
+│   ├── layout/                       # SiteHeader, SiteFooter
+│   ├── home/                         # Hero, destacados, posts, CTA
+│   ├── content/                      # PostCard, PostList, PostArticle,
+│   │                                 # Markdown, paginación blog
+│   ├── games/                        # GameCartridgeCard
+│   ├── shared/                       # CoverImage, VideoEmbed, ComingSoon
+│   ├── pwa/                          # service worker register
+│   └── arcade/ rpg/ admin/           # pendientes
+├── messages/                         # es.json (+ en esqueleto)
+├── lib/
+│   ├── api.ts / api-types.ts
+│   ├── home-data.ts / messages.ts
+│   ├── youtube.ts
+│   └── supabase/                     # Auth más adelante
+└── middleware.ts
+
+public/
+├── brand/                            # logo, banner (fallback covers)
+├── icons/                            # PWA
+└── sw.js
 ```
 
-Base lista: Pxlkit, home modular, rutas futuras con `ComingSoon`. Sin datos en la API, la home usa `messages/es.json`.
+### Estado actual (rutas)
 
-**CSS:** si una página o componente necesita estilos propios → `page.module.css` / `nombre.module.css` al lado. No en `globals.css`. Stubs sin estilos no llevan un module vacío.
+| Ruta | Estado |
+| --- | --- |
+| `/` | Home modular (settings + API + messages) |
+| `/blog`, `/blog/[slug]` | Listado paginado + detalle Markdown / YouTube |
+| `/juegos`, `/juegos/[slug]` | Stub |
+| `/portfolio`, `/login`, `/perfil`, `/admin/*` | Stub |
 
-**Requisitos:** responsive (mobile sí o sí) para home, blog, catálogo y fichas. Jugar el arcade en el celu **no** es obligatorio (mejor en desktop). **Instalable como PWA** en escritorio y celular (`app/manifest.ts`, `public/icons/`, `public/sw.js`). El service worker se registra en producción y no cachea el HTML. **Preparar** multilenguaje (`messages/`, futuro `next-intl`) sin bloquear el MVP en español.
+### Convenciones
+
+- Página en `app/` compone; pieza de dominio en `components/<tema>/`.
+- Pxlkit: `PixelButton`, `PixelCard`, `PixelContainer`, etc. Sin carpeta `ui/` propia.
+- CSS Modules solo si hace falta (`page.module.css` al lado). No meter estilos de una ruta en `globals.css`.
+- Covers rotas / `example.com` → `CoverImage` cae a `/brand/banner.jpeg`.
+- Videos de post: campo `youtubeUrls` (API), no iframe en el Markdown.
+- Responsive mobile-first (~390px). PWA instalable; el SW no cachea HTML.
+- i18n preparado en `messages/`; MVP en español.
 
 ## Scripts útiles
 

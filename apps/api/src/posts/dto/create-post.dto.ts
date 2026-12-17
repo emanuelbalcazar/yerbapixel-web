@@ -1,8 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsBoolean, IsDate, IsOptional, IsString, IsUrl } from 'class-validator';
+import { IsArray, IsBoolean, IsOptional, IsString, IsUrl } from 'class-validator';
 
 export class CreatePostDto {
-
     @ApiProperty({ example: 'my-first-post' })
     @IsString()
     slug!: string;
@@ -24,13 +23,17 @@ export class CreatePostDto {
     @IsUrl()
     coverUrl!: string;
 
+    @ApiPropertyOptional({
+        type: [String],
+        example: ['https://youtube.com/watch?v=dQw4w9WgXcQ'],
+    })
+    @IsOptional()
+    @IsArray()
+    @IsString({ each: true })
+    youtubeUrls?: string[];
+
     @ApiPropertyOptional({ example: false, default: false })
     @IsOptional()
     @IsBoolean()
     isPublished?: boolean;
-
-    @ApiPropertyOptional({ example: new Date() })
-    @IsOptional()
-    @IsDate()
-    publishedAt?: Date;
 }

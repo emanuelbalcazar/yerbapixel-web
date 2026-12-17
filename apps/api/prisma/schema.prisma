@@ -107,6 +107,8 @@ model Post {
   summary     String
   content     String   @db.Text
   coverUrl    String   @map("cover_url")
+  // URLs de YouTube; la ficha embebe con iframe (no se sube video)
+  youtubeUrls String[] @default([]) @map("youtube_urls")
   isPublished Boolean  @default(false) @map("is_published")
   publishedAt DateTime @default(now()) @map("published_at") @db.Timestamptz()
   createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz()

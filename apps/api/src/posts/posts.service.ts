@@ -1,21 +1,21 @@
 import { Injectable } from '@nestjs/common';
 import type { Post as PostRow } from '@prisma/client';
+import type { Paginated } from '../common/interfaces/index.js';
+import { PrismaService } from '../prisma/prisma.service.js';
 import { CreatePostDto } from './dto/create-post.dto.js';
 import { UpdatePostDto } from './dto/update-post.dto.js';
-import { PrismaService } from '../prisma/prisma.service.js';
 import { Post } from './entities/post.entity.js';
 
 @Injectable()
 export class PostsService {
-
-    constructor(private readonly prisma: PrismaService) { }
+    constructor(private readonly prisma: PrismaService) {}
 
     create(createPostDto: CreatePostDto): Promise<PostRow> {
         return Post.create(this.prisma, createPostDto);
     }
 
-    findPublished(): Promise<PostRow[]> {
-        return Post.findPublished(this.prisma);
+    findPublished(page?: number, limit?: number): Promise<Paginated<PostRow>> {
+        return Post.findPublished(this.prisma, page, limit);
     }
 
     findPublishedBySlug(slug: string): Promise<PostRow> {

@@ -46,7 +46,7 @@ Portal web del estudio indie: **arcade en el navegador**, blog del estudio, port
 ## Contenido y datos
 
 - **Auth:** email/password en `auth.users`; perfil de app en `profiles` (mismo UUID). Sin password en Prisma.
-- **Posts:** solo admin; sin hilos de comentarios.
+- **Posts:** solo admin; sin hilos de comentarios; `youtube_urls` opcional (embeds en la ficha).
 - **Comentarios y ratings:** solo en **juegos**, usuario logueado.
 - **Juego:** `tags` (categorías), `gallery_urls` (carrusel en Storage), `youtube_urls` (embed), `game_embed_url` (Godot).
 - **Imágenes del estudio:** bucket `game-assets` (admin). Avatares de usuario: bucket `avatars` más adelante.
