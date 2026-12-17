@@ -50,7 +50,7 @@ Portal web del estudio indie: **arcade en el navegador**, blog del estudio, port
 - **Comentarios y ratings:** solo en **juegos**, usuario logueado.
 - **Juego:** `tags` (categorías), `gallery_urls` (carrusel en Storage), `youtube_urls` (embed), `game_embed_url` (Godot).
 - **Imágenes del estudio:** bucket `game-assets` (admin). Avatares de usuario: bucket `avatars` más adelante.
-- **Home / config:** `site_settings` (JSON) + URLs de Storage.
+- **Home / config:** `site_settings` (JSON) + URLs de Storage. Una key por idioma: `home.es`, `home.en` (mismo shape; cambia el copy).
 - **Portfolio:** `experience_items`.
 
 ## Arquitectura (resumen)
@@ -103,7 +103,8 @@ La web se instala en el **escritorio** y en el **celular** como app, sin tienda:
 Dejar la app **lista para i18n** sin traducir todo aún. Convención:
 
 - Textos de UI (botones, labels, nav, errores) → claves / diccionarios, no strings hardcodeados en JSX a largo plazo
-- Contenido de negocio (títulos de juegos, posts, `site_settings`) → por ahora un idioma en DB; más adelante campos o filas por locale (`es`, `en`, …)
+- Contenido de negocio (títulos de juegos, posts) → por ahora un idioma en DB; más adelante campos o filas por locale
+- `site_settings` → una key por idioma (`home.es`, `home.en`); la API/web elige según locale
 - Rutas preparadas para prefijo o segmento de locale (ej. `/es/juegos`, `/en/games`) cuando se active
 - Librería prevista en Next: `next-intl` (u equivalente App Router); carpeta `messages/` o `locales/`
 - API: aceptar `Accept-Language` o `?lang=` cuando exista contenido multi; no bloquea Etapa 1
