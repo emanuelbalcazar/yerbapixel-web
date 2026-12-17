@@ -82,10 +82,7 @@ export class ApiExceptionFilter implements ExceptionFilter {
         }
 
         // 4xx esperados (404, validación): aviso corto, sin stack.
-        const detail =
-            exception instanceof HttpException
-                ? exception.message
-                : String(exception);
+        const detail = exception instanceof HttpException ? exception.message : String(exception);
         this.logger.warn(`${line} — ${detail}`);
     }
 }

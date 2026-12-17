@@ -1,0 +1,32 @@
+import { Injectable } from '@nestjs/common';
+import type { Post as PostRow } from '@prisma/client';
+import { CreatePostDto } from './dto/create-post.dto.js';
+import { UpdatePostDto } from './dto/update-post.dto.js';
+import { PrismaService } from '../prisma/prisma.service.js';
+import { Post } from './entities/post.entity.js';
+
+@Injectable()
+export class PostsService {
+
+    constructor(private readonly prisma: PrismaService) { }
+
+    create(createPostDto: CreatePostDto): Promise<PostRow> {
+        return Post.create(this.prisma, createPostDto);
+    }
+
+    findPublished(): Promise<PostRow[]> {
+        return Post.findPublished(this.prisma);
+    }
+
+    findPublishedBySlug(slug: string): Promise<PostRow> {
+        return Post.findPublishedBySlug(this.prisma, slug);
+    }
+
+    update(id: string, updatePostDto: UpdatePostDto): Promise<PostRow> {
+        return Post.update(this.prisma, id, updatePostDto);
+    }
+
+    remove(id: string): Promise<PostRow> {
+        return Post.delete(this.prisma, id);
+    }
+}

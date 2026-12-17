@@ -1,13 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import {
-    IsArray,
-    IsBoolean,
-    IsInt,
-    IsOptional,
-    IsString,
-    IsUrl,
-    Min,
-} from 'class-validator';
+import { IsArray, IsBoolean, IsInt, IsOptional, IsString, IsUrl, Min } from 'class-validator';
 
 export class CreateGameDto {
 
@@ -68,7 +60,7 @@ export class CreateGameDto {
     @IsString({ each: true })
     tags?: string[];
 
-    @ApiPropertyOptional({ example: false })
+    @ApiPropertyOptional({ example: false, default: false })
     @IsOptional()
     @IsBoolean()
     isPublished?: boolean;

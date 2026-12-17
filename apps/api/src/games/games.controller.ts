@@ -46,8 +46,8 @@ export class GamesController {
     @ApiOperation({ summary: 'Listar todos los juegos publicados' })
     @ApiOkResponse({ type: GamesListSuccessDto })
     @ApiInternalServerErrorResponse({ type: ApiErrorResponseDto })
-    findAll() {
-        return this.gamesService.findAll();
+    findPublished() {
+        return this.gamesService.findPublished();
     }
 
     @Get(':slug')
@@ -57,7 +57,7 @@ export class GamesController {
     @ApiNotFoundResponse({ type: ApiErrorResponseDto })
     @ApiInternalServerErrorResponse({ type: ApiErrorResponseDto })
     findOne(@Param('slug') slug: string) {
-        return this.gamesService.findOne(slug);
+        return this.gamesService.findPublishedBySlug(slug);
     }
 
     @Patch(':id')
@@ -70,7 +70,7 @@ export class GamesController {
     }
 
     @Delete(':id')
-    @ApiOperation({ summary: 'Eliminar un juego publicado (solo para admin) es una baja física' })
+    @ApiOperation({ summary: 'Eliminar un juego publicado (solo para admin); baja física' })
     @ApiParam({ name: 'id', format: 'uuid' })
     @ApiOkResponse({ type: GameStubSuccessDto })
     @ApiNotFoundResponse({ type: ApiErrorResponseDto })

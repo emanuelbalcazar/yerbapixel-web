@@ -1,0 +1,35 @@
+import { ApiProperty } from '@nestjs/swagger';
+
+/** Ficha completa GET /posts/:slug. */
+export class PostDetailDto {
+
+    @ApiProperty({ format: 'uuid' })
+    id!: string;
+
+    @ApiProperty({ example: 'mi-primer-post' })
+    slug!: string;
+
+    @ApiProperty({ example: 'Mi primer post' })
+    title!: string;
+
+    @ApiProperty({ example: 'Resumen corto del post' })
+    summary!: string;
+
+    @ApiProperty({ example: 'Contenido en Markdown del post.' })
+    content!: string;
+
+    @ApiProperty({ example: 'https://…/cover.webp' })
+    coverUrl!: string;
+
+    @ApiProperty({ example: true })
+    isPublished!: boolean;
+
+    @ApiProperty({ type: String, format: 'date-time' })
+    publishedAt!: Date;
+
+    @ApiProperty({ type: String, format: 'date-time' })
+    createdAt!: Date;
+
+    @ApiProperty({ type: String, format: 'date-time' })
+    updatedAt!: Date;
+}
