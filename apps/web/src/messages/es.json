@@ -10,6 +10,9 @@
     "blog": "Blog",
     "portfolio": "Portfolio",
     "login": "Entrar",
+    "logout": "Salir",
+    "profile": "Perfil",
+    "admin": "Panel de Administración",
     "cta": "Ver juegos",
     "openMenu": "Menú",
     "closeMenu": "Cerrar"
@@ -116,18 +119,18 @@
       "ratingEmpty": "Todavía no hay puntuaciones.",
       "ratingCount": "{count} votos",
       "rate": "Tu puntaje",
-      "ratingLoginHint": "Iniciá sesión para puntuar. El promedio sale de todos los votos.",
+      "ratingLoginHint": "Los puntajes llegan en una versión siguiente. Por ahora jugás sin cuenta.",
       "comments": "Comentarios",
       "commentsEmpty": "Todavía no hay comentarios.",
       "commentPlaceholder": "Escribí tu comentario…",
       "commentSubmit": "Publicar",
       "commentScore": "Tu puntaje (1–5)",
-      "commentsLoginHint": "Iniciá sesión para puntuar y comentar.",
+      "commentsLoginHint": "Comentarios y puntajes llegan después. En v1 jugás sin registrarte.",
       "extras": "Comunidad",
       "achievements": "Logros",
-      "achievementsHint": "Medallas del cartucho; se listan cuando Auth y API estén listos.",
+      "achievementsHint": "Medallas del cartucho; llegan con cuentas de jugador.",
       "views": "Partidas vistas",
-      "viewsHint": "Cuántas veces se abrió el player (usuarios logueados).",
+      "viewsHint": "Cuántas veces se abrió el player.",
       "comingSoon": "La ficha del juego (galería, player) se arma acá."
     },
     "portfolio": {
@@ -135,16 +138,60 @@
       "comingSoon": "El portfolio RPG se arma acá."
     },
     "login": {
-      "title": "Login",
-      "comingSoon": "El login con Supabase entra con admin / jugadores."
+      "title": "Admin",
+      "subtitle": "Acceso del estudio. En v1 no hay registro público.",
+      "email": "Email",
+      "password": "Contraseña",
+      "submit": "Entrar",
+      "error": "No se pudo iniciar sesión.",
+      "banned": "Esta cuenta está baneada.",
+      "notAdmin": "Este acceso es solo para el admin del estudio."
     },
     "profile": {
       "title": "Perfil",
+      "role": "Rol",
+      "roleAdmin": "Admin",
+      "roleUser": "Usuario",
+      "name": "Nombre",
+      "username": "Apodo",
+      "description": "Biografía",
+      "descriptionHint": "Un párrafo corto sobre vos o el estudio.",
+      "avatar": "Foto",
+      "avatarChange": "Cambiar foto",
+      "avatarHint": "PNG, JPG o WebP · máx. 2 MB",
+      "save": "Guardar biografía",
+      "saved": "Perfil actualizado.",
+      "passwordSection": "Contraseña",
+      "newPassword": "Nueva contraseña",
+      "confirmPassword": "Confirmar contraseña",
+      "passwordHint": "Mínimo 6 caracteres, con letras y números.",
+      "passwordSave": "Actualizar contraseña",
+      "passwordSaved": "Contraseña actualizada.",
+      "passwordMismatch": "Las contraseñas no coinciden.",
+      "passwordTooShort": "La contraseña debe tener al menos 6 caracteres.",
+      "passwordNeedLetter": "La contraseña debe incluir al menos una letra.",
+      "passwordNeedDigit": "La contraseña debe incluir al menos un número.",
+      "error": "No se pudo guardar.",
+      "logout": "Cerrar sesión",
       "comingSoon": "XP y logros del jugador."
     },
     "admin": {
-      "title": "Admin",
-      "comingSoon": "Panel de administración."
+      "title": "Panel de administración",
+      "comingSoon": "Panel de administración.",
+      "usersTitle": "Usuarios",
+      "usersSubtitle": "Configuración de la página, posts y juegos.",
+      "colUser": "Usuario",
+      "colRole": "Rol",
+      "roleAdmin": "Admin",
+      "roleUser": "Usuario",
+      "colStatus": "Estado",
+      "colActions": "Acciones",
+      "statusActive": "Activo",
+      "statusBanned": "Baneado",
+      "ban": "Banear",
+      "unban": "Desbanear",
+      "empty": "No hay usuarios.",
+      "error": "No se pudo cargar o actualizar."
     }
   },
   "footer": {
@@ -168,21 +215,36 @@
           }
         ]
       },
-      "account": {
-        "heading": "Cuenta",
+      "studio": {
+        "heading": "Estudio",
         "links": [
           {
-            "label": "Entrar",
-            "href": "/login"
+            "label": "Juegos",
+            "href": "/juegos"
           },
           {
-            "label": "Perfil",
-            "href": "/perfil"
+            "label": "Blog",
+            "href": "/blog"
           }
         ]
       }
     }
   },
+  "loading": {
+    "page": "Cargando…"
+  },
+  "toast": {
+    "loginTitle": "Sesión iniciada",
+    "loginMessage": "Bienvenido al panel.",
+    "logoutTitle": "Sesión cerrada",
+    "logoutMessage": "Hasta luego.",
+    "registerTitle": "Cuenta creada",
+    "registerMessage": "Ya podés iniciar sesión.",
+    "errorTitle": "Algo falló",
+    "savedTitle": "Listo",
+    "savedMessage": "Cambios guardados."
+  },
+
   "errors": {
     "title": "Algo salió mal",
     "description": "No pudimos hablar con el servidor. Puede estar caído o en mantenimiento. Probá de nuevo en un momento.",
@@ -193,3 +255,4 @@
     "loadFailed": "No se pudo cargar el contenido."
   }
 }
+
