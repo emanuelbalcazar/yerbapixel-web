@@ -138,6 +138,11 @@ npm run start:dev    # watch
 npm run build
 npm run format       # Prettier + pad de clases
 npm run test
+npm run test:ui      # UI en el browser (tests + coverage)
+npm run test:cov     # cobertura % en terminal + HTML en coverage/
 npm run test:e2e
 npm run lint
 ```
+
+`test:ui` abre Vitest UI (suele ser http://localhost:51204/\_\_vitest\_\_/). En la barra de la UI, abrí **Coverage** para ver el % por archivo; DTO, interfaces de tipos, modules y Prisma no entran en la métrica.  
+`test:cov` imprime el resumen en terminal y genera `coverage/index.html`.
