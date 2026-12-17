@@ -68,9 +68,13 @@ Los `.env` no se suben a Git. En Sprint 1 van en `apps/api/.env` (ver documento 
 - `SUPABASE_URL`
 - `SUPABASE_SERVICE_ROLE_KEY` — **solo en NestJS / Render**, nunca en Next.js
 
+## Estado y decisiones
+
+Para retomar en otra sesión: [`docs/STATUS.md`](docs/STATUS.md) (qué está hecho, decisiones de datos, próximo paso).
+
 ## Roadmap (sprints)
 
-1. Repo, Prisma, seguridad Supabase (RLS, trigger profiles, storage)
+1. Repo, Prisma, seguridad Supabase (RLS, trigger profiles, storage) — en curso / casi cerrado
 2. NestJS blindado (guards, throttling, `/api/health`)
 3. Endpoints de contenido + deploy Render
 4. Frontend base + Pxlkit + middleware auth

@@ -22,6 +22,7 @@ npm run start:dev
 | --- | --- |
 | API | http://localhost:3001/api |
 | Health | http://localhost:3001/api/health |
+| Health DB | http://localhost:3001/api/health/db |
 | Swagger | http://localhost:3001/docs |
 
 ## Variables de entorno
@@ -29,18 +30,59 @@ npm run start:dev
 Ver `.env.example`. Importante:
 
 - `SUPABASE_SERVICE_ROLE_KEY` vive **solo** acá (y en Render), nunca en `apps/web`
-- `DATABASE_URL` → pooler `:6543` (`?pgbouncer=true`)
-- `DIRECT_URL` → directo `:5432` (migraciones)
+- `DATABASE_URL` → pooler Transaction `:6543` (`?pgbouncer=true`), host `aws-N-REGION.pooler.supabase.com`
+- `DIRECT_URL` → pooler Session `:5432` (mismo host; evita el Direct `db.…` si no tenés IPv6)
 
 ## Prisma
 
+Schema: `prisma/schema.prisma`. Migraciones: `prisma/migrations/`. SQL extra (RLS, trigger, storage): `prisma/supabase-setup.sql`. Seed todavía no.
+
+### Primera vez (init)
+
+Con `.env` completo y proyecto Supabase activo:
+
 ```bash
 npm run prisma:generate
-npm run prisma:migrate -- --name init   # con .env real
+npm run prisma:migrate -- --name init
+```
+
+Eso crea `prisma/migrations/…_init/` y aplica las tablas en Supabase.
+
+Después, en **Supabase → SQL Editor**, ejecutá el contenido de `prisma/supabase-setup.sql`.
+
+### Día a día
+
+```bash
+# Generar el client tras cambiar el schema
+npm run prisma:generate
+
+# Nueva migración en desarrollo (pedí un nombre)
+npm run prisma:migrate -- --name descripcion_del_cambio
+
+# Ver si la DB está al día
+npm run prisma:status
+
+# UI para mirar tablas
 npm run prisma:studio
 ```
 
-El schema está en `prisma/schema.prisma`. Seed todavía no.
+### Reset (solo desarrollo)
+
+Borra datos y tablas, vuelve a aplicar todas las migraciones. **No usar en producción.**
+
+```bash
+npm run prisma:reset
+```
+
+Si ya corriste `supabase-setup.sql`, después del reset volvé a ejecutarlo (RLS/trigger/storage no van en las migraciones Prisma).
+
+### Producción / Render
+
+```bash
+npm run prisma:deploy
+```
+
+Aplica migraciones pendientes sin crear archivos nuevos.
 
 ## Estructura
 

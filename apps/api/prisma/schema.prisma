@@ -39,6 +39,10 @@ model Game {
   description  String        @db.Text
   coverUrl     String        @map("cover_url")
   bannerUrl    String?       @map("banner_url")
+  // URLs públicas en Storage (game-assets); la web arma el carrusel
+  galleryUrls  String[]      @default([]) @map("gallery_urls")
+  // IDs o URLs de YouTube; la ficha embebe con iframe (no se sube video)
+  youtubeUrls  String[]      @default([]) @map("youtube_urls")
   gameEmbedUrl String        @map("game_embed_url")
   tags         String[]      @default([]) // categorías / etiquetas del catálogo
   isPublished  Boolean       @default(false) @map("is_published")
