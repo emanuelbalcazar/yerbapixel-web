@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { PixelButton, PixelIconFrame } from '@pxlkit/ui-kit';
-import { Play } from '@pxlkit/ui';
+import { Close, Play } from '@pxlkit/ui';
 import { PxlIcon } from '@/components/shared/pxl-icon';
 import { isUsableMediaUrl } from '@/lib/media-url';
 
@@ -11,9 +11,18 @@ type GameEmbedProps = {
   title: string;
   playLabel: string;
   openTabLabel: string;
+  closeLabel: string;
   emptyTitle: string;
   emptyDescription: string;
 };
+
+function isGameQuitMessage(data: unknown): boolean {
+  if (!data || typeof data !== 'object') return false;
+  const payload = data as { source?: string; type?: string };
+  return (
+    payload.source === 'el-ultimo-juramento' && payload.type === 'game-quit'
+  );
+}
 
 /** iframe del juego: no carga hasta que el usuario elige jugar. */
 export function GameEmbed({
@@ -21,11 +30,23 @@ export function GameEmbed({
   title,
   playLabel,
   openTabLabel,
+  closeLabel,
   emptyTitle,
   emptyDescription,
 }: GameEmbedProps) {
   const url = src?.trim();
   const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    if (!loaded) return;
+    function onMessage(event: MessageEvent) {
+      if (isGameQuitMessage(event.data)) {
+        setLoaded(false);
+      }
+    }
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [loaded]);
 
   if (!url || !isUsableMediaUrl(url)) {
     return (
@@ -77,15 +98,31 @@ export function GameEmbed({
   }
 
   return (
-    <div className="relative aspect-video min-h-[360px] w-full overflow-hidden rounded-md border border-retro-border bg-retro-bg shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-retro-green)_35%,transparent)]">
-      <iframe
-        src={url}
-        title={title}
-        className="absolute inset-0 size-full"
-        allow="fullscreen; autoplay; gamepad; keyboard-map"
-        allowFullScreen
-        referrerPolicy="strict-origin-when-cross-origin"
-      />
+    <div className="flex flex-col gap-2">
+      <div className="flex justify-end">
+        <PixelButton
+          type="button"
+          tone="neutral"
+          variant="outline"
+          size="sm"
+          onClick={() => setLoaded(false)}
+        >
+          <span className="inline-flex items-center gap-2">
+            <PxlIcon icon={Close} size={14} />
+            {closeLabel}
+          </span>
+        </PixelButton>
+      </div>
+      <div className="relative aspect-video min-h-[360px] w-full overflow-hidden rounded-md border border-retro-border bg-retro-bg shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-retro-green)_35%,transparent)]">
+        <iframe
+          src={url}
+          title={title}
+          className="absolute inset-0 size-full"
+          allow="fullscreen; autoplay; gamepad; keyboard-map"
+          allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
+        />
+      </div>
     </div>
   );
 }
