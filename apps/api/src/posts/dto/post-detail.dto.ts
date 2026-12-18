@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 /** Ficha completa GET /posts/:slug. */
 export class PostDetailDto {
@@ -18,8 +18,8 @@ export class PostDetailDto {
     @ApiProperty({ example: 'Contenido en Markdown del post.' })
     content!: string;
 
-    @ApiProperty({ example: 'https://…/cover.webp' })
-    coverUrl!: string;
+    @ApiPropertyOptional({ nullable: true, example: 'https://…/cover.webp' })
+    coverUrl!: string | null;
 
     @ApiProperty({
         type: [String],

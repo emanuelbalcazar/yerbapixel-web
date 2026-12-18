@@ -93,7 +93,7 @@ export function AuthNav({
           className="inline-flex items-center gap-2 font-mono text-sm text-retro-muted"
           onClick={onNavigate}
         >
-          <PxlIcon icon={Lock} size={14} className="shrink-0" />
+          <PxlIcon icon={Lock} size={16} className="shrink-0" />
           {loginLabel}
         </Link>
       );
@@ -103,7 +103,7 @@ export function AuthNav({
       <div className="flex items-center border-l border-retro-border/50 pl-3">
         <PixelButton tone="neutral" variant="outline" size="sm" asChild>
           <Link href="/login" className="inline-flex items-center gap-2">
-            <PxlIcon icon={Lock} size={14} className="shrink-0" />
+            <PxlIcon icon={Lock} size={16} className="shrink-0" />
             {loginLabel}
           </Link>
         </PixelButton>
@@ -119,7 +119,7 @@ export function AuthNav({
           className="inline-flex items-center gap-2 font-mono text-sm text-retro-muted"
           onClick={onNavigate}
         >
-          <PxlIcon icon={Helmet} size={14} className="shrink-0" />
+          <PxlIcon icon={Helmet} size={16} className="shrink-0" />
           {profileLabel}
         </Link>
         <Link
@@ -134,7 +134,7 @@ export function AuthNav({
           className="inline-flex items-center gap-2 text-left font-mono text-sm text-retro-red"
           onClick={() => void logout()}
         >
-          <PxlIcon icon={Close} size={14} className="shrink-0" />
+          <PxlIcon icon={Close} size={16} className="shrink-0" />
           {logoutLabel}
         </button>
       </>
@@ -148,7 +148,7 @@ export function AuthNav({
       </PixelButton>
       <PixelButton tone="neutral" variant="ghost" size="sm" asChild>
         <Link href="/perfil" className="inline-flex items-center gap-2">
-          <PxlIcon icon={Helmet} size={14} className="shrink-0" />
+          <PxlIcon icon={Helmet} size={16} className="shrink-0" />
           {profileLabel}
         </Link>
       </PixelButton>
@@ -160,7 +160,7 @@ export function AuthNav({
         onClick={() => void logout()}
       >
         <span className="inline-flex items-center gap-2">
-          <PxlIcon icon={Close} size={14} className="shrink-0" />
+          <PxlIcon icon={Close} size={16} className="shrink-0" />
           {logoutLabel}
         </span>
       </PixelButton>

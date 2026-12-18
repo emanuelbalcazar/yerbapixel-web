@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import type { Post as PostRow } from '@prisma/client';
+import { SupabaseService } from '../auth/supabase.service.js';
 import type { Paginated } from '../common/interfaces/index.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CreatePostDto } from './dto/create-post.dto.js';
@@ -9,7 +10,10 @@ import { Post } from './entities/post.entity.js';
 @Injectable()
 export class PostsService {
 
-    constructor(private readonly prisma: PrismaService) {}
+    constructor(
+        private readonly prisma: PrismaService,
+        private readonly supabase: SupabaseService,
+    ) {}
 
     create(createPostDto: CreatePostDto): Promise<PostRow> {
         return Post.create(this.prisma, createPostDto);
@@ -35,7 +39,9 @@ export class PostsService {
         return Post.update(this.prisma, id, updatePostDto);
     }
 
-    remove(id: string): Promise<PostRow> {
-        return Post.delete(this.prisma, id);
+    async remove(id: string): Promise<PostRow> {
+        const deleted = await Post.delete(this.prisma, id);
+        await this.supabase.removeGameAssets([deleted.coverUrl]);
+        return deleted;
     }
 }

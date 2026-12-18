@@ -96,6 +96,13 @@ Crea o repara el admin completo:
 Idempotente. `prisma:reset` también corre el seed al final si esas env están.  
 Después entrás por `/login` con ese email/password.
 
+Campos mínimos de contenido (el resto es opcional):
+
+| Recurso | Obligatorio |
+| --- | --- |
+| Post | `slug`, `title`, `summary`, `content` |
+| Game | `slug`, `title`, `description` |
+
 ### 5. Checklist post-install
 
 ```sql

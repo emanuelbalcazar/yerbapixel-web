@@ -26,11 +26,11 @@ export type Game = {
   title: string;
   subtitle: string | null;
   description: string;
-  coverUrl: string;
+  coverUrl: string | null;
   bannerUrl: string | null;
   galleryUrls: string[];
   youtubeUrls: string[];
-  gameEmbedUrl: string;
+  gameEmbedUrl: string | null;
   tags: string[];
   isPublished: boolean;
   sortOrder: number;
@@ -68,7 +68,7 @@ export type Post = {
   title: string;
   summary: string;
   content: string;
-  coverUrl: string;
+  coverUrl: string | null;
   youtubeUrls: string[];
   isPublished: boolean;
   publishedAt: string;

@@ -27,6 +27,8 @@ const links = [
 const navLinkClass =
   'inline-flex items-center gap-2 whitespace-nowrap font-mono text-sm text-retro-muted transition-colors hover:text-retro-green';
 
+const NAV_ICON_SIZE = 16;
+
 type SiteHeaderProps = {
   messages: Messages;
 };
@@ -41,7 +43,7 @@ type NavItemProps = {
 function NavItem({ href, icon, children, onNavigate }: NavItemProps) {
   const content = (
     <>
-      <PxlIcon icon={icon} size={14} className="shrink-0" />
+      <PxlIcon icon={icon} size={NAV_ICON_SIZE} className="shrink-0" />
       {children}
     </>
   );

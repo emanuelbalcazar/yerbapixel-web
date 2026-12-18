@@ -39,7 +39,8 @@ async function apiFetch<T>(path: string): Promise<T> {
 
   try {
     response = await fetch(`${API_URL}/api${path}`, {
-      next: { revalidate: 60 },
+      // Sin admin CRUD + revalidateTag, ISR deja posts/juegos borrados en pantalla.
+      cache: 'no-store',
       signal: AbortSignal.timeout(API_FETCH_TIMEOUT_MS),
     });
   } catch (cause) {

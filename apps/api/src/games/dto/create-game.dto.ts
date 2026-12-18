@@ -1,6 +1,16 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsArray, IsBoolean, IsInt, IsOptional, IsString, IsUrl, Min } from 'class-validator';
+import {
+    IsArray,
+    IsBoolean,
+    IsInt,
+    IsOptional,
+    IsString,
+    IsUrl,
+    Min,
+    ValidateIf,
+} from 'class-validator';
 
+/** Mínimo: slug, title, description. Media y embed son opcionales. */
 export class CreateGameDto {
 
     @ApiProperty({ example: 'pixel-runner' })
@@ -14,22 +24,31 @@ export class CreateGameDto {
     @ApiPropertyOptional({ example: 'Corré sin parar' })
     @IsOptional()
     @IsString()
-    subtitle?: string;
+    subtitle?: string | null;
 
     @ApiProperty({ example: 'Un endless runner pixel art.' })
     @IsString()
     description!: string;
 
-    @ApiProperty({ example: 'https://cdn.example/cover.webp' })
-    @IsString()
-    @IsUrl()
-    coverUrl!: string;
-
-    @ApiPropertyOptional({ example: 'https://cdn.example/banner.webp' })
+    @ApiPropertyOptional({
+        nullable: true,
+        example: 'https://cdn.example/cover.webp',
+    })
     @IsOptional()
+    @ValidateIf((_, value) => value != null && value !== '')
     @IsString()
     @IsUrl()
-    bannerUrl?: string;
+    coverUrl?: string | null;
+
+    @ApiPropertyOptional({
+        nullable: true,
+        example: 'https://cdn.example/banner.webp',
+    })
+    @IsOptional()
+    @ValidateIf((_, value) => value != null && value !== '')
+    @IsString()
+    @IsUrl()
+    bannerUrl?: string | null;
 
     @ApiPropertyOptional({
         type: [String],
@@ -49,10 +68,15 @@ export class CreateGameDto {
     @IsString({ each: true })
     youtubeUrls?: string[];
 
-    @ApiProperty({ example: 'https://cdn.example/embed' })
+    @ApiPropertyOptional({
+        nullable: true,
+        example: 'https://cdn.example/embed',
+    })
+    @IsOptional()
+    @ValidateIf((_, value) => value != null && value !== '')
     @IsString()
     @IsUrl()
-    gameEmbedUrl!: string;
+    gameEmbedUrl?: string | null;
 
     @ApiPropertyOptional({ type: [String], example: ['platformer', 'retro'] })
     @IsOptional()

@@ -1,5 +1,12 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsArray, IsBoolean, IsOptional, IsString, IsUrl } from 'class-validator';
+import {
+    IsArray,
+    IsBoolean,
+    IsOptional,
+    IsString,
+    IsUrl,
+    ValidateIf,
+} from 'class-validator';
 
 export class CreatePostDto {
 
@@ -19,10 +26,15 @@ export class CreatePostDto {
     @IsString()
     content!: string;
 
-    @ApiProperty({ example: 'https://example.com/my-first-post.jpg' })
+    @ApiPropertyOptional({
+        nullable: true,
+        example: 'https://example.com/my-first-post.jpg',
+    })
+    @IsOptional()
+    @ValidateIf((_, value) => value != null && value !== '')
     @IsString()
     @IsUrl()
-    coverUrl!: string;
+    coverUrl?: string | null;
 
     @ApiPropertyOptional({
         type: [String],

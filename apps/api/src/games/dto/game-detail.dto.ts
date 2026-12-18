@@ -18,8 +18,8 @@ export class GameDetailDto {
     @ApiProperty({ example: 'Un endless runner pixel art.' })
     description!: string;
 
-    @ApiProperty({ example: 'https://…/cover.webp' })
-    coverUrl!: string;
+    @ApiPropertyOptional({ nullable: true, example: 'https://…/cover.webp' })
+    coverUrl!: string | null;
 
     @ApiPropertyOptional({ example: 'https://…/banner.webp', nullable: true })
     bannerUrl!: string | null;
@@ -30,8 +30,8 @@ export class GameDetailDto {
     @ApiProperty({ type: [String], example: ['https://youtube.com/watch?v=…'] })
     youtubeUrls!: string[];
 
-    @ApiProperty({ example: 'https://…/embed' })
-    gameEmbedUrl!: string;
+    @ApiPropertyOptional({ nullable: true, example: 'https://…/embed' })
+    gameEmbedUrl!: string | null;
 
     @ApiProperty({ type: [String], example: ['platformer', 'retro'] })
     tags!: string[];
