@@ -1,8 +1,15 @@
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 
-/** Token admin para páginas del panel; redirige a login si falta. */
-export async function requireAdminAccessToken(nextPath: string): Promise<string> {
+export type AdminSession = {
+  accessToken: string;
+  userId: string;
+};
+
+/** Sesión admin para páginas del panel; redirige a login si falta. */
+export async function requireAdminSession(
+  nextPath: string,
+): Promise<AdminSession> {
   const supabase = await createClient();
   const {
     data: { user },
@@ -14,10 +21,18 @@ export async function requireAdminAccessToken(nextPath: string): Promise<string>
   const {
     data: { session },
   } = await supabase.auth.getSession();
-  const token = session?.access_token;
-  if (!token) {
+  const accessToken = session?.access_token;
+  if (!accessToken) {
     redirect(`/login?next=${encodeURIComponent(nextPath)}`);
   }
 
-  return token;
+  return { accessToken, userId: user.id };
+}
+
+/** Token admin para páginas del panel; redirige a login si falta. */
+export async function requireAdminAccessToken(
+  nextPath: string,
+): Promise<string> {
+  const { accessToken } = await requireAdminSession(nextPath);
+  return accessToken;
 }
