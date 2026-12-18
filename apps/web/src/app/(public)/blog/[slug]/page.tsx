@@ -28,6 +28,7 @@ export async function generateMetadata({
     title: post.title,
     description,
     alternates: { canonical: url },
+    authors: [{ name: 'Carlos Emanuel Balcazar', url: 'https://www.linkedin.com/in/emanuel-balcazar/' }],
     openGraph: {
       type: 'article',
       url,
@@ -36,7 +37,11 @@ export async function generateMetadata({
       siteName: 'YerbaPixel Games',
       locale: 'es_AR',
       publishedTime: post.publishedAt,
+      authors: ['Carlos Emanuel Balcazar'],
       images: [{ url: image, width: 1200, height: 630, alt: post.title }],
+    },
+    other: {
+      'article:author': 'https://www.linkedin.com/in/emanuel-balcazar/',
     },
     twitter: {
       card: 'summary_large_image',
@@ -85,6 +90,8 @@ async function BlogPostBody({
       backLabel={messages.pages.blogPost.backToList}
       videosLabel={messages.pages.blogPost.videos}
       shareUrl={`${getSiteUrl()}/blog/${post.slug}`}
+      author={messages.pages.blogPost.author}
+      authorUrl={messages.pages.blogPost.authorUrl}
     />
   );
 }

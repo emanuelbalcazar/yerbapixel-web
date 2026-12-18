@@ -97,7 +97,9 @@
             "shareLinkedin": "LinkedIn",
             "shareX": "X",
             "shareCopy": "Copiar link",
-            "shareCopied": "Link copiado."
+            "shareCopied": "Link copiado.",
+            "author": "Carlos Emanuel Balcazar",
+            "authorUrl": "https://www.linkedin.com/in/emanuel-balcazar/"
         },
         "games": {
             "eyebrow": "Catálogo",

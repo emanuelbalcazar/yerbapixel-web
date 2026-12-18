@@ -11,6 +11,8 @@ type PostArticleProps = {
   backLabel: string;
   videosLabel: string;
   shareUrl: string;
+  author: string;
+  authorUrl: string;
 };
 
 export function PostArticle({
@@ -18,6 +20,8 @@ export function PostArticle({
   backLabel,
   videosLabel,
   shareUrl,
+  author,
+  authorUrl,
 }: PostArticleProps) {
   const date = new Date(post.publishedAt).toLocaleDateString('es-AR', {
     year: 'numeric',
@@ -44,6 +48,16 @@ export function PostArticle({
         <h1 className="font-pixel text-base leading-relaxed text-retro-text sm:text-xl md:text-2xl">
           {post.title}
         </h1>
+        <p className="font-mono text-xs text-retro-muted sm:text-sm">
+          <a
+            href={authorUrl}
+            target="_blank"
+            rel="author noreferrer"
+            className="text-retro-cyan underline-offset-2 hover:underline"
+          >
+            {author}
+          </a>
+        </p>
         {post.summary ? (
           <p className="max-w-2xl font-mono text-sm leading-relaxed text-retro-muted sm:text-base">
             {post.summary}
@@ -66,7 +80,7 @@ export function PostArticle({
         </section>
       ) : null}
 
-      <PostShare url={shareUrl} title={post.title} />
+      <PostShare url={shareUrl} title={post.title} summary={post.summary} />
     </PixelContainer>
   );
 }

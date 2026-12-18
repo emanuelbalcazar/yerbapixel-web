@@ -6,14 +6,16 @@ import es from '@/messages/es.json';
 type PostShareProps = {
   url: string;
   title: string;
+  summary?: string | null;
 };
 
-export function PostShare({ url, title }: PostShareProps) {
+export function PostShare({ url, title, summary }: PostShareProps) {
   const { toast } = useToast();
   const copy = es.pages.blogPost;
   const encodedUrl = encodeURIComponent(url);
   const encodedTitle = encodeURIComponent(title);
-  const linkedin = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
+  const shareText = [title, summary?.trim(), url].filter(Boolean).join('\n\n');
+  const linkedin = `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(shareText)}`;
   const twitter = `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`;
 
   async function onCopy() {
