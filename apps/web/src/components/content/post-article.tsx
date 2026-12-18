@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { PixelButton, PixelContainer } from '@pxlkit/ui-kit';
 import { MarkdownRenderer } from '@/components/content/markdown-renderer';
+import { PostShare } from '@/components/content/post-share';
 import { DetailBanner } from '@/components/shared/detail-banner';
 import { VideoEmbed } from '@/components/shared/video-embed';
 import type { Post } from '@/lib/api-types';
@@ -9,12 +10,14 @@ type PostArticleProps = {
   post: Post;
   backLabel: string;
   videosLabel: string;
+  shareUrl: string;
 };
 
 export function PostArticle({
   post,
   backLabel,
   videosLabel,
+  shareUrl,
 }: PostArticleProps) {
   const date = new Date(post.publishedAt).toLocaleDateString('es-AR', {
     year: 'numeric',
@@ -62,6 +65,8 @@ export function PostArticle({
           ))}
         </section>
       ) : null}
+
+      <PostShare url={shareUrl} title={post.title} />
     </PixelContainer>
   );
 }

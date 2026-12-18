@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { PostArticle } from '@/components/content/post-article';
@@ -5,6 +6,46 @@ import { PageLoader } from '@/components/shared/page-loader';
 import { ApiError, getPostBySlug } from '@/lib/api';
 import type { Post } from '@/lib/api-types';
 import { getMessages } from '@/lib/messages';
+import { ogDescription, ogImageUrl } from '@/lib/og-meta';
+import { getSiteUrl } from '@/lib/site-url';
+
+export async function generateMetadata({
+  params,
+}: PageProps<'/blog/[slug]'>): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await loadPost(slug);
+  if (!post) {
+    return { title: 'Post' };
+  }
+
+  const site = getSiteUrl();
+  const url = `${site}/blog/${post.slug}`;
+  const description = ogDescription(post.summary);
+  const image = ogImageUrl(post.coverUrl);
+
+  return {
+    metadataBase: new URL(site),
+    title: post.title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: 'article',
+      url,
+      title: post.title,
+      description,
+      siteName: 'YerbaPixel Games',
+      locale: 'es_AR',
+      publishedTime: post.publishedAt,
+      images: [{ url: image, width: 1200, height: 630, alt: post.title }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: post.title,
+      description,
+      images: [image],
+    },
+  };
+}
 
 export default function BlogPostPage({ params }: PageProps<'/blog/[slug]'>) {
   return (
@@ -43,6 +84,7 @@ async function BlogPostBody({
       post={post}
       backLabel={messages.pages.blogPost.backToList}
       videosLabel={messages.pages.blogPost.videos}
+      shareUrl={`${getSiteUrl()}/blog/${post.slug}`}
     />
   );
 }

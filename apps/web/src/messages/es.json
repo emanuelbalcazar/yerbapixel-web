@@ -92,7 +92,12 @@
             "title": "Post",
             "backToList": "← Volver al blog",
             "videos": "Videos",
-            "comingSoon": "La ficha del post (Markdown) se arma acá."
+            "comingSoon": "La ficha del post (Markdown) se arma acá.",
+            "share": "Compartir",
+            "shareLinkedin": "LinkedIn",
+            "shareX": "X",
+            "shareCopy": "Copiar link",
+            "shareCopied": "Link copiado."
         },
         "games": {
             "eyebrow": "Catálogo",
