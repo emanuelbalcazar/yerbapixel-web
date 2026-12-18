@@ -102,3 +102,11 @@ export function unbanUser(accessToken: string, id: string) {
     method: 'PATCH',
   });
 }
+
+/** Si no hay admin en la DB, promueve al usuario autenticado. */
+export function claimFirstAdmin(accessToken: string) {
+  return authFetch<MeProfile>('/auth/claim-first-admin', accessToken, {
+    method: 'POST',
+  });
+}
+

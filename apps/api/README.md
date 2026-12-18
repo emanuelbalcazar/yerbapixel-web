@@ -9,7 +9,7 @@ Backend NestJS + Prisma del portal YerbaPixel Games. Auth y datos vía Supabase;
 - `class-validator` / `class-transformer`
 - Vitest + Oxlint
 
-## Arranque
+## Arranque (código ya con DB lista)
 
 ```bash
 cp .env.example .env   # completar con Supabase
@@ -33,59 +33,179 @@ Ver `.env.example`. Importante:
 - `DATABASE_URL` → pooler Transaction `:6543` (`?pgbouncer=true`), host `aws-N-REGION.pooler.supabase.com`
 - `DIRECT_URL` → pooler Session `:5432` (mismo host; evita el Direct `db.…` si no tenés IPv6)
 
-## Prisma
+---
 
-Schema: `prisma/schema.prisma`. Migraciones: `prisma/migrations/`. SQL extra (RLS, trigger, storage): `prisma/supabase-setup.sql`. Seed todavía no.
+## Instalación limpia (Supabase + Prisma)
 
-### Primera vez (init)
+Orden fijo. No saltear el SQL de setup.
 
-Con `.env` completo y proyecto Supabase activo:
+### 1. Proyecto Supabase
+
+1. Creá un proyecto (o usá uno vacío).
+2. Copiá URL, anon key, **service role** y las connection strings del pooler a `.env`.
+
+### 2. Tablas (migración Prisma)
+
+En el repo hay **una** migración: `prisma/migrations/20260317223000_init/`.
 
 ```bash
 npm run prisma:generate
+npm run prisma:deploy
+```
+
+Eso crea enums/tablas e historial en `_prisma_migrations`.  
+En desarrollo local, si todavía no hay historial y preferís el flujo de Prisma Dev:
+
+```bash
 npm run prisma:migrate -- --name init
 ```
 
-Eso crea `prisma/migrations/…_init/` y aplica las tablas en Supabase.
+**No renombres** carpetas de migración una vez que esa DB (local o prod) las registró. Un rename deja filas huérfanas y Render falla con **P3009**.
 
-Después, en **Supabase → SQL Editor**, ejecutá el contenido de `prisma/supabase-setup.sql`.
+### 3. SQL de Supabase (obligatorio después de migrate)
 
-### Día a día
+En **Supabase → SQL Editor**, ejecutá entero `prisma/supabase-setup.sql`:
+
+- `GRANT` (sin esto: permission denied)
+- Trigger `on_auth_user_created` → inserta en `public.profiles` al registrarse en Auth
+- RLS (lectura pública; Nest con service role bypasea)
+- Bucket / policies de storage (avatars, etc.)
+
+Tras un `migrate reset`, un `DROP SCHEMA public`, o un wipe: **volvés a correr este archivo**. No va dentro de las migraciones Prisma.
+
+### 4. Primer admin (seed)
+
+En `.env`:
+
+```env
+SEED_ADMIN_EMAIL="admin@example.com"
+SEED_ADMIN_PASSWORD="cambia-esto"
+SEED_ADMIN_USERNAME="admin"
+SEED_ADMIN_NAME="Admin"
+```
 
 ```bash
-# Generar el client tras cambiar el schema
-npm run prisma:generate
+npm run prisma:seed
+```
 
-# Nueva migración en desarrollo (pedí un nombre)
-npm run prisma:migrate -- --name descripcion_del_cambio
+Crea o repara el admin completo:
 
-# Ver si la DB está al día
+1. User en Auth (password, email confirmado, metadata)
+2. Profile en `profiles` con rol `admin`
+
+Idempotente. `prisma:reset` también corre el seed al final si esas env están.  
+Después entrás por `/login` con ese email/password.
+
+### 5. Checklist post-install
+
+```sql
+-- Trigger instalado
+SELECT tgname FROM pg_trigger WHERE tgname = 'on_auth_user_created';
+
+-- Una sola migración, aplicada
+SELECT migration_name, finished_at, rolled_back_at
+FROM "_prisma_migrations"
+ORDER BY started_at;
+
+-- Auth vs profiles
+SELECT
+  (SELECT count(*) FROM auth.users) AS auth_users,
+  (SELECT count(*) FROM public.profiles) AS profiles;
+```
+
+| Check | Esperado |
+| --- | --- |
+| Migración | Solo `20260317223000_init` con `finished_at` no null |
+| Trigger | `on_auth_user_created` |
+| Seed | `npm run prisma:seed` → Auth + profile `admin` |
+| Login | `/login` con `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` |
+
+---
+
+## Prisma — día a día
+
+Schema: `prisma/schema.prisma`. Migraciones: `prisma/migrations/`. SQL extra: `prisma/supabase-setup.sql`. Seed admin: `prisma/seed.mjs` (`npm run prisma:seed`).
+
+```bash
+npm run prisma:generate                          # tras cambiar schema
+npm run prisma:migrate -- --name descripcion     # nueva migración (dev)
 npm run prisma:status
-
-# UI para mirar tablas
 npm run prisma:studio
 ```
 
-### Reset (solo desarrollo)
-
-Borra datos y tablas, vuelve a aplicar todas las migraciones. **No usar en producción.**
+### Reset (solo desarrollo / DB descartable)
 
 ```bash
 npm run prisma:reset
 ```
 
-Si ya corriste `supabase-setup.sql`, después del reset volvé a ejecutarlo (RLS/trigger/storage no van en las migraciones Prisma).
+Después: otra vez `supabase-setup.sql`. **No usar en producción con datos que importen.**
 
 ### Producción / Render
 
-El Blueprint `render.yaml` (raíz del monorepo) monta el servicio con:
+El Blueprint `render.yaml` usa:
 
 ```bash
 npx prisma generate && npm run build
 npx prisma migrate deploy && npm run start:prod
 ```
 
-Manual: `npm run prisma:deploy` aplica migraciones pendientes sin crear archivos. Guía completa: [`docs/DEPLOY.md`](../../docs/DEPLOY.md).
+`migrate deploy` **no** reaplica migraciones ya `finished`. Solo aplica pendientes.  
+**No saques** `migrate deploy` del startCommand: sin eso, un schema nuevo no llega a prod.
+
+Guía de hosting: [`docs/DEPLOY.md`](../../docs/DEPLOY.md).
+
+---
+
+## Recuperación (P3009 / schema roto)
+
+### P3009 — migración failed
+
+Render (u otra máquina) ve una fila failed en `_prisma_migrations` y **no arranca**. Suele ser un nombre viejo (`20261217001800_init`) tras un rename.
+
+```sql
+SELECT migration_name, finished_at, rolled_back_at, started_at
+FROM "_prisma_migrations"
+ORDER BY started_at;
+```
+
+```sql
+-- Borrar solo la fallida / huérfana (nombre que YA NO está en prisma/migrations/)
+DELETE FROM "_prisma_migrations"
+WHERE migration_name = '20261217001800_init';
+```
+
+Tiene que quedar **solo** `20260317223000_init` con `finished_at` lleno. Recién ahí redeploy.
+
+Desde local (mismo `.env` de esa DB):
+
+```bash
+npm run prisma:resolve -- --rolled-back 20261217001800_init   # si aún figura failed
+npm run prisma:resolve -- --applied 20260317223000_init       # solo si el schema ya está y falta el registro
+npm run prisma:status
+```
+
+### Wipe total del schema `public` (DB vacía)
+
+Borra tablas, enums y `_prisma_migrations`. **No** toca `auth.users`.
+
+```sql
+DROP SCHEMA public CASCADE;
+CREATE SCHEMA public;
+GRANT ALL ON SCHEMA public TO postgres;
+GRANT ALL ON SCHEMA public TO public;
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+```
+
+Después:
+
+```bash
+npm run prisma:deploy
+```
+
+Luego `supabase-setup.sql` completo y `npm run prisma:seed`.
+
+---
 
 ## Formato de respuesta
 
@@ -125,10 +245,11 @@ src/
 │   ├── filters/         # ApiExceptionFilter
 │   ├── interceptors/    # ApiResponseInterceptor
 │   └── interfaces/      # contratos request / response
-├── auth/                # SupabaseService, AuthGuard, AdminGuard
+├── auth/                # login Swagger, guards, bootstrap admin
 ├── me/                  # GET/PATCH /api/me
 ├── users/               # GET/PATCH /api/admin/users (ban)
-├── games/               # GET /api/games
+├── games/               # público + admin CRUD
+├── posts/               # público + admin CRUD
 ├── health/              # GET /api/health
 ├── prisma/              # PrismaModule + PrismaService
 └── main.ts              # prefijo /api, ValidationPipe, Swagger, envelope

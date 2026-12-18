@@ -1,5 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { AuthBootstrapService } from './auth-bootstrap.service.js';
 import { AuthController } from './auth.controller.js';
 import { SupabaseService } from './supabase.service.js';
 
@@ -8,11 +9,17 @@ describe('AuthController', () => {
     const supabase = {
         signInWithPassword: vi.fn(),
     };
+    const bootstrap = {
+        claimFirstAdmin: vi.fn(),
+    };
 
     beforeEach(async () => {
         const module: TestingModule = await Test.createTestingModule({
             controllers: [AuthController],
-            providers: [{ provide: SupabaseService, useValue: supabase }],
+            providers: [
+                { provide: SupabaseService, useValue: supabase },
+                { provide: AuthBootstrapService, useValue: bootstrap },
+            ],
         }).compile();
 
         controller = module.get(AuthController);
@@ -35,3 +42,4 @@ describe('AuthController', () => {
         expect(supabase.signInWithPassword).toHaveBeenCalledWith('a@b.com', 'secreto1');
     });
 });
+

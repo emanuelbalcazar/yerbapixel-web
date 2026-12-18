@@ -9,7 +9,7 @@ import {
   PixelStack,
   useToast,
 } from '@pxlkit/ui-kit';
-import { getMeStatus } from '@/lib/auth-api';
+import { claimFirstAdmin, getMeStatus } from '@/lib/auth-api';
 import { createClient } from '@/lib/supabase/client';
 import es from '@/messages/es.json';
 
@@ -22,13 +22,15 @@ type LoginCopy = {
   error: string;
   banned: string;
   notAdmin: string;
+  switchToRegister: string;
 };
 
 type LoginFormProps = {
   copy: LoginCopy;
+  onSwitchToRegister?: () => void;
 };
 
-export function LoginForm({ copy }: LoginFormProps) {
+export function LoginForm({ copy, onSwitchToRegister }: LoginFormProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { toast } = useToast();
@@ -69,7 +71,16 @@ export function LoginForm({ copy }: LoginFormProps) {
         throw new Error(copy.error);
       }
 
-      const status = await getMeStatus(token);
+      let status = await getMeStatus(token);
+      if (status.ok && status.me.role !== 'admin') {
+        try {
+          await claimFirstAdmin(token);
+          status = await getMeStatus(token);
+        } catch {
+          // Ya hay admin u otro error: sigue el chequeo de abajo.
+        }
+      }
+
       if (!status.ok || status.me.role !== 'admin') {
         await supabase.auth.signOut();
         const reason =
@@ -132,6 +143,16 @@ export function LoginForm({ copy }: LoginFormProps) {
         <PixelButton type="submit" tone="green" disabled={pending}>
           {copy.submit}
         </PixelButton>
+
+        {onSwitchToRegister ? (
+          <button
+            type="button"
+            className="font-mono text-sm text-retro-muted underline"
+            onClick={onSwitchToRegister}
+          >
+            {copy.switchToRegister}
+          </button>
+        ) : null}
       </PixelStack>
     </form>
   );

@@ -139,13 +139,27 @@
     },
     "login": {
       "title": "Admin",
-      "subtitle": "Acceso del estudio. En v1 no hay registro público.",
+      "subtitle": "Acceso del estudio. El admin se crea con el seed de la API.",
       "email": "Email",
       "password": "Contraseña",
       "submit": "Entrar",
       "error": "No se pudo iniciar sesión.",
       "banned": "Esta cuenta está baneada.",
-      "notAdmin": "Este acceso es solo para el admin del estudio."
+      "notAdmin": "Este acceso es solo para el admin del estudio.",
+      "switchToRegister": "¿Primera vez? Crear cuenta"
+    },
+    "register": {
+      "title": "Crear cuenta",
+      "subtitle": "Registro público deshabilitado por ahora.",
+      "username": "Apodo",
+      "name": "Nombre",
+      "email": "Email",
+      "password": "Contraseña",
+      "submit": "Registrarme",
+      "error": "No se pudo crear la cuenta.",
+      "confirmEmail": "Revisá el email para confirmar la cuenta y después entrá.",
+      "switchToLogin": "Ya tengo cuenta",
+      "notAdmin": "La cuenta se creó, pero no se pudo reclamar el admin. Corré el SQL del trigger en Supabase o pedile a un admin que te promueva."
     },
     "profile": {
       "title": "Perfil",
