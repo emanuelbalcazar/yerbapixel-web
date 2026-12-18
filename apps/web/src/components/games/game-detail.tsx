@@ -28,8 +28,6 @@ type GameDetailCopy = {
   aboutLabel: string;
   playLabel: string;
   playHint: string;
-  openTabLabel: string;
-  closeLabel: string;
   galleryLabel: string;
   videosLabel: string;
   prevSlide: string;
@@ -136,10 +134,7 @@ export function GameDetailView({
           />
           <GameEmbed
             src={game.gameEmbedUrl}
-            title={`${game.title} — player`}
             playLabel={copy.playLabel}
-            openTabLabel={copy.openTabLabel}
-            closeLabel={copy.closeLabel}
             emptyTitle={copy.playLabel}
             emptyDescription={copy.playHint}
           />

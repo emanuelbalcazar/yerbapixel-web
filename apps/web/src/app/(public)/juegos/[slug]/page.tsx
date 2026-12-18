@@ -51,8 +51,6 @@ async function GameDetailBody({
         aboutLabel: gameDetail.about,
         playLabel: gameDetail.play,
         playHint: gameDetail.playHint,
-        openTabLabel: gameDetail.openTab,
-        closeLabel: gameDetail.closePlayer,
         galleryLabel: gameDetail.gallery,
         videosLabel: gameDetail.videos,
         prevSlide: gameDetail.prevSlide,
