@@ -1,4 +1,4 @@
-import type { Game, Paginated, Post } from './api-types';
+import type { Game, HomeSettingValue, Paginated, Post, SiteSetting } from './api-types';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001';
 
@@ -138,4 +138,26 @@ export function deleteAdminGame(accessToken: string, id: string) {
   return authFetch<Game>(`/admin/games/${id}`, accessToken, {
     method: 'DELETE',
   });
+}
+
+export function getAdminSetting(accessToken: string, key: string) {
+  return authFetch<SiteSetting>(
+    `/admin/settings/${encodeURIComponent(key)}`,
+    accessToken,
+  );
+}
+
+export function upsertAdminSetting(
+  accessToken: string,
+  key: string,
+  value: HomeSettingValue,
+) {
+  return authFetch<SiteSetting>(
+    `/admin/settings/${encodeURIComponent(key)}`,
+    accessToken,
+    {
+      method: 'PUT',
+      body: JSON.stringify({ value }),
+    },
+  );
 }

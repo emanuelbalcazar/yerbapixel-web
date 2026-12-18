@@ -27,6 +27,7 @@ export function SectionBuilder({
     'cta',
   ];
   const hero = home?.hero;
+  const cta = home?.cta;
   const featuredSlugs = home?.featuredGameSlugs;
   const postsLimit = home?.latestPostsLimit ?? 3;
 
@@ -101,13 +102,17 @@ export function SectionBuilder({
             return (
               <HomeCta
                 key={section}
-                eyebrow={messages.home.ctaEyebrow}
-                title={messages.home.ctaTitle}
-                subtitle={messages.home.ctaSubtitle}
-                primaryLabel={messages.home.ctaPrimary}
-                primaryHref="/juegos"
-                secondaryLabel={messages.home.ctaSecondary}
-                secondaryHref="/portfolio"
+                eyebrow={cta?.eyebrow?.trim() || messages.home.ctaEyebrow}
+                title={cta?.title?.trim() || messages.home.ctaTitle}
+                subtitle={cta?.subtitle?.trim() || messages.home.ctaSubtitle}
+                primaryLabel={
+                  cta?.primaryLabel?.trim() || messages.home.ctaPrimary
+                }
+                primaryHref={cta?.primaryHref?.trim() || '/juegos'}
+                secondaryLabel={
+                  cta?.secondaryLabel?.trim() || messages.home.ctaSecondary
+                }
+                secondaryHref={cta?.secondaryHref?.trim() || '/portfolio'}
               />
             );
           default:

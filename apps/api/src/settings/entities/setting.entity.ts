@@ -9,7 +9,7 @@ import { UpdateSettingDto } from '../dto/update-setting.dto.js';
  */
 export class Setting {
 
-    /** POST /settings — crear setting (solo para admin). */
+    /** POST /admin/settings — crear setting. */
     static create(
         prisma: PrismaService,
         createSettingDto: CreateSettingDto,
@@ -40,7 +40,21 @@ export class Setting {
         return row;
     }
 
-    /** PATCH /settings/:key — actualizar el JSON (solo para admin). */
+    /** PUT /admin/settings/:key — crear o actualizar el JSON. */
+    static upsert(
+        prisma: PrismaService,
+        key: string,
+        updateSettingDto: UpdateSettingDto,
+    ): Promise<PrismaSiteSetting> {
+        const value = updateSettingDto.value as Prisma.InputJsonValue;
+        return prisma.siteSetting.upsert({
+            where: { key },
+            create: { key, value },
+            update: { value },
+        });
+    }
+
+    /** PATCH /admin/settings/:key — actualizar el JSON. */
     static update(
         prisma: PrismaService,
         key: string,
@@ -52,7 +66,7 @@ export class Setting {
         });
     }
 
-    /** DELETE /settings/:key — eliminar setting (solo para admin). */
+    /** DELETE /admin/settings/:key — eliminar setting. */
     static delete(prisma: PrismaService, key: string): Promise<PrismaSiteSetting> {
         return prisma.siteSetting.delete({ where: { key } });
     }

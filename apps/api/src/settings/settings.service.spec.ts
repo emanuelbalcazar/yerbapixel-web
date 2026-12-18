@@ -32,4 +32,18 @@ describe('SettingsService', () => {
         await expect(service.findByKey('home.es')).resolves.toEqual(row);
         expect(prisma.siteSetting.findUnique).toHaveBeenCalledWith({ where: { key: 'home.es' } });
     });
+
+    it('upsert crea o actualiza por key', async () => {
+        const row = { key: 'home.es', value: { ok: true }, updatedAt: new Date() };
+        prisma.siteSetting.upsert.mockResolvedValue(row);
+
+        await expect(
+            service.upsert('home.es', { value: { ok: true } }),
+        ).resolves.toEqual(row);
+        expect(prisma.siteSetting.upsert).toHaveBeenCalledWith({
+            where: { key: 'home.es' },
+            create: { key: 'home.es', value: { ok: true } },
+            update: { value: { ok: true } },
+        });
+    });
 });

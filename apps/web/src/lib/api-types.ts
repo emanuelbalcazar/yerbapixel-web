@@ -95,6 +95,16 @@ export type HomeSettingValue = {
     secondaryCtaHref?: string;
     meta?: string[];
   };
+  /** Bloque CTA final de la home. */
+  cta?: {
+    eyebrow?: string;
+    title?: string;
+    subtitle?: string;
+    primaryLabel?: string;
+    primaryHref?: string;
+    secondaryLabel?: string;
+    secondaryHref?: string;
+  };
   featuredGameSlugs?: string[];
   latestPostsLimit?: number;
   sections?: Array<

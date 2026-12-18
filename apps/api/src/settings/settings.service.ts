@@ -22,6 +22,10 @@ export class SettingsService {
         return Setting.findByKey(this.prisma, key);
     }
 
+    upsert(key: string, updateSettingDto: UpdateSettingDto): Promise<SettingRow> {
+        return Setting.upsert(this.prisma, key, updateSettingDto);
+    }
+
     update(key: string, updateSettingDto: UpdateSettingDto): Promise<SettingRow> {
         return Setting.update(this.prisma, key, updateSettingDto);
     }
