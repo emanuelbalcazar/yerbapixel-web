@@ -22,7 +22,27 @@ Orden: **API en Render primero**, después la web en Vercel con la URL pública 
 
 El `startCommand` corre `prisma migrate deploy` y luego `node dist/main`.
 
-**Nota free tier:** el servicio se duerme sin tráfico; el primer request puede tardar ~30–60 s.
+**Nota free tier:** el servicio se duerme ~15 min sin tráfico; el primer request puede tardar ~50–120 s.
+
+### Keep-alive (recomendado fuera de GitHub Actions)
+
+El workflow `.github/workflows/keep-alive.yml` ayuda, pero el **cron de Actions** es poco fiable (retrasos, jobs dropeados, se apaga si el repo queda inactivo 60 días). Mejor un pinger dedicado:
+
+| Servicio | Intervalo free | URL a monitorear |
+| --- | --- | --- |
+| [cron-job.org](https://cron-job.org) | desde 1 min | `https://yerbapixel-web.onrender.com/api/health` |
+| [UptimeRobot](https://uptimerobot.com) | 5 min | misma URL |
+
+Pasos típicos (UptimeRobot):
+
+1. Add New Monitor → **HTTP(s)**
+2. URL: `https://yerbapixel-web.onrender.com/api/health`
+3. Interval: **5 minutes**
+4. Create Monitor
+
+Opcional: segundo monitor a `https://yerbapixel-web.vercel.app/` (la web no “duerme” como Render, pero calienta SSR).
+
+**Tope de horas:** Render Free da ~750 h/mes por workspace. Mantener **una** API despierta consume casi todo el mes.
 
 ### Alternativa sin Blueprint
 
