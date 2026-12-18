@@ -110,7 +110,7 @@ export function GameDetailView({
               {copy.aboutLabel}
             </span>
           </div>
-          <p className="max-w-3xl font-mono text-sm leading-relaxed text-retro-text sm:text-base">
+          <p className="max-w-3xl whitespace-pre-wrap font-mono text-sm leading-relaxed text-retro-text sm:text-base">
             {game.description}
           </p>
         </div>
