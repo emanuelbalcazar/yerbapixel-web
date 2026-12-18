@@ -115,6 +115,15 @@ export function GameDetailView({
           </p>
         </div>
 
+        <ImageCarousel
+          urls={gallery}
+          alt={game.title}
+          heading={copy.galleryLabel}
+          prevLabel={copy.prevSlide}
+          nextLabel={copy.nextSlide}
+          headingIcon={Gem}
+        />
+
         <PixelDivider spacing="lg" />
 
         <section className="flex flex-col gap-4" aria-label={copy.playLabel}>
@@ -131,15 +140,6 @@ export function GameDetailView({
             emptyDescription={copy.playHint}
           />
         </section>
-
-        <ImageCarousel
-          urls={gallery}
-          alt={game.title}
-          heading={copy.galleryLabel}
-          prevLabel={copy.prevSlide}
-          nextLabel={copy.nextSlide}
-          headingIcon={Gem}
-        />
 
         {videos.length > 0 ? (
           <section
