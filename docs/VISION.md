@@ -115,7 +115,7 @@ Cada juego Godot se puede instalar como **app propia** (ícono y nombre del tít
 - **Resultado:** N íconos (uno por juego) + el del portal. Desktop es el foco de juego; en mobile la PWA del título puede existir, pero el arcade en celu sigue siendo secundario (ver *Mobile vs arcade*).
 - JWT / logros (`postMessage` → Nest) aplican al embed y, si hace falta, a la app standalone del juego hablando con la API.
 
-Queda fuera implementar el botón Instalar y los manifests por juego hasta tener el primer export Godot estable (Etapa 6 del roadmap).
+La ficha ya ofrece **Pantalla completa** (CSS, sin API del browser: Escape pausa) e **Instalar app** (abre el origen del juego). El manifest/SW los genera el export Web de Godot.
 
 ### Multilenguaje (preparar ahora, activar después)
 
