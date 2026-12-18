@@ -28,7 +28,7 @@ export function GameEmbed({
       <div className="flex min-h-[140px] w-full flex-col items-center justify-center gap-3 rounded-md border border-dashed border-retro-border bg-[radial-gradient(circle_at_top,var(--color-retro-surface),var(--color-retro-bg))] px-6 py-6 text-center">
         <PixelIconFrame
           icon={<PxlIcon icon={Play} size={20} />}
-          size={40}
+          size={48}
           tone="neutral"
           shape="rounded"
         />
