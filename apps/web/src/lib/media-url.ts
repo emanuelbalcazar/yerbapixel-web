@@ -25,15 +25,3 @@ export function isUsableMediaUrl(src?: string | null): boolean {
     return false;
   }
 }
-
-/** Abre el origen del juego para el prompt PWA (el iframe no puede instalar). */
-export function withInstallQuery(src: string): string {
-  try {
-    const url = new URL(src);
-    url.searchParams.set('install', '1');
-    return url.toString();
-  } catch {
-    const join = src.includes('?') ? '&' : '?';
-    return `${src}${join}install=1`;
-  }
-}
