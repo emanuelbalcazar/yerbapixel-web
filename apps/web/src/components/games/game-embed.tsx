@@ -10,16 +10,19 @@ type GameEmbedProps = {
   playLabel: string;
   emptyTitle: string;
   emptyDescription: string;
+  mobileHint: string;
 };
 
 /**
  * Abre el juego en una pestaña (itch). Sin iframe: un solo origen = un solo save.
+ * En viewports chicos solo se muestra el aviso: el embed de itch no sirve bien en celu.
  */
 export function GameEmbed({
   src,
   playLabel,
   emptyTitle,
   emptyDescription,
+  mobileHint,
 }: GameEmbedProps) {
   const url = src?.trim();
 
@@ -51,7 +54,15 @@ export function GameEmbed({
         }}
         aria-hidden
       />
-      <PixelButton tone="green" size="lg" className="relative" asChild>
+      <p className="relative max-w-sm text-center font-mono text-xs leading-relaxed text-retro-muted md:hidden">
+        {mobileHint}
+      </p>
+      <PixelButton
+        tone="green"
+        size="lg"
+        className="relative hidden md:inline-flex"
+        asChild
+      >
         <a href={url} target="_blank" rel="noreferrer">
           {playLabel}
         </a>

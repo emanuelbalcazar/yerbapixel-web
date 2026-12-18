@@ -118,6 +118,7 @@
             "about": "Sobre el juego",
             "play": "Jugar",
             "playHint": "Este juego todavía no tiene link para jugar en el navegador.",
+            "playMobileHint": "En el celular el embed de itch no anda bien. Jugá en una PC.",
             "gallery": "Galería",
             "videos": "Videos",
             "prevSlide": "Anterior",

@@ -28,6 +28,7 @@ type GameDetailCopy = {
   aboutLabel: string;
   playLabel: string;
   playHint: string;
+  playMobileHint: string;
   galleryLabel: string;
   videosLabel: string;
   prevSlide: string;
@@ -137,6 +138,7 @@ export function GameDetailView({
             playLabel={copy.playLabel}
             emptyTitle={copy.playLabel}
             emptyDescription={copy.playHint}
+            mobileHint={copy.playMobileHint}
           />
         </section>
 
