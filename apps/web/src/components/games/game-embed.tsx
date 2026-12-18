@@ -25,10 +25,10 @@ export function GameEmbed({
 
   if (!url || !isUsableMediaUrl(url)) {
     return (
-      <div className="flex aspect-video min-h-[280px] w-full flex-col items-center justify-center gap-4 rounded-md border border-dashed border-retro-border bg-[radial-gradient(circle_at_top,var(--color-retro-surface),var(--color-retro-bg))] px-6 text-center">
+      <div className="flex min-h-[140px] w-full flex-col items-center justify-center gap-3 rounded-md border border-dashed border-retro-border bg-[radial-gradient(circle_at_top,var(--color-retro-surface),var(--color-retro-bg))] px-6 py-6 text-center">
         <PixelIconFrame
           icon={<PxlIcon icon={Play} size={20} />}
-          size={48}
+          size={40}
           tone="neutral"
           shape="rounded"
         />
@@ -41,7 +41,7 @@ export function GameEmbed({
   }
 
   return (
-    <div className="relative flex aspect-video min-h-[360px] w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-md border border-retro-border bg-[radial-gradient(circle_at_center,color-mix(in_srgb,var(--color-retro-green)_18%,transparent),var(--color-retro-bg))] px-6">
+    <div className="relative flex min-h-[160px] w-full flex-col items-center justify-center overflow-hidden rounded-md border border-retro-border bg-[radial-gradient(circle_at_center,color-mix(in_srgb,var(--color-retro-green)_18%,transparent),var(--color-retro-bg))] px-6 py-8">
       <div
         className="pointer-events-none absolute inset-0 opacity-30"
         style={{
@@ -51,7 +51,7 @@ export function GameEmbed({
         }}
         aria-hidden
       />
-      <PixelButton tone="green" size="lg" className="relative w-full max-w-sm" asChild>
+      <PixelButton tone="green" size="lg" className="relative" asChild>
         <a href={url} target="_blank" rel="noreferrer">
           {playLabel}
         </a>
