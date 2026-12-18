@@ -26,6 +26,7 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  transpilePackages: ["@uiw/react-md-editor", "@uiw/react-markdown-preview"],
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

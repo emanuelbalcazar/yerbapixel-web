@@ -257,6 +257,8 @@
             "fieldSlug": "Slug (vos lo elegís; arma la URL /blog/…)",
             "fieldSummary": "Resumen",
             "fieldContent": "Texto",
+            "fieldContentHint": "Markdown: negrita, títulos, listas, enlaces, código y tablas. La vista previa es la del blog.",
+            "fieldContentRequired": "El texto no puede estar vacío.",
             "fieldCover": "Portada",
             "fieldCoverHint": "Opcional. PNG, JPG o WebP · máx. 5 MB.",
             "fieldYoutube": "Videos de YouTube (opcional)",

@@ -12,6 +12,7 @@
     "@pxlkit/ui-kit": "^2.2.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.1",
+    "@uiw/react-md-editor": "^4.2.7",
     "embla-carousel-react": "^8.6.0",
     "next": "16.5.2",
     "react": "19.3.1",

@@ -11,6 +11,7 @@ import {
   useToast,
 } from '@pxlkit/ui-kit';
 import { ImageUploader } from '@/components/admin/image-uploader';
+import { MarkdownEditor } from '@/components/admin/markdown-editor';
 import {
   createAdminPost,
   updateAdminPost,
@@ -25,6 +26,8 @@ type PostFormCopy = {
   fieldSlug: string;
   fieldSummary: string;
   fieldContent: string;
+  fieldContentHint: string;
+  fieldContentRequired: string;
   fieldCover: string;
   fieldCoverHint: string;
   fieldYoutube: string;
@@ -75,11 +78,19 @@ export function PostForm({ copy, accessToken, initial }: PostFormProps) {
     setError(null);
 
     const cover = coverUrl.trim();
+    const body = content.trim();
+    if (!body) {
+      setPending(false);
+      setError(copy.fieldContentRequired);
+      toast.error(es.toast.errorTitle, copy.fieldContentRequired);
+      return;
+    }
+
     const payload: AdminPostInput = {
       slug: slug.trim(),
       title: title.trim(),
       summary: summary.trim(),
-      content: content.trim(),
+      content: body,
       coverUrl: cover.length > 0 ? cover : null,
       youtubeUrls: youtubeText
         .split('\n')
@@ -109,7 +120,7 @@ export function PostForm({ copy, accessToken, initial }: PostFormProps) {
 
   return (
     <form
-      className="mx-auto w-full max-w-2xl"
+      className="mx-auto w-full max-w-3xl"
       onSubmit={(e) => void onSubmit(e, isPublished)}
     >
       <PixelStack gap={4} align="stretch">
@@ -146,15 +157,17 @@ export function PostForm({ copy, accessToken, initial }: PostFormProps) {
           />
         </label>
 
-        <label className="flex flex-col gap-1">
+        <div className="flex flex-col gap-1">
           <span className="font-mono text-xs text-retro-muted">{copy.fieldContent}</span>
-          <PixelTextarea
+          <MarkdownEditor
             value={content}
-            onChange={(e) => setContent(e.target.value)}
-            required
-            rows={12}
+            onChange={setContent}
+            disabled={pending}
           />
-        </label>
+          <span className="font-mono text-[11px] text-retro-muted">
+            {copy.fieldContentHint}
+          </span>
+        </div>
 
         <ImageUploader
           folder="posts"
