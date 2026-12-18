@@ -29,6 +29,15 @@ export function createPrismaMock() {
             update: vi.fn(),
             delete: vi.fn(),
         },
+        experienceItem: {
+            create: vi.fn(),
+            findMany: vi.fn(),
+            findUnique: vi.fn(),
+            upsert: vi.fn(),
+            update: vi.fn(),
+            delete: vi.fn(),
+            deleteMany: vi.fn(),
+        },
         profile: {
             create: vi.fn(),
             count: vi.fn(),

@@ -82,6 +82,18 @@ export type SiteSetting = {
   updatedAt: string;
 };
 
+/** Ítem del portfolio: timeline (`experience`) o skill (`skill`). */
+export type ExperienceItem = {
+  id: string;
+  roleTitle: string;
+  companyOrProject: string;
+  period: string;
+  description: string;
+  tags: string[];
+  category: string;
+  sortOrder: number;
+};
+
 /** Shape esperado en home.es / home.en. Campos opcionales: la UI completa con messages. */
 export type HomeSettingValue = {
   hero?: {

@@ -1,5 +1,6 @@
 import type {
   ApiSuccessResponse,
+  ExperienceItem,
   Game,
   ListQuery,
   Paginated,
@@ -124,4 +125,9 @@ export function getPostBySlug(slug: string) {
  */
 export function getSetting(key: string) {
   return apiFetch<SiteSetting>(`/settings/${encodeURIComponent(key)}`);
+}
+
+/** Ítems del portfolio (timeline + skills). */
+export function getExperience() {
+  return apiFetch<ExperienceItem[]>('/experience');
 }
