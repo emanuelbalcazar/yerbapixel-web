@@ -29,7 +29,9 @@
     "prisma:studio": "prisma studio",
     "prisma:status": "prisma migrate status",
     "prisma:seed": "prisma db seed",
-    "prisma:seed-experience": "node --env-file=.env prisma/seed-experience.mjs"
+    "prisma:seed-experience": "node --env-file=.env prisma/seed-experience.mjs",
+    "storage:orphans": "node --env-file=.env scripts/cleanup-orphan-assets.mjs",
+    "storage:orphans:delete": "node --env-file=.env scripts/cleanup-orphan-assets.mjs --delete"
   },
   "prisma": {
     "seed": "node prisma/seed.mjs"
