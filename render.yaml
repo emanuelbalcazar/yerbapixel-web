@@ -27,3 +27,5 @@ services:
         sync: false
       - key: CORS_ORIGIN
         sync: false
+      - key: ITCH_USER
+        sync: false

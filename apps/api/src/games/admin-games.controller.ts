@@ -66,6 +66,16 @@ export class AdminGamesController {
         return this.gamesService.findById(id);
     }
 
+    @Post(':id/itch-embed')
+    @ApiOperation({ summary: 'Leer el upload HTML de itch y actualizar el embed' })
+    @ApiParam({ name: 'id', format: 'uuid' })
+    @ApiOkResponse({ type: GameDetailSuccessDto })
+    @ApiBadRequestResponse({ type: ApiErrorResponseDto })
+    @ApiNotFoundResponse({ type: ApiErrorResponseDto })
+    refreshItchEmbed(@Param('id', ParseUUIDPipe) id: string) {
+        return this.gamesService.refreshItchEmbed(id);
+    }
+
     @Post()
     @ApiOperation({ summary: 'Crear juego (admin)' })
     @ApiCreatedResponse({ type: GameDetailSuccessDto })

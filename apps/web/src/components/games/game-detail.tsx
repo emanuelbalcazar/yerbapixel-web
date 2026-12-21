@@ -25,6 +25,7 @@ import { isUsableMediaUrl } from '@/lib/media-url';
 type GameDetailCopy = {
   backLabel: string;
   eyebrow: string;
+  updatedLabel: string;
   aboutLabel: string;
   playLabel: string;
   playHint: string;
@@ -68,6 +69,15 @@ export function GameDetailView({
   const videos = game.youtubeUrls ?? [];
   const bannerSrc =
     [game.bannerUrl, game.coverUrl].find((url) => isUsableMediaUrl(url)) ?? null;
+  const updatedAt = game.updatedAt ? new Date(game.updatedAt) : null;
+  const updatedLabel =
+    updatedAt && !Number.isNaN(updatedAt.getTime())
+      ? updatedAt.toLocaleDateString('es-AR', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+        })
+      : null;
 
   return (
     <PixelContainer as="article" maxWidth="xl" padding="lg" className="flex-1">
@@ -89,6 +99,13 @@ export function GameDetailView({
             titleTone="green"
             as="h1"
           />
+
+          {updatedLabel ? (
+            <p className="mt-3 font-mono text-xs text-retro-muted">
+              {copy.updatedLabel}{' '}
+              <time dateTime={game.updatedAt}>{updatedLabel}</time>
+            </p>
+          ) : null}
 
           {game.tags.length > 0 ? (
             <PixelCluster gap={2} className="mt-4">

@@ -48,6 +48,7 @@ async function GameDetailBody({
       copy={{
         backLabel: gameDetail.backToList,
         eyebrow: gameDetail.eyebrow,
+        updatedLabel: gameDetail.updated,
         aboutLabel: gameDetail.about,
         playLabel: gameDetail.play,
         playHint: gameDetail.playHint,

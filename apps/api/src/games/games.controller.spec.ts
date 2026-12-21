@@ -8,6 +8,7 @@ describe('GamesController', () => {
     const gamesService = {
         findPublished: vi.fn(),
         findPublishedBySlug: vi.fn(),
+        findPublishedEmbed: vi.fn(),
     };
 
     beforeEach(async () => {
@@ -34,5 +35,16 @@ describe('GamesController', () => {
 
         await expect(controller.findOne('pixel-runner')).resolves.toEqual(game);
         expect(gamesService.findPublishedBySlug).toHaveBeenCalledWith('pixel-runner');
+    });
+
+    it('findEmbed pide el embed por slug', async () => {
+        const embed = {
+            slug: 'el-ultimo-juramento',
+            gameEmbedUrl: 'https://itch.io/embed-upload/21693809?color=414141',
+        };
+        gamesService.findPublishedEmbed.mockResolvedValue(embed);
+
+        await expect(controller.findEmbed('el-ultimo-juramento')).resolves.toEqual(embed);
+        expect(gamesService.findPublishedEmbed).toHaveBeenCalledWith('el-ultimo-juramento');
     });
 });

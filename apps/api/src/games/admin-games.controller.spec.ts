@@ -13,6 +13,7 @@ describe('AdminGamesController', () => {
         create: vi.fn(),
         update: vi.fn(),
         remove: vi.fn(),
+        refreshItchEmbed: vi.fn(),
     };
 
     beforeEach(async () => {
@@ -54,5 +55,13 @@ describe('AdminGamesController', () => {
         expect(gamesService.create).toHaveBeenCalled();
         expect(gamesService.update).toHaveBeenCalledWith('id-1', { title: 'Y' });
         expect(gamesService.remove).toHaveBeenCalledWith('id-1');
+    });
+
+    it('refreshItchEmbed delega el id', async () => {
+        const row = { id: 'id-1', gameEmbedUrl: 'https://itch.io/embed-upload/2' };
+        gamesService.refreshItchEmbed.mockResolvedValue(row);
+
+        await expect(controller.refreshItchEmbed('id-1')).resolves.toEqual(row);
+        expect(gamesService.refreshItchEmbed).toHaveBeenCalledWith('id-1');
     });
 });

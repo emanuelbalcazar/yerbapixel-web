@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { GameDetailDto } from './game-detail.dto.js';
+import { GameDetailDto, GameEmbedDto } from './game-detail.dto.js';
 
 export class GamesPageDto {
 
@@ -35,6 +35,15 @@ export class GameDetailSuccessDto {
 
     @ApiProperty({ type: GameDetailDto })
     data!: GameDetailDto;
+}
+
+export class GameEmbedSuccessDto {
+
+    @ApiProperty({ example: true })
+    success!: true;
+
+    @ApiProperty({ type: GameEmbedDto })
+    data!: GameEmbedDto;
 }
 
 export class GameStubSuccessDto {

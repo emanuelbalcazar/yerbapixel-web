@@ -16,6 +16,7 @@ import { ImageUploader } from '@/components/admin/image-uploader';
 import { PxlIcon } from '@/components/shared/pxl-icon';
 import {
   createAdminGame,
+  refreshAdminGameEmbed,
   updateAdminGame,
   type AdminGameInput,
 } from '@/lib/admin-content-api';
@@ -40,6 +41,9 @@ type GameFormCopy = {
   fieldYoutubeHint: string;
   fieldEmbed: string;
   fieldEmbedHint: string;
+  refreshEmbed: string;
+  refreshEmbedPending: string;
+  embedRefreshed: string;
   fieldTags: string;
   fieldTagsHint: string;
   fieldSortOrder: string;
@@ -84,12 +88,31 @@ export function GameForm({ copy, accessToken, initial }: GameFormProps) {
   const [sortOrder, setSortOrder] = useState(String(initial?.sortOrder ?? 0));
   const [isPublished, setIsPublished] = useState(initial?.isPublished ?? false);
   const [pending, setPending] = useState(false);
+  const [refreshingEmbed, setRefreshingEmbed] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   function onTitleChange(value: string) {
     setTitle(value);
     if (!slugTouched) {
       setSlug(slugify(value));
+    }
+  }
+
+  async function onRefreshEmbed() {
+    if (!initial) return;
+    setRefreshingEmbed(true);
+    setError(null);
+    try {
+      const game = await refreshAdminGameEmbed(accessToken, initial.id);
+      setGameEmbedUrl(game.gameEmbedUrl ?? '');
+      toast.success(es.toast.savedTitle, copy.embedRefreshed);
+      router.refresh();
+    } catch (err) {
+      const message = err instanceof Error ? err.message : copy.error;
+      setError(message);
+      toast.error(es.toast.errorTitle, message);
+    } finally {
+      setRefreshingEmbed(false);
     }
   }
 
@@ -250,6 +273,18 @@ export function GameForm({ copy, accessToken, initial }: GameFormProps) {
           <span className="font-mono text-[11px] text-retro-muted">
             {copy.fieldEmbedHint}
           </span>
+          {isEdit ? (
+            <PixelButton
+              type="button"
+              tone="neutral"
+              variant="outline"
+              size="sm"
+              disabled={pending || refreshingEmbed}
+              onClick={() => void onRefreshEmbed()}
+            >
+              {refreshingEmbed ? copy.refreshEmbedPending : copy.refreshEmbed}
+            </PixelButton>
+          ) : null}
         </label>
 
         <label className="flex flex-col gap-1">

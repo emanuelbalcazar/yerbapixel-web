@@ -134,6 +134,12 @@ export function updateAdminGame(
   });
 }
 
+export function refreshAdminGameEmbed(accessToken: string, id: string) {
+  return authFetch<Game>(`/admin/games/${id}/itch-embed`, accessToken, {
+    method: 'POST',
+  });
+}
+
 export function deleteAdminGame(accessToken: string, id: string) {
   return authFetch<Game>(`/admin/games/${id}`, accessToken, {
     method: 'DELETE',

@@ -15,6 +15,7 @@ Orden: **API en Render primero**, después la web en Vercel con la URL pública 
 | `SUPABASE_URL` | `https://[ref].supabase.co` |
 | `SUPABASE_SERVICE_ROLE_KEY` | Solo en Render |
 | `CORS_ORIGIN` | URL(s) de Vercel, coma-separadas (la cargás cuando exista el front) |
+| `ITCH_USER` | Usuario de itch (`emanuelbalcazar`). Lo usa el admin para reactualizar el embed. |
 
 4. Tras el primer deploy, probá:
    - `https://[servicio].onrender.com/api/health`

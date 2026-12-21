@@ -48,3 +48,16 @@ export class GameDetailDto {
     @ApiProperty({ type: String, format: 'date-time' })
     updatedAt!: Date;
 }
+
+/** GET /games/:slug/embed — URL pública para abrir el juego. */
+export class GameEmbedDto {
+
+    @ApiProperty({ example: 'el-ultimo-juramento' })
+    slug!: string;
+
+    @ApiPropertyOptional({
+        nullable: true,
+        example: 'https://itch.io/embed-upload/21693809?color=414141',
+    })
+    gameEmbedUrl!: string | null;
+}
