@@ -4,6 +4,9 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { PageLoader } from '@/components/shared/page-loader';
 
+/** Si la navegación no termina, el overlay no puede quedar tapando la página. */
+const PENDING_TIMEOUT_MS = 8000;
+
 function routeKey(pathname: string, search: string): string {
   return `${pathname}${search}`;
 }
@@ -17,10 +20,19 @@ export function RouteLoader() {
   const searchParams = useSearchParams();
   const currentKey = routeKey(pathname, searchParams.toString() ? `?${searchParams}` : '');
   const [pendingKey, setPendingKey] = useState<string | null>(null);
+  const [seenKey, setSeenKey] = useState(currentKey);
 
   // Llegamos al destino: limpiar en render (patrón React de ajustar estado).
   if (pendingKey !== null && pendingKey === currentKey) {
     setPendingKey(null);
+  }
+
+  // Volver atrás cambia la ruta a otra distinta del destino del click.
+  if (seenKey !== currentKey) {
+    setSeenKey(currentKey);
+    if (pendingKey !== null) {
+      setPendingKey(null);
+    }
   }
 
   useEffect(() => {
@@ -48,9 +60,26 @@ export function RouteLoader() {
       }
     }
 
+    // Android restaura la página desde la caché de atrás/adelante con el overlay todavía visible.
+    function clearPending() {
+      setPendingKey(null);
+    }
+
     document.addEventListener('click', onClick);
-    return () => document.removeEventListener('click', onClick);
+    window.addEventListener('popstate', clearPending);
+    window.addEventListener('pageshow', clearPending);
+    return () => {
+      document.removeEventListener('click', onClick);
+      window.removeEventListener('popstate', clearPending);
+      window.removeEventListener('pageshow', clearPending);
+    };
   }, []);
+
+  useEffect(() => {
+    if (pendingKey === null) return;
+    const timer = window.setTimeout(() => setPendingKey(null), PENDING_TIMEOUT_MS);
+    return () => window.clearTimeout(timer);
+  }, [pendingKey]);
 
   if (pendingKey === null) {
     return null;
